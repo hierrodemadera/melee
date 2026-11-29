@@ -147,8 +147,48 @@ svg{display:block;}
 .pldots i{width:9px;height:9px;border-radius:50%;background:var(--b);cursor:pointer;}
 .pldots i.on{background:#2f8cf5;}
 .plctl{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px 4px;flex-wrap:wrap;}
-.plctl [data-pl]{width:44px;height:40px;border-radius:12px;background:var(--h);font-size:18px;font-weight:700;}
+.plctl [data-pl],.plctl [data-sp=prev],.plctl [data-sp=toggle],.plctl [data-sp=next]{width:44px;height:40px;border-radius:12px;background:var(--h);font-size:18px;font-weight:700;}
 .plctl .sep{width:1px;height:24px;background:var(--b);margin:0 6px;}
+/* pentagramas */
+.bnv{display:block;padding:4px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gbtn{width:32px;height:32px;border-radius:9px;background:var(--panel) !important;box-shadow:0 0 0 .5px var(--b);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.gbtn.pl{background:#2f8cf5 !important;color:#fff;font-size:12px;}
+.gbtn.on{background:#34c759 !important;color:#fff;}
+.gmeta{font-size:13px;opacity:.7;padding:0 4px 8px;display:flex;align-items:center;gap:6px;}
+.gmeta .chip{padding:2px 10px !important;}
+.gnote{font-size:14px;opacity:.75;padding:8px 4px 2px;}
+.ghelp{font-size:12px;opacity:.55;align-self:center;}
+.gleg{font-size:13px;opacity:.6;line-height:1.45;padding:4px 4px 20px;}
+.stf-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--solid);border-radius:12px;box-shadow:0 0 0 .5px var(--b);}
+.stg{border-collapse:collapse;font-variant-numeric:tabular-nums;}
+.stg th,.stg td{border:1px solid var(--b);text-align:center;}
+.stg .stn{font-size:11px;font-weight:600;opacity:.5;height:22px;min-width:38px;}
+.stg .stl{position:sticky;left:0;z-index:1;background:var(--solid);font-size:13px;font-weight:700;text-align:left;padding:0 10px;white-space:nowrap;min-width:74px;}
+.stg .stl.r-tr{color:#2f8cf5;}
+.stg .stl.r-st{color:#e65100;}
+:root.dark .stg .stl.r-st{color:#ffab40;}
+.stg td{width:38px;min-width:38px;height:36px;font-size:19px;line-height:1;}
+.stg td.sp{padding:0;}
+.stg td.sp span{display:inline-flex;align-items:center;justify-content:center;width:50%;height:36px;font-size:16px;}
+.stg td.sp span + span{border-left:1px dashed var(--b);}
+.stg .ed{cursor:pointer;}
+.stg.editing td.ed:hover,.stg.editing span.ed:hover{background:var(--h);}
+.stg.editing [data-gcol],.stg.editing [data-grow]{cursor:pointer;text-decoration:underline dotted;}
+.stg .now{background:rgba(47,140,245,.22) !important;}
+.spstaff{padding:8px 14px 0;}
+.spbpm{font-size:14px;font-weight:600;min-width:52px;text-align:center;}
+.dpop{position:fixed;z-index:960;display:none;grid-template-columns:repeat(3,44px);gap:4px;padding:8px;background:var(--solid);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3),0 0 0 .5px var(--b);}
+.dpop.open{display:grid;}
+.dpop button{height:44px;border-radius:10px;background:var(--h);font-size:20px;}
+.dpop button.on{background:#2f8cf5;color:#fff;}
+.dpop .dclr{grid-column:1 / -1;font-size:14px;height:34px;}
+.mhd{padding:8px 14px 4px;font-size:13px;opacity:.55;}
+.frow,.glrow{cursor:pointer;}
+.frow .gbtn,.glrow .gbtn{width:30px;height:30px;}
+.fsq{display:flex;align-items:center;justify-content:center;}
+.fsq::after{content:'';width:12px;height:9px;border:2px solid rgba(255,255,255,.9);border-radius:2px;}
+.gsq{width:14px;height:14px;border-radius:4px;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);}
+.menu button:disabled{opacity:.4;}
 /* elegir ejercicios */
 #pick{position:fixed;inset:0;z-index:900;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.35);}
 #pick.open{display:flex;}
@@ -235,7 +275,7 @@ svg{display:block;}
     <div class="bar search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:8px;opacity:.6;flex-shrink:0"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" id="q" placeholder="buscar…" autocomplete="off" spellcheck="false"></div>
     <div class="bar"><button class="bt" data-v="menu" title="Más" aria-label="Más opciones"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>
   </div>
-  <div class="tabs"><button class="tab" data-tab="m">Mando</button><button class="tab" data-tab="t">Técnica</button><button class="tab" data-tab="c">Conceptos</button><button class="tab" data-tab="r">Rutinas</button></div>
+  <div class="tabs"><button class="tab" data-tab="m">Mando</button><button class="tab" data-tab="t">Técnica</button><button class="tab" data-tab="c">Conceptos</button><button class="tab" data-tab="r">Rutinas</button><button class="tab" data-tab="g">Pentagramas</button></div>
   <div class="body" id="body"></div>
 </div>
 <div class="menu" id="menu"></div>
@@ -790,6 +830,34 @@ const ANIM = {
   "Desync": 'ls:s s@300"un Ice Climber hace un especial…|ls:e@300"…mientras el otro se mueve|@600',
 };
 
+// ── PENTAGRAMAS DE EJEMPLO ──
+// Cada fila es una parte del mando; cada columna, un momento. "." vacío; "a|b" columna partida en dos mitades.
+// Símbolos: ● pulsar · ○ gatillo a medias · ─ mantener · flechas = dirección del stick.
+function STAFF(name, color, bpm, note, rows){
+  const keys = Object.keys(rows), cols = rows[keys[0]].trim().split(/\s+/).map(c=> c.includes('|') ? 2 : 1), cells = {};
+  keys.forEach(k=> cells[k] = rows[k].trim().split(/\s+/).map(c=> c.split('|').map(x=> x === '.' ? '' : x).join('|')));
+  return { name, color, note, bpm, rows: keys, cols, cells };
+}
+const STAFFS_SEED = {
+  g1: STAFF("Roll · recorrido binario", "#2979ff", 70, "Las 8 combinaciones: el gatillo cambia cada golpe, el stick cada 2 y la dirección cada 4.", {
+    R2: "● . ● . ● . ● .", L2: ". ● . ● . ● . ●", I: "→ → . . ← ← . .", D: ". . → → . . ← ←" }),
+  g2: STAFF("Roll · un solo cambio", "#aa00ff", 70, "Las 8 combinaciones cambiando una sola cosa en cada golpe (código Gray). Acaba donde empezó.", {
+    R2: "● . . ● ● . . ●", L2: ". ● ● . . ● ● .", I: "→ → . . . . ← ←", D: ". . → → ← ← . ." }),
+  g3: STAFF("Roll · stick por mitades", "#00897b", 70, "Gatillo y dirección alternos; primero 4 con el stick izquierdo y luego 4 con el derecho.", {
+    R2: "● . ● . ● . ● .", L2: ". ● . ● . ● . ●", I: "→ ← → ← . . . .", D: ". . . . → ← → ←" }),
+  g4: STAFF("Roll · 2 contra 3", "#ff5722", 70, "Polirritmia: el gatillo va de 2 en 2 y el stick de 3 en 3 (I I D). Se repite cada 6.", {
+    R2: "● . ● . ● .", L2: ". ● . ● . ●", I: "→ ← . ← → .", D: ". . → . . ←" }),
+  g5: STAFF("Roll · paradiddle de gatillos", "#e91e63", 70, "Gatillos en paradiddle (R L R R · L R L L), stick izquierdo fijo y dirección alterna.", {
+    R2: "● . ● ● . ● . .", L2: ". ● . . ● . ● ●", I: "→ ← → ← → ← → ←" }),
+  g6: STAFF("Wavedash a cada lado", "#00b8d4", 60, "Columna partida: ○ en la primera mitad y, justo después, R2 con la diagonal.", {
+    o: "●|. ●|.", R2: ".|● .|●", I: ".|↘ .|↙" }),
+  g7: STAFF("SHFFL", "#2ecc40", 120, "Salto corto, aéreo, fast fall manteniendo abajo y R2 al aterrizar.", {
+    o: "● . . . .", x: ". ● . . .", I: ". . ↓ ─ ─", R2: ". . . . ●" }),
+  g8: STAFF("Dash dance + wavedash + SHFFL", "#ffb300", 120, "Todo seguido: dash dance, wavedash, salto corto, aéreo, fast fall y R2.", {
+    I: "→ ← → .|↘ . . . ↓ ─", o: ". . . ●|. . ● . . .", R2: ". . . .|● . . . . ●", x: ". . . .|. . . ● . ." }),
+};
+Object.keys(STAFFS_SEED).forEach((k, i)=> STAFFS_SEED[k].o = i);
+
 </script>
 <script>
 /* ================= GUÍA ================= */
@@ -862,8 +930,8 @@ function fallback(n){ try{ const t = document.createElement('textarea'); t.value
 
 /* --- navegación --- */
 const body = $('#body'), qIn = $('#q');
-const TABN = { m: 'Mando', t: 'Técnica', c: 'Conceptos', r: 'Rutinas' }, ALLN = { m: 'Todo el mando', t: 'Todas las técnicas', c: 'Todos los conceptos' };
-let tab0 = 't'; try{ const v = localStorage.getItem('ml_tab'); if(v === 'c' || v === 'r' || v === 'm') tab0 = v; }catch(e){}
+const TABN = { m: 'Mando', t: 'Técnica', c: 'Conceptos', r: 'Rutinas', g: 'Pentagramas' }, ALLN = { m: 'Todo el mando', t: 'Todas las técnicas', c: 'Todos los conceptos' };
+let tab0 = 't'; try{ const v = localStorage.getItem('ml_tab'); if(['c', 'r', 'm', 'g'].includes(v)) tab0 = v; }catch(e){}
 
 let stack = [{ t: 'root', ty: tab0 }], pos = 0, q = '', filt = { l: null, pend: false };
 const cur = ()=> stack[pos];
@@ -876,7 +944,8 @@ const ofType = (f, k)=> ALL.filter(x=> x.f === f && x.t === k);
 function crumb(){
   const s = cur(), c = $('.crumb');
   const root = `<a data-v="home">${esc(TABN[s.ty].toUpperCase())}</a>`;
-  c.innerHTML = s.t === 'root' ? esc(TABN[s.ty].toUpperCase()) : s.t === 'fam' ? root + '<i>›</i>' + esc(DATA.find(f=> f.id === s.id).name) : s.t === 'all' ? root + '<i>›</i>' + (s.ty === 't' ? 'Todas' : 'Todos') : root + '<i>›</i>Búsqueda';
+  if(s.t === 'gf'){ const p = fPath(s.id); c.innerHTML = root + p.map((id, i)=> '<i>›</i>' + (i < p.length - 1 ? `<a data-gopen="${id}">${esc(fName(id))}</a>` : esc(fName(id)))).join(''); }
+  else c.innerHTML = s.t === 'root' ? esc(TABN[s.ty].toUpperCase()) : s.t === 'fam' ? root + '<i>›</i>' + esc(DATA.find(f=> f.id === s.id).name) : s.t === 'all' ? root + '<i>›</i>' + (s.ty === 't' ? 'Todas' : 'Todos') : root + '<i>›</i>Búsqueda';
   $('[data-v=back]').disabled = pos === 0; $('[data-v=fwd]').disabled = pos >= stack.length - 1;
   document.querySelectorAll('.tab').forEach(b=> b.classList.toggle('on', b.dataset.tab === s.ty));
   try{ localStorage.setItem('ml_tab', s.ty); }catch(e){}
@@ -885,7 +954,7 @@ function render(anim){
   if(pl && !play.classList.contains('open')) stopPlayer();
   crumb(); body.scrollTop = 0;
   const s = cur();
-  if(s.t === 'root') (s.ty === 'r' ? renderRut() : renderRoot()); else if(s.t === 'fam') renderFam(DATA.find(f=> f.id === s.id)); else if(s.t === 'all') renderAll(); else renderSearch();
+  if(s.t === 'root') (s.ty === 'r' ? renderRut() : s.ty === 'g' ? renderStaffs('') : renderRoot()); else if(s.t === 'gf') renderStaffs(s.id); else if(s.t === 'fam') renderFam(DATA.find(f=> f.id === s.id)); else if(s.t === 'all') renderAll(); else renderSearch();
   if(anim && body.firstElementChild) body.firstElementChild.classList.add('in');
 }
 function rerender(){ const y = body.scrollTop; render(false); body.scrollTop = y; }
@@ -1037,6 +1106,7 @@ function startPlayer(box, svg, name){
 }
 function stopPlayer(){ if(pl){ clearTimeout(pl.t); padApply(pl.svg, null); pl = null; } }
 function openPlay(name){
+  stopStaff();
   play.innerHTML = `<div class="pk" role="dialog"><div class="pkh"><span>${esc(name)}</span><button data-plx="1">Cerrar</button></div><div class="padwrap">${PAD}</div><div class="plbox"></div></div>`;
   play.classList.add('open');
   startPlayer($('.plbox', play), $('svg', play), name);
@@ -1055,7 +1125,7 @@ function plNext(){
   if(pl.run) pl.t = setTimeout(plNext, pl.steps[pl.i].d / pl.spd);
 }
 function plSetRun(r){ pl.run = r; $('.pltog', pl.box).textContent = r ? '❚❚' : '▶'; clearTimeout(pl.t); if(r) pl.t = setTimeout(plNext, 300 / pl.spd); }
-function closePlay(){ if(!play.classList.contains('open')) return; stopPlayer(); play.classList.remove('open'); play.innerHTML = ''; }
+function closePlay(){ if(!play.classList.contains('open')) return; stopPlayer(); stopStaff(); play.classList.remove('open'); play.innerHTML = ''; }
 play.addEventListener('click', e=>{ if(e.target === play || e.target.closest('[data-plx]')) closePlay(); });
 document.addEventListener('click', e=>{
   if(!pl || !e.target.closest || !pl.box.contains(e.target)) return;
@@ -1093,6 +1163,316 @@ function padInfo(k){
   $('#padinfo').innerHTML = `<b>${esc(info[0])}</b><span>${esc(info[1])}</span>`;
 }
 
+/* --- pentagramas --- */
+const ROWS = ['L2', 'R2', 'L1', 'R1', 't', 'o', 'x', 's', 'I', 'D', 'Opt'];
+const ROWL = { L2: 'L2', R2: 'R2', L1: 'L1', R1: 'R1', t: '△', o: '○', x: '✕', s: '▢', I: 'Stick I', D: 'Stick D', Opt: 'Options' };
+const ROWK = { L2: 'l2', R2: 'r2', L1: 'l1', R1: 'r1', t: 't', o: 'o', x: 'x', s: 's', I: 'ls', D: 'rs', Opt: 'opt' };
+const ISSTICK = r=> r === 'I' || r === 'D', ISTRIG = r=> r === 'L2' || r === 'R2';
+const ARV = { '→': [1, 0], '↘': [.71, .71], '↓': [0, 1], '↙': [-.71, .71], '←': [-1, 0], '↖': [-.71, -.71], '↑': [0, -1], '↗': [.71, -.71] };
+const GK = 'ml_staffs';
+function normS(g){
+  g = g || {};
+  const rows = (Array.isArray(g.rows) ? g.rows : []).filter((r, i, a)=> ROWS.includes(r) && a.indexOf(r) === i);
+  const cols = (Array.isArray(g.cols) ? g.cols : []).map(c=> c === 2 ? 2 : 1);
+  const cells = {};
+  rows.forEach(r=>{
+    const src = g.cells && Array.isArray(g.cells[r]) ? g.cells[r] : [];
+    cells[r] = cols.map((s, c)=>{ const parts = String(src[c] || '').split('|'); return s === 2 ? (parts[0] || '') + '|' + (parts[1] || '') : (parts[0] || ''); });
+  });
+  return { name: String(g.name || ''), color: String(g.color || '#2979ff'), note: String(g.note || ''), o: +g.o || 0, f: String(g.f || ''), bpm: Math.max(20, Math.min(300, +g.bpm || 80)), rows, cols, cells };
+}
+let staffs = null; try{ staffs = JSON.parse(localStorage.getItem(GK) || 'null'); }catch(e){}
+if(!staffs || typeof staffs !== 'object' || Array.isArray(staffs)){ staffs = {}; Object.entries(STAFFS_SEED).forEach(([id, g])=> staffs[id] = normS(g)); try{ localStorage.setItem(GK, JSON.stringify(staffs)); }catch(e){} }
+else Object.keys(staffs).forEach(id=> staffs[id] = normS(staffs[id]));
+const glist = ()=> Object.entries(staffs).sort((a, b)=> a[1].o - b[1].o);
+/* carpetas: { id: { name, color, o, p (carpeta madre, '' = inicio) } } */
+const FK = 'ml_gfold';
+const normF = x=> ({ name: String(x && x.name || ''), color: String(x && x.color || '#8e8e93'), o: +(x && x.o) || 0, p: String(x && x.p || '') });
+let gfold = null, bootDirtyG = false; try{ gfold = JSON.parse(localStorage.getItem(FK) || 'null'); }catch(e){}
+if(!gfold || typeof gfold !== 'object' || Array.isArray(gfold)){
+  gfold = { f1: normF({ name: 'Roll', color: '#2979ff', o: 0 }), f2: normF({ name: 'Secuencias', color: '#2ecc40', o: 1 }) };
+  ['g1', 'g2', 'g3', 'g4', 'g5'].forEach(id=>{ if(staffs[id] && !staffs[id].f) staffs[id].f = 'f1'; });
+  ['g6', 'g7', 'g8'].forEach(id=>{ if(staffs[id] && !staffs[id].f) staffs[id].f = 'f2'; });
+  try{ localStorage.setItem(FK, JSON.stringify(gfold)); localStorage.setItem(GK, JSON.stringify(staffs)); }catch(e){}
+  bootDirtyG = true;
+} else Object.keys(gfold).forEach(id=> gfold[id] = normF(gfold[id]));
+function saveF(){ try{ localStorage.setItem(FK, JSON.stringify(gfold)); }catch(e){} window.mlDirty && window.mlDirty(); }
+const fex = id=> !!(id && gfold[id]);
+const sFold = g=> fex(g.f) ? g.f : '';
+const fPar = x=> fex(x.p) ? x.p : '';
+const flist = p=> Object.entries(gfold).filter(([, x])=> fPar(x) === p).sort((a, b)=> a[1].o - b[1].o);
+const gin = p=> glist().filter(([, g])=> sFold(g) === p);
+function fCount(id, d){ if((d = d || 0) > 40) return 0; let n = gin(id).length; flist(id).forEach(([c])=> n += fCount(c, d + 1)); return n; }
+function fPath(id){ const out = []; let x = id, k = 0; while(fex(x) && k++ < 40){ out.unshift(x); x = fPar(gfold[x]); } return out; }
+function isInside(id, anc){ let x = id, k = 0; while(x && k++ < 40){ if(x === anc) return true; x = fex(x) ? fPar(gfold[x]) : ''; } return false; }
+const fName = id=> fex(id) ? (gfold[id].name || 'Carpeta sin nombre') : 'Inicio';
+let gview = 'full'; try{ if(localStorage.getItem('ml_gview') === 'list') gview = 'list'; }catch(e){}
+const curFold = ()=> cur().t === 'gf' && fex(cur().id) ? cur().id : '';
+function saveG(){ try{ localStorage.setItem(GK, JSON.stringify(staffs)); }catch(e){} window.mlDirty && window.mlDirty(); }
+const undoG = []; function snapG(){ undoG.push(JSON.stringify({ s: staffs, f: gfold })); if(undoG.length > 40) undoG.shift(); }
+const gName = g=> g.name || 'Pentagrama sin nombre';
+const gEdit = new Set();
+const cellParts = (g, r, c)=> g.cols[c] === 2 ? g.cells[r][c].split('|') : [g.cells[r][c]];
+function setPart(g, r, c, h, v){ const p = cellParts(g, r, c); p[h] = v; g.cells[r][c] = p.join('|'); }
+
+function staffGrid(id, g, edit){
+  const head = `<tr class="sth"><th class="stl"></th>${g.cols.map((s, c)=> `<th class="stn${s === 2 ? ' sp' : ''}"${edit ? ` data-gcol="${c}"` : ''}>${c + 1}</th>`).join('')}</tr>`;
+  const body = g.rows.map(r=> `<tr><th class="stl r-${ISSTICK(r) ? 'st' : ISTRIG(r) ? 'tr' : 'bt'}"${edit ? ` data-grow="${r}"` : ''}>${esc(ROWL[r])}</th>${g.cols.map((s, c)=>{
+    const p = cellParts(g, r, c);
+    if(s === 1) return `<td data-r="${r}" data-c="${c}" data-h="0"${edit ? ' class="ed"' : ''}>${esc(p[0])}</td>`;
+    return `<td class="sp">${p.map((v, h)=> `<span data-r="${r}" data-c="${c}" data-h="${h}"${edit ? ' class="ed"' : ''}>${v ? esc(v) : '·'}</span>`).join('')}</td>`;
+  }).join('')}</tr>`).join('');
+  return `<div class="stf-scroll" data-gscroll="${id}"><table class="stg${edit ? ' editing' : ''}">${head}${body}</table></div>`;
+}
+function staffBlock(id, g, k){
+  const ed = gEdit.has(id);
+  return `<div class="blk" data-gid="${id}" style="background:${g.color}1f;border:1px solid ${g.color}80">
+      <div class="bh"><button class="dot" data-gcolor="1" style="background:${g.color}" title="Cambiar color" aria-label="Cambiar color"></button>
+        ${ed ? `<input class="bn" data-gname="1" value="${esc(g.name)}" placeholder="nombre del pentagrama…" autocomplete="off" spellcheck="false">` : `<span class="bn bnv">${esc(gName(g))}</span>`}
+        <button class="gbtn pl" data-gplay="1" title="Reproducir" aria-label="Reproducir">▶</button>
+        <button class="gbtn${ed ? ' on' : ''}" data-gedit="1" title="${ed ? 'Terminar de editar' : 'Editar'}" aria-label="Editar">${ed ? '✓' : '✎'}</button>
+        <button class="gbtn" data-gmenu="1" title="Más" aria-label="Más opciones">⋯</button></div>
+      <div class="gmeta">♩ = ${g.bpm} · ${g.cols.length} tiempo${g.cols.length === 1 ? '' : 's'}${ed ? ` <button class="chip" data-gbpm="-5">−</button><button class="chip" data-gbpm="5">+</button>` : ''}</div>
+      ${g.rows.length ? staffGrid(id, g, ed) : '<div class="empty" style="padding:16px">Sin filas. Añade una con «+ fila».</div>'}
+      ${ed ? `<div class="chips" style="padding-top:10px"><button class="chip" data-gaddrow="1">+ fila</button><button class="chip" data-gaddcol="1">+ tiempo</button><span class="ghelp">Toca una casilla para escribir; toca un número o el nombre de una fila para más opciones.</span></div>
+        <textarea class="bnote" data-gnote="1" placeholder="notas del ejercicio…">${esc(g.note)}</textarea>` : (g.note ? `<div class="gnote">${esc(g.note)}</div>` : '')}
+    </div>`;
+}
+function renderStaffs(fid){
+  fid = fex(fid) ? fid : '';
+  const fl = flist(fid), gl = gin(fid), F = fid ? gfold[fid] : null;
+  const plural = (n, a, b)=> n + ' ' + (n === 1 ? a : b);
+  let h = `<div class="page">`;
+  if(F) h += `<div class="fh" style="background:${F.color};color:${isDark(F.color) ? '#fff' : '#1c1c1e'}">📁 ${esc(fName(fid))}</div>`;
+  h += `<div class="chips" style="padding-top:6px"><span class="rcount">${[fl.length ? plural(fl.length, 'carpeta', 'carpetas') : '', gl.length || !fl.length ? plural(gl.length, 'pentagrama', 'pentagramas') : ''].filter(Boolean).join(' · ')}</span>
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="chip" data-gview="1" title="Cambiar vista">${gview === 'list' ? '▦ Completo' : '≣ Lista'}</button><button class="chip" data-gundo="1"${undoG.length ? '' : ' disabled'}>↶ Deshacer</button></span></div>`;
+  if(fl.length) h += `<div class="list" style="margin-bottom:12px">${fl.map(([id, x])=> `<div class="row frow" data-fold="${id}" role="button" tabindex="0"><span class="sq fsq" style="background:${x.color}"></span><span class="rn">${esc(fName(id))}</span><span class="rs">${fCount(id)}</span><button class="gbtn" data-fmenu="${id}" title="Más" aria-label="Opciones de la carpeta">⋯</button>${CHEV}</div>`).join('')}</div>`;
+  if(!gl.length && !fl.length) h += `<div class="empty">${fid ? 'Carpeta vacía.' : 'No hay pentagramas.'} Crea uno abajo.</div>`;
+  if(gl.length){
+    if(gview === 'list') h += `<div class="list">${gl.map(([id, g])=> `<div class="row glrow" data-gid="${id}" role="button" tabindex="0"><span class="gsq" style="background:${g.color}"></span><span class="rn">${esc(gName(g))}</span><span class="rs">♩${g.bpm} · ${g.cols.length}</span><button class="gbtn pl" data-gplay="1" title="Reproducir" aria-label="Reproducir">▶</button><button class="gbtn" data-gmenu="1" title="Más" aria-label="Más opciones">⋯</button></div>`).join('')}</div>`;
+    else gl.forEach(([id, g], k)=> h += staffBlock(id, g, k));
+  }
+  h += `<div class="chips" style="margin:12px 0"><button class="chip" data-gnew="1" style="padding:10px 16px !important;font-weight:700">+ nuevo pentagrama</button><button class="chip" data-fnew="1" style="padding:10px 16px !important;font-weight:700">+ nueva carpeta</button></div>`;
+  h += `<div class="gleg"><b>Cómo se lee:</b> cada fila es una parte del mando y el tiempo avanza hacia la derecha; lo que está en la misma columna va a la vez. ● pulsar · ○ gatillo a medias · ─ mantener · flechas: dirección del stick · una columna partida son dos mitades rápidas, y · es una mitad vacía.</div>`;
+  body.innerHTML = h + '</div>';
+}
+function rerenderG(){
+  const sc = {}; body.querySelectorAll('[data-gscroll]').forEach(e=> sc[e.dataset.gscroll] = e.scrollLeft);
+  rerender();
+  body.querySelectorAll('[data-gscroll]').forEach(e=>{ if(sc[e.dataset.gscroll]) e.scrollLeft = sc[e.dataset.gscroll]; });
+}
+const nextO = list=> list.length ? Math.max(...list.map(x=> x[1].o)) + 1 : 0;
+function newStaff(f){
+  const id = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  staffs[id] = normS({ name: '', color: RCOL[glist().length % RCOL.length], bpm: 80, rows: ['R2', 'L2', 'I', 'D'], cols: [1, 1, 1, 1, 1, 1, 1, 1], o: nextO(gin(f)), f });
+  return id;
+}
+/* menús de pentagramas y carpetas */
+function destList(kind, id){
+  const out = [['', 'Inicio', 0]];
+  const walk = (p, d)=> flist(p).forEach(([fid])=>{ if(kind === 'f' && isInside(fid, id)) return; out.push([fid, fName(fid), d]); walk(fid, d + 1); });
+  walk('', 1); return out;
+}
+function staffMenu(btn, id){
+  gMenu(btn, `<div class="mhd">${esc(gName(staffs[id]))}</div>
+    ${gview === 'list' ? `<button data-gx="edit" data-gg="${id}">Ver y editar</button>` : ''}
+    <button data-gx="move" data-gg="${id}" data-gk="s">Mover a otra carpeta…</button>
+    <button data-gx="up" data-gg="${id}">Subir en la lista</button>
+    <button data-gx="dup" data-gg="${id}">Duplicar</button>
+    <button data-gx="del" data-gg="${id}">Borrar</button>`);
+}
+function folderMenu(btn, id){
+  gMenu(btn, `<div class="mhd">📁 ${esc(fName(id))}</div>
+    <button data-gx="fren" data-gg="${id}">Renombrar</button>
+    <button data-gx="fcol" data-gg="${id}">Cambiar color</button>
+    <button data-gx="move" data-gg="${id}" data-gk="f">Mover a otra carpeta…</button>
+    <button data-gx="fup" data-gg="${id}">Subir en la lista</button>
+    <button data-gx="fdel" data-gg="${id}">Borrar carpeta</button>`);
+}
+function swapUp(list, id){ const i = list.findIndex(x=> x[0] === id); if(i <= 0) return false; const a = list[i - 1][1], b = list[i][1]; const o = a.o; a.o = b.o; b.o = o; if(a.o === b.o) b.o -= 1; return true; }
+function gxAct(a, id, k, dest, btn){
+  if(a === 'move'){ const src = k === 'f' ? fPar(gfold[id]) : sFold(staffs[id]); const L = menu.style.left, T = menu.style.top; menu.innerHTML = `<div class="mhd">Mover a…</div>` + destList(k, id).map(([fid, n, d])=> `<button data-gx="mvto" data-gg="${id}" data-gk="${k}" data-ga="${fid}"${fid === src ? ' disabled' : ''} style="padding-left:${14 + d * 16}px !important">${fid ? '📁 ' : '⌂ '}${esc(n)}${fid === src ? ' · aquí' : ''}</button>`).join(''); menu.style.left = L; menu.style.top = Math.max(8, Math.min(innerHeight - menu.offsetHeight - 8, parseFloat(T) || 8)) + 'px'; return; }
+  closeMenu();
+  if(a === 'edit'){ gview = 'full'; try{ localStorage.setItem('ml_gview', 'full'); }catch(e){} gEdit.add(id); rerender(); const b = $(`.blk[data-gid="${id}"]`); if(b) b.scrollIntoView({ block: 'start' }); return; }
+  if(a === 'fren'){ const n = prompt('Nombre de la carpeta', gfold[id].name); if(n === null) return; snapG(); gfold[id].name = n.trim(); saveF(); rerenderG(); return; }
+  snapG();
+  if(a === 'mvto'){
+    if(k === 'f'){ if(dest && isInside(dest, id)){ undoG.pop(); return; } gfold[id].p = dest; gfold[id].o = nextO(flist(dest).filter(x=> x[0] !== id)); saveF(); }
+    else { staffs[id].f = dest; staffs[id].o = nextO(gin(dest).filter(x=> x[0] !== id)); saveG(); }
+    rerenderG(); toast('Movido a ' + fName(dest)); return;
+  }
+  if(a === 'up'){ if(!swapUp(gin(sFold(staffs[id])), id)){ undoG.pop(); return; } saveG(); rerenderG(); return; }
+  if(a === 'dup'){ const g = staffs[id], nid = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); staffs[nid] = normS(Object.assign(JSON.parse(JSON.stringify(g)), { name: gName(g) + ' (copia)', o: g.o + .5 })); saveG(); rerenderG(); toast('Duplicado'); return; }
+  if(a === 'del'){ if(!confirm('¿Borrar el pentagrama «' + gName(staffs[id]) + '»?')){ undoG.pop(); return; } delete staffs[id]; gEdit.delete(id); saveG(); rerenderG(); toast('Borrado · ↶ para deshacer'); return; }
+  if(a === 'fcol'){ gfold[id].color = RCOL[(RCOL.indexOf(gfold[id].color) + 1) % RCOL.length]; saveF(); rerenderG(); return; }
+  if(a === 'fup'){ if(!swapUp(flist(fPar(gfold[id])), id)){ undoG.pop(); return; } saveF(); rerenderG(); return; }
+  if(a === 'fdel'){
+    const par = fPar(gfold[id]), n = fCount(id);
+    if(!confirm('¿Borrar la carpeta «' + fName(id) + '»?' + (n || flist(id).length ? '\n\nLo que tiene dentro pasa a «' + fName(par) + '».' : ''))){ undoG.pop(); return; }
+    gin(id).forEach(([sid])=> staffs[sid].f = par); flist(id).forEach(([cid])=> gfold[cid].p = par);
+    delete gfold[id]; saveF(); saveG(); rerenderG(); toast('Carpeta borrada · ↶ para deshacer'); return;
+  }
+}
+/* elegir dirección para una casilla de stick */
+const dpop = document.createElement('div'); dpop.className = 'dpop'; document.body.appendChild(dpop);
+let dTarget = null;
+function openDir(el, gid, r, c, h){
+  dTarget = { gid, r, c, h };
+  const cur = cellParts(staffs[gid], r, c)[h];
+  dpop.innerHTML = ['↖', '↑', '↗', '←', '─', '→', '↙', '↓', '↘'].map(a=> `<button data-dir="${a}" class="${a === cur ? 'on' : ''}" title="${a === '─' ? 'mantener la dirección anterior' : ''}">${a}</button>`).join('') + `<button data-dir="" class="dclr">borrar</button>`;
+  dpop.classList.add('open');
+  const b = el.getBoundingClientRect(), w = dpop.offsetWidth, hh = dpop.offsetHeight;
+  dpop.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px';
+  dpop.style.top = (b.bottom + 6 + hh > innerHeight ? b.top - hh - 6 : b.bottom + 6) + 'px';
+}
+function closeDir(){ dpop.classList.remove('open'); dTarget = null; }
+dpop.addEventListener('click', e=>{
+  const b = e.target.closest('[data-dir]'); if(!b || !dTarget) return;
+  const g = staffs[dTarget.gid]; if(!g) return closeDir();
+  snapG(); setPart(g, dTarget.r, dTarget.c, dTarget.h, b.dataset.dir); saveG(); closeDir(); rerenderG();
+});
+function gMenu(btn, html){
+  menu.innerHTML = html; menu.classList.add('open');
+  const b = btn.getBoundingClientRect(), w = menu.offsetWidth, hh = menu.offsetHeight;
+  menu.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left)) + 'px';
+  menu.style.top = Math.max(8, b.bottom + 6 + hh > innerHeight ? b.top - hh - 6 : b.bottom + 6) + 'px';
+}
+function gMenuAct(a, gid, arg){
+  const g = staffs[gid]; if(!g) return; closeMenu(); snapG();
+  if(a === 'split'){ const c = +arg; g.cols[c] = g.cols[c] === 2 ? 1 : 2; g.rows.forEach(r=>{ const p = g.cells[r][c].split('|'); g.cells[r][c] = g.cols[c] === 2 ? (p[0] || '') + '|' : (p[0] || p[1] || ''); }); }
+  if(a === 'ins'){ const c = +arg; g.cols.splice(c, 0, 1); g.rows.forEach(r=> g.cells[r].splice(c, 0, '')); }
+  if(a === 'dup'){ const c = +arg; g.cols.splice(c + 1, 0, g.cols[c]); g.rows.forEach(r=> g.cells[r].splice(c + 1, 0, g.cells[r][c])); }
+  if(a === 'delc'){ const c = +arg; if(g.cols.length <= 1){ undoG.pop(); toast('Tiene que quedar al menos un tiempo'); return; } g.cols.splice(c, 1); g.rows.forEach(r=> g.cells[r].splice(c, 1)); }
+  if(a === 'clrc'){ const c = +arg; g.rows.forEach(r=> g.cells[r][c] = g.cols[c] === 2 ? '|' : ''); }
+  if(a === 'rup' || a === 'rdown'){ const i = g.rows.indexOf(arg), j = a === 'rup' ? i - 1 : i + 1; if(j < 0 || j >= g.rows.length){ undoG.pop(); return; } [g.rows[i], g.rows[j]] = [g.rows[j], g.rows[i]]; }
+  if(a === 'rdel'){ g.rows = g.rows.filter(r=> r !== arg); delete g.cells[arg]; }
+  if(a === 'radd'){ g.rows.push(arg); g.cells[arg] = g.cols.map(s=> s === 2 ? '|' : ''); }
+  staffs[gid] = normS(g); saveG(); rerenderG();
+}
+/* reproducir un pentagrama */
+function staffSlots(g){
+  const out = [], last = {}, beat = 60000 / g.bpm;
+  g.cols.forEach((s, c)=>{
+    for(let h = 0; h < s; h++){
+      const st = { b: {}, ls: null, rs: null, l2: 0, r2: 0, d: beat / s, c: '', col: c, half: h, fr: {} };
+      g.rows.forEach(r=>{
+        const v = cellParts(g, r, c)[h] || '', k = ROWK[r];
+        if(ISSTICK(r)){ let vec = ARV[v] || null; if(ARV[v]) st.fr[r] = 1; if(v === '─') vec = last[r] || null; last[r] = vec; st[k] = vec; return; }
+        if(v === '●' || v === '○') st.fr[r] = 1;
+        let on = v === '●' || v === '○' || (v === '─' && last[r]); last[r] = !!on;
+        if(!on) return;
+        if(ISTRIG(r)) st[k] = v === '○' || (v === '─' && last[r + 'h']) ? .4 : 1; else st.b[k] = 1;
+        if(ISTRIG(r) && v !== '─') last[r + 'h'] = v === '○';
+      });
+      out.push(st);
+    }
+  });
+  /* cada golpe nuevo nace del centro: si lo siguiente es un golpe nuevo de la misma pieza (no "─ mantener"),
+     esa pieza se suelta un instante al final del golpe actual. También al volver del último al primero. */
+  const res = [];
+  out.forEach((st, i)=>{
+    const nx = out[i + 1] || out[0], rel = [];
+    g.rows.forEach(r=>{
+      const k = ROWK[r], on = ISSTICK(r) ? !!st[k] : ISTRIG(r) ? st[k] > 0 : !!st.b[k];
+      if(on && nx && nx.fr[r]) rel.push(r);
+    });
+    if(!rel.length){ res.push(st); return; }
+    const gap = Math.min(90, st.d * .3), a = Object.assign({}, st, { d: st.d - gap }), z = Object.assign({}, st, { b: Object.assign({}, st.b), d: gap, gap: true });
+    rel.forEach(r=>{ const k = ROWK[r]; if(ISSTICK(r)) z[k] = null; else if(ISTRIG(r)) z[k] = 0; else delete z.b[k]; });
+    res.push(a, z);
+  });
+  return res;
+}
+let sp = null, actx = null, metro = true; try{ metro = localStorage.getItem('ml_metro') !== '0'; }catch(e){}
+function tick(acc){
+  if(!metro) return;
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if(actx.state === 'suspended') actx.resume();
+    const o = actx.createOscillator(), gn = actx.createGain(), t0 = actx.currentTime;
+    o.frequency.value = acc ? 1660 : 1100; gn.gain.setValueAtTime(.22, t0); gn.gain.exponentialRampToValueAtTime(.001, t0 + .05);
+    o.connect(gn); gn.connect(actx.destination); o.start(t0); o.stop(t0 + .06);
+  }catch(e){}
+}
+function openStaffPlay(gid){
+  const g = staffs[gid]; if(!g) return;
+  stopPlayer(); stopStaff();
+  try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume && actx.resume(); }catch(e){}
+  play.innerHTML = `<div class="pk" role="dialog"><div class="pkh"><span>${esc(gName(g))}</span><button data-plx="1">Cerrar</button></div>
+    <div class="padwrap">${PAD}</div><div class="spstaff">${g.rows.length ? staffGrid('play', g, false) : ''}</div><div class="plkeys"></div>
+    <div class="plctl"><button data-sp="prev" aria-label="Anterior">‹</button><button data-sp="toggle" class="sptog" aria-label="Pausa">❚❚</button><button data-sp="next" aria-label="Siguiente">›</button><span class="sep"></span>
+      <button class="chip" data-sp="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-sp="fast" aria-label="Más rápido">+</button><span class="sep"></span>
+      <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button></div><div class="plhint">el personaje mira a la derecha →</div></div>`;
+  play.classList.add('open');
+  sp = { gid, g, slots: staffSlots(g), i: -1, run: true, t: 0, svg: $('svg', play) };
+  spNext();
+}
+function spShow(i){
+  sp.i = i; const st = sp.slots[i]; if(!st) return;
+  padApply(sp.svg, st);
+  if(st.gap) return;
+  $('.plkeys', play).textContent = keysText(st);
+  play.querySelectorAll('.spstaff .now').forEach(e=> e.classList.remove('now'));
+  play.querySelectorAll(`.spstaff [data-c="${st.col}"][data-h="${st.half}"]`).forEach(e=> e.classList.add('now'));
+  const th = play.querySelectorAll('.spstaff .stn')[st.col]; if(th){ th.classList.add('now'); const sc = $('.spstaff .stf-scroll', play); if(sc){ const x = th.offsetLeft - sc.clientWidth / 2; sc.scrollLeft = Math.max(0, x); } }
+  if(st.half === 0) tick(st.col === 0);
+}
+function spNext(){
+  if(!sp || !sp.slots.length) return; clearTimeout(sp.t);
+  const n = sp.i >= sp.slots.length - 1 ? 0 : sp.i + 1;
+  spShow(n);
+  if(sp.run) sp.t = setTimeout(spNext, sp.slots[n].d);
+}
+function spSetRun(r){ sp.run = r; $('.sptog', play).textContent = r ? '❚❚' : '▶'; clearTimeout(sp.t); if(r) sp.t = setTimeout(spNext, 200); }
+function stopStaff(){ if(sp){ clearTimeout(sp.t); sp = null; } }
+play.addEventListener('click', e=>{
+  if(!sp) return;
+  const b = e.target.closest('[data-sp]'); if(!b) return;
+  const a = b.dataset.sp;
+  if(a === 'toggle') return spSetRun(!sp.run);
+  if(a === 'next' || a === 'prev'){
+    spSetRun(false); const n = sp.slots.length, d = a === 'next' ? 1 : -1; let j = sp.i;
+    do { j = (j + d + n) % n; } while(sp.slots[j].gap && j !== sp.i);
+    spShow(j); return;
+  }
+  if(a === 'slow' || a === 'fast'){
+    const g = staffs[sp.gid]; if(!g) return;
+    g.bpm = Math.max(20, Math.min(300, g.bpm + (a === 'fast' ? 5 : -5))); saveG();
+    sp.slots = staffSlots(g); $('.spbpm', play).textContent = '♩ ' + g.bpm; return;
+  }
+  if(a === 'metro'){ metro = !metro; try{ localStorage.setItem('ml_metro', metro ? '1' : '0'); }catch(err){} b.textContent = metro ? '🔊' : '🔇'; b.classList.toggle('on', metro); }
+});
+/* clics de la pestaña Pentagramas */
+function staffClick(t){
+  if(t.closest('[data-gundo]')){ if(undoG.length){ const u = JSON.parse(undoG.pop()); staffs = u.s; gfold = u.f; saveG(); saveF(); rerenderG(); toast('Deshecho'); } return true; }
+  if(t.closest('[data-gview]')){ gview = gview === 'list' ? 'full' : 'list'; try{ localStorage.setItem('ml_gview', gview); }catch(e){} rerender(); return true; }
+  if(t.closest('[data-gnew]')){ snapG(); const id = newStaff(curFold()); gEdit.add(id); if(gview === 'list'){ gview = 'full'; try{ localStorage.setItem('ml_gview', 'full'); }catch(e){} } saveG(); rerender(); const inp = $(`[data-gid="${id}"] [data-gname]`); if(inp){ inp.scrollIntoView({ block: 'center' }); inp.focus(); } return true; }
+  if(t.closest('[data-fnew]')){ const n = prompt('Nombre de la carpeta', ''); if(n === null) return true; snapG(); const id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), p = curFold(); gfold[id] = normF({ name: n.trim(), color: RCOL[Object.keys(gfold).length % RCOL.length], p, o: nextO(flist(p)) }); saveF(); rerenderG(); return true; }
+  const fm = t.closest('[data-fmenu]'); if(fm){ folderMenu(fm, fm.dataset.fmenu); return true; }
+  const fo = t.closest('[data-fold]'); if(fo){ go({ t: 'gf', id: fo.dataset.fold, ty: 'g' }); return true; }
+  const blk = t.closest('[data-gid]'); if(!blk) return false;
+  const gid = blk.dataset.gid, g = staffs[gid]; if(!g) return true;
+  if(t.closest('[data-gplay]')){ openStaffPlay(gid); return true; }
+  const gmn = t.closest('[data-gmenu]'); if(gmn){ staffMenu(gmn, gid); return true; }
+  if(blk.classList.contains('glrow')){ openStaffPlay(gid); return true; }
+  if(t.closest('[data-gedit]')){ gEdit.has(gid) ? gEdit.delete(gid) : gEdit.add(gid); rerenderG(); return true; }
+  if(t.closest('[data-gcolor]')){ snapG(); g.color = RCOL[(RCOL.indexOf(g.color) + 1) % RCOL.length]; saveG(); rerenderG(); return true; }
+  const bp = t.closest('[data-gbpm]'); if(bp){ snapG(); g.bpm = Math.max(20, Math.min(300, g.bpm + +bp.dataset.gbpm)); saveG(); rerenderG(); return true; }
+  if(t.closest('[data-gaddcol]')){ snapG(); g.cols.push(1); g.rows.forEach(r=> g.cells[r].push('')); saveG(); rerenderG(); const sc = $(`[data-gscroll="${gid}"]`); if(sc) sc.scrollLeft = sc.scrollWidth; return true; }
+  const ar = t.closest('[data-gaddrow]'); if(ar){ const free = ROWS.filter(r=> !g.rows.includes(r)); if(!free.length){ toast('Ya están todas las filas'); return true; } gMenu(ar, `<div class="mhd">Añadir fila</div>` + free.map(r=> `<button data-gm="radd" data-gg="${gid}" data-ga="${r}">${esc(ROWL[r])}</button>`).join('')); return true; }
+  const gc = t.closest('[data-gcol]'); if(gc){ const c = +gc.dataset.gcol; gMenu(gc, `<div class="mhd">Tiempo ${c + 1}</div><button data-gm="split" data-gg="${gid}" data-ga="${c}">${g.cols[c] === 2 ? 'Unir las dos mitades' : 'Partir en dos mitades'}</button><button data-gm="ins" data-gg="${gid}" data-ga="${c}">Insertar un tiempo antes</button><button data-gm="dup" data-gg="${gid}" data-ga="${c}">Duplicar</button><button data-gm="clrc" data-gg="${gid}" data-ga="${c}">Vaciar</button><button data-gm="delc" data-gg="${gid}" data-ga="${c}">Borrar</button>`); return true; }
+  const gr = t.closest('[data-grow]'); if(gr){ const r = gr.dataset.grow; gMenu(gr, `<div class="mhd">${esc(ROWL[r])}</div><button data-gm="rup" data-gg="${gid}" data-ga="${r}">Subir fila</button><button data-gm="rdown" data-gg="${gid}" data-ga="${r}">Bajar fila</button><button data-gm="rdel" data-gg="${gid}" data-ga="${r}">Quitar fila</button>`); return true; }
+  const cell = t.closest('.stg.editing [data-r]');
+  if(cell){
+    const r = cell.dataset.r, c = +cell.dataset.c, h = +cell.dataset.h;
+    if(ISSTICK(r)){ openDir(cell, gid, r, c, h); return true; }
+    const cyc = ISTRIG(r) ? ['', '●', '○', '─'] : ['', '●', '─'], cur = cellParts(g, r, c)[h] || '';
+    snapG(); setPart(g, r, c, h, cyc[(cyc.indexOf(cur) + 1) % cyc.length]); saveG(); rerenderG(); return true;
+  }
+  if(!gEdit.has(gid) && t.closest('.stg')){ openStaffPlay(gid); return true; }
+  return false;
+}
+
 /* --- pestaña Rutinas --- */
 const nCards = r=> r.items.filter(x=> typeof x === 'string').length;
 const HB = (i, first)=> `<span class="hacts"><button data-hadd="${i}" title="Añadir fichas aquí" aria-label="Añadir fichas aquí">+</button>${first ? '' : `<button data-up="${i}" title="Subir" aria-label="Subir">↑</button>`}<button data-rm="${i}" title="Quitar" aria-label="Quitar">×</button></span>`;
@@ -1104,7 +1484,7 @@ function renderRut(){
     let inner = '', grid = [];
     const flush = ()=>{ if(grid.length){ inner += `<div class="grid">${grid.join('')}</div>`; grid = []; } };
     r.items.forEach((x, i)=>{
-      if(typeof x === 'string'){ grid.push(card(BYN.get(x) || { n: x, l: 0, t: 'x', d: 'ya no está en la guía', h: '' }, false, i)); return; }
+      if(typeof x === 'string'){ grid.push(x.startsWith('pg:') ? staffCard(x.slice(3), i) : card(BYN.get(x) || { n: x, l: 0, t: 'x', d: 'ya no está en la guía', h: '' }, false, i)); return; }
       flush();
       if(x.h === 1) inner += `<div class="rh1" data-ii="${i}"><input class="rt1" data-hed="t" value="${esc(x.t)}" placeholder="título…" autocomplete="off" spellcheck="false">${HB(i, i === 0)}</div>`;
       else inner += `<div class="rh2" data-ii="${i}"><div class="rh2a"><input class="rt2" data-hed="t" value="${esc(x.t)}" placeholder="ejercicio…" autocomplete="off" spellcheck="false">${HB(i, i === 0)}</div><textarea class="rd2" data-hed="d" rows="1" placeholder="explicación del ejercicio…">${esc(x.d)}</textarea></div>`;
@@ -1119,6 +1499,10 @@ function renderRut(){
   h += `<button class="chip" data-rnew="1" style="margin:12px 0;padding:10px 16px !important;font-weight:700">+ nueva rutina</button>`;
   body.innerHTML = h + '</div>';
   body.querySelectorAll('.rd2').forEach(fit);
+}
+function staffCard(id, ri){
+  const g = staffs[id], nb = 2 + (ri > 0 ? 1 : 0);
+  return `<div class="card" data-name="pg:${esc(id)}" style="background:${g ? g.color + '33' : '#e5e5ea'};min-height:${nb * 34 + 14}px"><b>♪ ${esc(g ? gName(g) : 'Pentagrama borrado')}</b><span class="an">${esc(g ? g.note : 'ya no existe en Pentagramas')}</span><span class="sb">Pentagrama${g ? ' · ♩ ' + g.bpm + ' · ' + g.cols.length + ' tiempos' : ''}</span><span class="acts">${g ? '<button class="pl" data-play="1" title="Reproducir" aria-label="Reproducir">▶</button>' : ''}<button data-rm="${ri}" title="Quitar de la rutina" aria-label="Quitar de la rutina">×</button>${ri > 0 ? `<button data-up="${ri}" title="Subir" aria-label="Subir">↑</button>` : ''}</span></div>`;
 }
 function fit(ta){ ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
 /* fin de la sección que empieza en el título/subtítulo i: antes del siguiente título del mismo nivel o superior */
@@ -1157,7 +1541,9 @@ function drawPick(){
   const sec0 = r.items.slice(0, pickAt);
   const row = x=> { const inn = sec0.lastIndexOf(x.n) > -1 && sec0.slice(sec0.lastIndexOf(x.n)).every(y=> typeof y === 'string'); return `<button class="prow${inn ? ' in' : ''}" data-pn="${esc(x.n)}"><span class="pd" style="background:${NFILL[x.l]}"></span><span class="pn">${esc(x.n)}<small>${esc(x.f.name)}</small></span><span class="pi">${inn ? '✓' : '+'}</span></button>`; };
   const sec = (title, its)=> its.length ? `<div class="pkt">${title}</div>` + its.map(row).join('') : '';
-  const h = sec('Mando', ALL.filter(x=> x.t === 'm' && hit(x))) + sec('Técnica', ALL.filter(x=> x.t === 't' && hit(x))) + sec('Conceptos', ALL.filter(x=> x.t === 'c' && hit(x)));
+  const grow = ([id, g])=>{ const n = 'pg:' + id, inn = sec0.lastIndexOf(n) > -1 && sec0.slice(sec0.lastIndexOf(n)).every(y=> typeof y === 'string'); return `<button class="prow${inn ? ' in' : ''}" data-pn="${esc(n)}"><span class="pd" style="background:${g.color}"></span><span class="pn">♪ ${esc(gName(g))}<small>Pentagrama · 📁 ${esc(fName(sFold(g)))}</small></span><span class="pi">${inn ? '✓' : '+'}</span></button>`; };
+  const gs = glist().filter(([id, g])=> !qq || norm(gName(g)).includes(qq) || norm(g.note).includes(qq));
+  const h = (gs.length ? `<div class="pkt">Pentagramas</div>` + gs.map(grow).join('') : '') + sec('Mando', ALL.filter(x=> x.t === 'm' && hit(x))) + sec('Técnica', ALL.filter(x=> x.t === 't' && hit(x))) + sec('Conceptos', ALL.filter(x=> x.t === 'c' && hit(x)));
   $('#pkl').innerHTML = h || `<div class="empty">Nada con «${esc(pickQ)}».</div>`;
 }
 function closePick(){ if(!pick.classList.contains('open')) return; pick.classList.remove('open'); pick.innerHTML = ''; pickId = null; if(ty() === 'r') rerender(); }
@@ -1236,7 +1622,7 @@ function menuAct(a){
   closeMenu();
   if(a === 'theme'){ const d = !document.documentElement.classList.contains('dark'); document.documentElement.classList.toggle('dark', d); try{ localStorage.setItem('ml_theme', d ? 'dark' : 'light'); }catch(e){} }
   if(a === 'export'){
-    const blob = new Blob([JSON.stringify({ format: 'melee-datos', version: 2, updated: new Date().toISOString(), checks, routines }, null, 1)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ format: 'melee-datos', version: 3, updated: new Date().toISOString(), checks, routines, staffs, folders: gfold }, null, 1)], { type: 'application/json' });
     const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = 'melee-datos-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=> URL.revokeObjectURL(u), 2000);
     toast('Copia guardada');
   }
@@ -1250,9 +1636,11 @@ $('#imp').addEventListener('change', e=>{
     try{
       const o = JSON.parse(r.result);
       if(!o || o.format !== 'melee-datos' || typeof o.checks !== 'object' || Array.isArray(o.checks)) throw 0;
-      if(!confirm('¿Juntar esta copia con lo que ya tienes?\n\nNo se borra nada: se añaden los conseguidos y las rutinas de la copia que no tengas.')) return;
+      if(!confirm('¿Juntar esta copia con lo que ya tienes?\n\nNo se borra nada: se añaden los conseguidos, las rutinas y los pentagramas de la copia que no tengas.')) return;
       Object.entries(o.checks).forEach(([n, t])=>{ if(!isDone(n)) checks[n] = t || new Date().toISOString(); });
       if(o.routines && typeof o.routines === 'object' && !Array.isArray(o.routines)){ snapR(); Object.entries(o.routines).forEach(([id, r])=>{ if(!routines[id]) routines[id] = normR(r); }); saveR(); }
+      if(o.staffs && typeof o.staffs === 'object' && !Array.isArray(o.staffs)){ snapG(); Object.entries(o.staffs).forEach(([id, g])=>{ if(!staffs[id]) staffs[id] = normS(g); }); saveG(); }
+      if(o.folders && typeof o.folders === 'object' && !Array.isArray(o.folders)){ Object.entries(o.folders).forEach(([id, x])=>{ if(!gfold[id]) gfold[id] = normF(x); }); saveF(); }
       saveChecks(); rerender(); toast('Copia cargada');
     }catch(err){ toast('Ese archivo no es una copia de MELEE'); }
   };
@@ -1266,8 +1654,13 @@ document.addEventListener('click', e=>{
   if(t.closest('#notebtn')){ lad.classList.contains('open') ? closeLad() : openLad(); return; }
   const mi = t.closest('[data-mi]'); if(mi){ menuAct(mi.dataset.mi); return; }
   const at = t.closest('[data-addto]'); if(at){ closeMenu(); addTo(at.dataset.addto, at.dataset.addn); return; }
-  if(!t.closest('#menu') && !t.closest('[data-v=menu]')) closeMenu();
+  const gm = t.closest('[data-gm]'); if(gm){ gMenuAct(gm.dataset.gm, gm.dataset.gg, gm.dataset.ga); return; }
+  const gx = t.closest('[data-gx]'); if(gx){ if(gx.disabled) return; gxAct(gx.dataset.gx, gx.dataset.gg, gx.dataset.gk, gx.dataset.ga || '', gx); return; }
+  if(dpop.classList.contains('open') && !t.closest('.dpop')){ closeDir(); if(!t.closest('.stg.editing [data-r]')) return; }
+  if(!t.closest('#menu') && !t.closest('[data-v=menu]') && !t.closest('[data-add]') && !t.closest('[data-fmenu],[data-gmenu]')) closeMenu();
   if(!t.closest('#app')) return;
+  const go2 = t.closest('[data-gopen]'); if(go2){ go({ t: 'gf', id: go2.dataset.gopen, ty: 'g' }); return; }
+  if((cur().t === 'root' || cur().t === 'gf') && ty() === 'g' && staffClick(t)) return;
   const v = t.closest('[data-v]'); if(v){ const a = v.dataset.v; if(a === 'back') back(); if(a === 'fwd') fwd(); if(a === 'home'){ q = ''; qIn.value = ''; if(cur().t !== 'root') go({ t: 'root', ty: ty() }); } if(a === 'menu') openMenu(v); return; }
   const fam = t.closest('[data-fam]'); if(fam){ go({ t: 'fam', id: fam.dataset.fam }); return; }
   const lv = t.closest('[data-lv]'); if(lv){ const k = +lv.dataset.lv; filt.l = filt.l === k ? null : k; rerender(); return; }
@@ -1288,12 +1681,15 @@ document.addEventListener('click', e=>{
   if(R && t.closest('[data-up]')){ const i = +t.closest('[data-up]').dataset.up; snapR(); [R.items[i - 1], R.items[i]] = [R.items[i], R.items[i - 1]]; saveR(); rerender(); return; }
   const c = t.closest('.card'); if(!c) return;
   const n = c.dataset.name;
+  if(n.startsWith('pg:')){ openStaffPlay(n.slice(3)); return; }
   if(t.closest('[data-add]')){ addFlow(n, t.closest('[data-add]')); return; }
   if(t.closest('[data-play]')){ openPlay(n); return; }
   if(t.closest('[data-ck]')){ const on = toggle(n); if(filt.pend && on || R){ rerender(); } else { c.classList.toggle('done', on); t.closest('[data-ck]').classList.toggle('on', on); } toast(on ? 'Conseguido' : 'Desmarcado'); return; }
   copy(n);
 });
 document.addEventListener('input', e=>{
+  const gb = e.target.closest && e.target.closest('[data-gid]');
+  if(gb && staffs[gb.dataset.gid]){ if(e.target.matches('[data-gname]')){ staffs[gb.dataset.gid].name = e.target.value; saveG(); } if(e.target.matches('[data-gnote]')){ staffs[gb.dataset.gid].note = e.target.value; saveG(); } return; }
   const b = e.target.closest && e.target.closest('[data-rid]'); if(!b || !routines[b.dataset.rid]) return;
   if(e.target.matches('[data-rname]')){ routines[b.dataset.rid].name = e.target.value; saveR(); }
   if(e.target.matches('[data-rnote]')){ routines[b.dataset.rid].note = e.target.value; saveR(); }
@@ -1302,38 +1698,43 @@ document.addEventListener('input', e=>{
 qIn.addEventListener('input', e=>{
   q = e.target.value;
   if(!q.trim()){ if(cur().t === 'search') back(); return; }
-  if(cur().t === 'search') render(false); else go({ t: 'search', ty: ty() === 'r' ? 't' : ty() });
+  if(cur().t === 'search') render(false); else go({ t: 'search', ty: ty() === 'r' || ty() === 'g' ? 't' : ty() });
 });
 document.addEventListener('keydown', e=>{
-  if(e.key === 'Enter' && e.target.matches && e.target.matches('[data-rname],.rt1,.rt2')){ e.preventDefault(); e.target.blur(); return; }
+  if(e.key === 'Enter' && e.target.matches && e.target.matches('[data-rname],.rt1,.rt2,[data-gname]')){ e.preventDefault(); e.target.blur(); return; }
   if(e.key !== 'Escape') return;
   if(document.getElementById('ml-gh').classList.contains('open')) return;
+  if(dpop.classList.contains('open')){ closeDir(); return; }
   if(play.classList.contains('open')){ closePlay(); return; }
   if(pick.classList.contains('open')){ closePick(); return; }
   if(menu.classList.contains('open')){ closeMenu(); return; }
   if(lad.classList.contains('open')){ closeLad(); return; }
-  if(e.target.matches('[data-rname],[data-rnote],[data-hed]')){ e.target.blur(); return; }
+  if(e.target.matches('[data-rname],[data-rnote],[data-hed],[data-gname],[data-gnote]')){ e.target.blur(); return; }
   if(e.target.matches('input')){ if(q){ q = ''; qIn.value = ''; if(cur().t === 'search') back(); } qIn.blur(); return; }
   back();
 });
 window.mlApply = function(m){
   checks = m.c || {}; routines = {}; Object.entries(m.r || {}).forEach(([id, r])=> routines[id] = normR(r));
-  try{ localStorage.setItem(CK, JSON.stringify(checks)); localStorage.setItem(RK, JSON.stringify(routines)); }catch(e){}
-  const a = document.activeElement; if(a && a.matches && a.matches('[data-rname],[data-rnote],[data-hed],#pkq')) return;
+  staffs = {}; Object.entries(m.s || {}).forEach(([id, g])=> staffs[id] = normS(g));
+  gfold = {}; Object.entries(m.f || {}).forEach(([id, x])=> gfold[id] = normF(x)); try{ localStorage.setItem(FK, JSON.stringify(gfold)); }catch(e){}
+  try{ localStorage.setItem(CK, JSON.stringify(checks)); localStorage.setItem(RK, JSON.stringify(routines)); localStorage.setItem(GK, JSON.stringify(staffs)); }catch(e){}
+  const a = document.activeElement; if(a && a.matches && a.matches('[data-rname],[data-rnote],[data-hed],[data-gname],[data-gnote],#pkq')) return;
+  if(sp || dpop.classList.contains('open')) return;
   if(pick.classList.contains('open')) drawPick(); rerender();
 };
-window.mlData = ()=> ({ c: checks, r: routines });
+window.mlData = ()=> ({ c: checks, r: routines, s: staffs, f: gfold });
+window.mlNormS = normS; window.mlNormF = normF;
 window.mlNormR = normR;
 
 render(true);
-if(migrated) setTimeout(()=> window.mlDirty && window.mlDirty(), 0);
+if(migrated || bootDirtyG) setTimeout(()=> window.mlDirty && window.mlDirty(), 0);
 const bh = document.getElementById('boot-hide');
 if(bh) requestAnimationFrame(()=> requestAnimationFrame(()=> bh.remove()));
 })();
 </script>
 <script>
 /* ================= GUARDADO EN GITHUB =================
-   Los conseguidos y las rutinas viven en melee-datos.json dentro de tu repositorio.
+   Los conseguidos, las rutinas y los pentagramas viven en melee-datos.json dentro de tu repositorio.
    Al marcar algo se sube a los pocos segundos; al abrir la app se baja lo último. Si dos aparatos cambian a la vez, se juntan. */
 (function(){
 "use strict";
@@ -1393,7 +1794,9 @@ function saveBase(o){ try{ localStorage.setItem(BASEK, S(o)); }catch(e){} }
 const sortMap = m=>{ const o = {}; Object.keys(m || {}).sort().forEach(k=> o[k] = m[k]); return o; };
 const nrMap = m=>{ const o = {}; Object.keys(m || {}).sort().forEach(k=> o[k] = window.mlNormR(m[k])); return o; };
 const ckMap = m=>{ const o = {}; Object.keys(m || {}).sort().forEach(k=> o[k] = m[k] || ''); return o; };
-const snap = ()=>{ const d = window.mlData(); return { c: ckMap(d.c), r: nrMap(d.r) }; };
+const nsMap = m=>{ const o = {}; Object.keys(m || {}).sort().forEach(k=> o[k] = window.mlNormS(m[k])); return o; };
+const nfMap = m=>{ const o = {}; Object.keys(m || {}).sort().forEach(k=> o[k] = window.mlNormF(m[k])); return o; };
+const snap = ()=>{ const d = window.mlData(); return { c: ckMap(d.c), r: nrMap(d.r), s: nsMap(d.s), f: nfMap(d.f) }; };
 const valid = o=> !!o && o.format === 'melee-datos' && o.checks && typeof o.checks === 'object' && !Array.isArray(o.checks);
 
 /* ---------- fusión a tres bandas: lo último común (b), lo de aquí (l) y lo de GitHub (r) ---------- */
@@ -1429,16 +1832,17 @@ async function sync(){
         if(!txt){ const rr = await ghApi('/contents/' + path + '?ref=' + encodeURIComponent(gh.branch), { raw: true }); txt = await rr.text(); }
         let o = null; try{ o = JSON.parse(txt); }catch(e){}
         if(!valid(o)) throw new Error('el archivo ' + FILE + ' de GitHub no es de MELEE');
-        remote = { c: ckMap(o.checks), r: nrMap(o.routines && typeof o.routines === 'object' && !Array.isArray(o.routines) ? o.routines : {}) };
+        const okm = v=> v && typeof v === 'object' && !Array.isArray(v);
+        remote = { c: ckMap(o.checks), r: nrMap(okm(o.routines) ? o.routines : {}), s: nsMap(okm(o.staffs) ? o.staffs : {}), f: nfMap(okm(o.folders) ? o.folders : {}) };
       }
       let base = loadBase(); if(base && !(base.c && typeof base.c === 'object' && 'r' in base)) base = { c: base, r: null };
       const local = snap();
       let merged;
       if(remote && firstMode === 'replace') merged = remote;
-      else if(remote) merged = { c: mapMerge(base && base.c, local.c, remote.c), r: mapMerge(base && base.r, local.r, remote.r) };
+      else if(remote) merged = { c: mapMerge(base && base.c, local.c, remote.c), r: mapMerge(base && base.r, local.r, remote.r), s: mapMerge(base && base.s, local.s, remote.s), f: mapMerge(base && base.f, local.f, remote.f) };
       else merged = local;
       if(!remote || S(merged) !== S(remote)){
-        const body = { message: 'MELEE: ' + new Date().toLocaleString('es-ES'), content: b64enc(S({ format: 'melee-datos', version: 2, updated: new Date().toISOString(), checks: merged.c, routines: merged.r }, null, 1)), branch: gh.branch };
+        const body = { message: 'MELEE: ' + new Date().toLocaleString('es-ES'), content: b64enc(S({ format: 'melee-datos', version: 3, updated: new Date().toISOString(), checks: merged.c, routines: merged.r, staffs: merged.s, folders: merged.f }, null, 1)), branch: gh.branch };
         if(sha) body.sha = sha;
         const p = await ghApi('/contents/' + path, { method: 'PUT', body });
         if(p.status === 409 || p.status === 422) continue;
