@@ -275,7 +275,7 @@ svg{display:block;}
     <div class="bar search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:8px;opacity:.6;flex-shrink:0"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" id="q" placeholder="buscar…" autocomplete="off" spellcheck="false"></div>
     <div class="bar"><button class="bt" data-v="menu" title="Más" aria-label="Más opciones"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>
   </div>
-  <div class="tabs"><button class="tab" data-tab="m">Mando</button><button class="tab" data-tab="t">Técnica</button><button class="tab" data-tab="c">Conceptos</button><button class="tab" data-tab="r">Rutinas</button><button class="tab" data-tab="g">Pentagramas</button></div>
+  <div class="tabs"><button class="tab" data-tab="m">Mando</button><button class="tab" data-tab="t">Técnica</button><button class="tab" data-tab="c">Conceptos</button><button class="tab" data-tab="g">Pentagramas</button></div>
   <div class="body" id="body"></div>
 </div>
 <div class="menu" id="menu"></div>
@@ -931,7 +931,7 @@ function fallback(n){ try{ const t = document.createElement('textarea'); t.value
 /* --- navegación --- */
 const body = $('#body'), qIn = $('#q');
 const TABN = { m: 'Mando', t: 'Técnica', c: 'Conceptos', r: 'Rutinas', g: 'Pentagramas' }, ALLN = { m: 'Todo el mando', t: 'Todas las técnicas', c: 'Todos los conceptos' };
-let tab0 = 't'; try{ const v = localStorage.getItem('ml_tab'); if(['c', 'r', 'm', 'g'].includes(v)) tab0 = v; }catch(e){}
+let tab0 = 't'; try{ const v = localStorage.getItem('ml_tab'); if(['c', 'm', 'g'].includes(v)) tab0 = v; }catch(e){}
 
 let stack = [{ t: 'root', ty: tab0 }], pos = 0, q = '', filt = { l: null, pend: false };
 const cur = ()=> stack[pos];
@@ -987,7 +987,7 @@ function card(x, showFam, ri){
   }
   const an = ANIM[x.n] ? `<button class="pl" data-play="1" title="Ver en el mando" aria-label="Ver en el mando">▶</button>` : '';
   const nb = 2 + (inR ? (ri > 0 ? 1 : 0) : 0) + (an ? 1 : 0);
-  const acts = an + `<button class="${d ? 'on' : ''}" data-ck="1" title="Marcar conseguido" aria-label="Marcar conseguido">✓</button>` + (inR ? `<button data-rm="${ri}" title="Quitar de la rutina" aria-label="Quitar de la rutina">×</button>${ri > 0 ? `<button data-up="${ri}" title="Subir" aria-label="Subir">↑</button>` : ''}` : `<button data-add="1" title="Añadir a una rutina" aria-label="Añadir a una rutina">+</button>`);
+  const acts = an + `<button class="${d ? 'on' : ''}" data-ck="1" title="Marcar conseguido" aria-label="Marcar conseguido">✓</button>` + (inR ? `<button data-rm="${ri}" title="Quitar de la rutina" aria-label="Quitar de la rutina">×</button>${ri > 0 ? `<button data-up="${ri}" title="Subir" aria-label="Subir">↑</button>` : ''}` : '');
   return `<div class="card${d ? ' done' : ''}" data-name="${esc(x.n)}" style="background:${NFILL[x.l] || '#e5e5ea'};min-height:${nb * 34 + 14}px"><b>${esc(x.n)}</b><span class="an">${esc(x.d)}</span>${sb}<span class="acts">${acts}</span></div>`;
 }
 
