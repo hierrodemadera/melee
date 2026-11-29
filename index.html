@@ -176,6 +176,18 @@ svg{display:block;}
 .stg.editing [data-gcol],.stg.editing [data-grow]{cursor:pointer;text-decoration:underline dotted;}
 .stg .now{background:rgba(47,140,245,.22) !important;}
 .spstaff{padding:8px 14px 0;}
+.pmodes{padding:8px 14px 0;align-items:center;}
+.gpst{font-size:12px;opacity:.55;margin-left:auto;}
+.gpst.on{opacity:.9;color:#2ecc40;}
+.pxinfo{text-align:center;font-size:14px;padding:6px 14px 0;min-height:20px;}
+.plctl .pxgo{width:44px;height:40px;border-radius:12px;background:var(--h);font-size:18px;font-weight:700;}
+.stg .gok{background:rgba(46,204,64,.35) !important;}
+.stg .gmeh{background:rgba(255,193,7,.45) !important;}
+.stg .gbad{background:rgba(255,65,54,.35) !important;}
+.stg [data-off]{position:relative;}
+.stg [data-off]::after{content:attr(data-off);position:absolute;left:0;right:0;bottom:-1px;font-size:8px;line-height:1;opacity:.75;text-align:center;}
+@keyframes gerr{0%{background:rgba(255,65,54,.55);}100%{background:transparent;}}
+.stg .stl.gerr{animation:gerr .5s;}
 .spbpm{font-size:14px;font-weight:600;min-width:52px;text-align:center;}
 .dpop{position:fixed;z-index:960;display:none;grid-template-columns:repeat(3,44px);gap:4px;padding:8px;background:var(--solid);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3),0 0 0 .5px var(--b);}
 .dpop.open{display:grid;}
@@ -1245,7 +1257,7 @@ function renderStaffs(fid){
   let h = `<div class="page">`;
   if(F) h += `<div class="fh" style="background:${F.color};color:${isDark(F.color) ? '#fff' : '#1c1c1e'}">📁 ${esc(fName(fid))}</div>`;
   h += `<div class="chips" style="padding-top:6px"><span class="rcount">${[fl.length ? plural(fl.length, 'carpeta', 'carpetas') : '', gl.length || !fl.length ? plural(gl.length, 'pentagrama', 'pentagramas') : ''].filter(Boolean).join(' · ')}</span>
-    <span style="margin-left:auto;display:flex;gap:6px"><button class="chip" data-gview="1" title="Cambiar vista">${gview === 'list' ? '▦ Completo' : '≣ Lista'}</button><button class="chip" data-gundo="1"${undoG.length ? '' : ' disabled'}>↶ Deshacer</button></span></div>`;
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="chip" data-gpad="1" title="Tocar el mando sin pentagrama">🎮</button><button class="chip" data-gview="1" title="Cambiar vista">${gview === 'list' ? '▦ Completo' : '≣ Lista'}</button><button class="chip" data-gundo="1"${undoG.length ? '' : ' disabled'}>↶ Deshacer</button></span></div>`;
   if(fl.length) h += `<div class="list" style="margin-bottom:12px">${fl.map(([id, x])=> `<div class="row frow" data-fold="${id}" role="button" tabindex="0"><span class="sq fsq" style="background:${x.color}"></span><span class="rn">${esc(fName(id))}</span><span class="rs">${fCount(id)}</span><button class="gbtn" data-fmenu="${id}" title="Más" aria-label="Opciones de la carpeta">⋯</button>${CHEV}</div>`).join('')}</div>`;
   if(!gl.length && !fl.length) h += `<div class="empty">${fid ? 'Carpeta vacía.' : 'No hay pentagramas.'} Crea uno abajo.</div>`;
   if(gl.length){
@@ -1394,18 +1406,28 @@ function tick(acc){
     o.connect(gn); gn.connect(actx.destination); o.start(t0); o.stop(t0 + .06);
   }catch(e){}
 }
-function openStaffPlay(gid){
+let pmode = 'ver'; try{ const v = localStorage.getItem('ml_pmode'); if(v === 'libre' || v === 'ritmo') pmode = v; }catch(e){}
+function openStaffPlay(gid, mode){
   const g = staffs[gid]; if(!g) return;
   stopPlayer(); stopStaff();
+  pmode = mode || pmode; try{ localStorage.setItem('ml_pmode', pmode); }catch(e){}
   try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume && actx.resume(); }catch(e){}
-  play.innerHTML = `<div class="pk" role="dialog"><div class="pkh"><span>${esc(gName(g))}</span><button data-plx="1">Cerrar</button></div>
-    <div class="padwrap">${PAD}</div><div class="spstaff">${g.rows.length ? staffGrid('play', g, false) : ''}</div><div class="plkeys"></div>
-    <div class="plctl"><button data-sp="prev" aria-label="Anterior">‹</button><button data-sp="toggle" class="sptog" aria-label="Pausa">❚❚</button><button data-sp="next" aria-label="Siguiente">›</button><span class="sep"></span>
+  const M = (k, n)=> `<button class="chip${pmode === k ? ' on' : ''}" data-pm="${k}">${n}</button>`;
+  let ctl;
+  if(pmode === 'ver') ctl = `<div class="plctl"><button data-sp="prev" aria-label="Anterior">‹</button><button data-sp="toggle" class="sptog" aria-label="Pausa">❚❚</button><button data-sp="next" aria-label="Siguiente">›</button><span class="sep"></span>
       <button class="chip" data-sp="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-sp="fast" aria-label="Más rápido">+</button><span class="sep"></span>
-      <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button></div><div class="plhint">el personaje mira a la derecha →</div></div>`;
+      <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}</div><div class="plhint">el personaje mira a la derecha →</div>`;
+  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}</div><div class="plhint">a tu ritmo: avanza cuando haces lo que marca la columna · lo vacío es soltar</div>`;
+  else ctl = `<div class="pxinfo"></div><div class="plctl"><button data-px="go" class="pxgo" aria-label="Empezar">▶</button><span class="sep"></span>
+      <button class="chip" data-px="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-px="fast" aria-label="Más rápido">+</button><span class="sep"></span>
+      <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}</div><div class="plhint">4 golpes de entrada y empieza · verde a tiempo · amarillo antes/tarde · rojo no llegó</div>`;
+  play.innerHTML = `<div class="pk" role="dialog"><div class="pkh"><span>${esc(gName(g))}</span><button data-plx="1">Cerrar</button></div>
+    <div class="chips pmodes">${M('ver', '▶ Ver')}${M('libre', '🎮 Libre')}${M('ritmo', '🎮 Con ritmo')}<span class="gpst"></span></div>
+    <div class="padwrap">${PAD}</div><div class="spstaff">${g.rows.length ? staffGrid('play', g, false) : ''}</div><div class="plkeys"></div>${ctl}</div>`;
   play.classList.add('open');
-  sp = { gid, g, slots: staffSlots(g), i: -1, run: true, t: 0, svg: $('svg', play) };
-  spNext();
+  padStatus(); startPadLoop();
+  if(pmode === 'ver'){ sp = { gid, g, slots: staffSlots(g), i: -1, run: true, t: 0, svg: $('svg', play) }; spNext(); }
+  else pxStart(gid, pmode);
 }
 function spShow(i){
   sp.i = i; const st = sp.slots[i]; if(!st) return;
@@ -1424,10 +1446,10 @@ function spNext(){
   if(sp.run) sp.t = setTimeout(spNext, sp.slots[n].d);
 }
 function spSetRun(r){ sp.run = r; $('.sptog', play).textContent = r ? '❚❚' : '▶'; clearTimeout(sp.t); if(r) sp.t = setTimeout(spNext, 200); }
-function stopStaff(){ if(sp){ clearTimeout(sp.t); sp = null; } }
+function stopStaff(){ if(sp){ clearTimeout(sp.t); sp = null; } px = null; padOn = false; vAllOff(); }
 play.addEventListener('click', e=>{
-  if(!sp) return;
   const b = e.target.closest('[data-sp]'); if(!b) return;
+  if(!sp){ if(b.dataset.sp === 'metro'){ metro = !metro; try{ localStorage.setItem('ml_metro', metro ? '1' : '0'); }catch(err){} b.textContent = metro ? '🔊' : '🔇'; b.classList.toggle('on', metro); } return; }
   const a = b.dataset.sp;
   if(a === 'toggle') return spSetRun(!sp.run);
   if(a === 'next' || a === 'prev'){
@@ -1440,11 +1462,269 @@ play.addEventListener('click', e=>{
     g.bpm = Math.max(20, Math.min(300, g.bpm + (a === 'fast' ? 5 : -5))); saveG();
     sp.slots = staffSlots(g); $('.spbpm', play).textContent = '♩ ' + g.bpm; return;
   }
-  if(a === 'metro'){ metro = !metro; try{ localStorage.setItem('ml_metro', metro ? '1' : '0'); }catch(err){} b.textContent = metro ? '🔊' : '🔇'; b.classList.toggle('on', metro); }
+  if(a === 'metro' && sp){ metro = !metro; try{ localStorage.setItem('ml_metro', metro ? '1' : '0'); }catch(err){} b.textContent = metro ? '🔊' : '🔇'; b.classList.toggle('on', metro); }
 });
+/* ===== mando de verdad: lo lee la web, suena, y se practica con los pentagramas ===== */
+/* mapeo estándar del navegador para el mando de PS4 */
+const GPB = { 0: 'x', 1: 'o', 2: 's', 3: 't', 4: 'L1', 5: 'R1', 9: 'Opt' };
+const DIRS8 = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
+/* notas (MIDI) de una escala pentatónica de do: cualquier mezcla suena bien */
+const NOTE = { x: 72, s: 74, o: 76, t: 79, R1: 81, L1: 69, Opt: 84, L2: 48, R2: 55 };
+const SNOTE = { I: { '↑': 69, '↗': 67, '→': 64, '↘': 62, '↓': 60, '↙': 57, '←': 55, '↖': 72 } };
+SNOTE.D = {}; Object.keys(SNOTE.I).forEach(k=> SNOTE.D[k] = SNOTE.I[k] + 12);
+const mtof = m=> 440 * Math.pow(2, (m - 69) / 12);
+let gsnd = true; try{ gsnd = localStorage.getItem('ml_gsnd') !== '0'; }catch(e){}
+const sndChip = ()=> `<button class="chip${gsnd ? ' on' : ''}" data-px="snd" title="Sonido del mando">${'🎵'}</button>`;
+const blankIn = ()=>{ const o = {}; ROWS.forEach(r=> o[r] = ''); return o; };
+let padGen = 0, pst = blankIn(), pvec = { I: null, D: null }, ptrig = { L2: 0, R2: 0 }, gconn = false, padOn = false, px = null, voices = {}, outN = null;
+
+function padStatus(){
+  const e = $('.gpst', play); if(!e) return;
+  e.textContent = gconn ? '🎮 mando conectado' : '🎮 pulsa un botón del mando';
+  e.classList.toggle('on', gconn);
+}
+function readPad(){
+  const list = navigator.getGamepads ? navigator.getGamepads() : [];
+  let gp = null; for(const p of list) if(p && p.connected !== false){ gp = p; break; }
+  if(!!gp !== gconn){ gconn = !!gp; padStatus(); }
+  if(!gp) return;
+  const now = performance.now(), ts = gp.timestamp && Math.abs(now - gp.timestamp) < 100 ? gp.timestamp : now;
+  const bv = i=>{ const b = gp.buttons[i]; return b ? (typeof b === 'object' ? (b.value || (b.pressed ? 1 : 0)) : b) : 0; };
+  const ns = {};
+  Object.entries(GPB).forEach(([i, r])=> ns[r] = bv(+i) > .5 ? '●' : '');
+  [['L2', 6], ['R2', 7]].forEach(([r, i])=>{
+    const v = bv(i), was = pst[r]; ptrig[r] = v;
+    ns[r] = v >= (was === '●' ? .75 : .85) ? '●' : v >= (was ? .1 : .15) ? '○' : '';
+  });
+  [['I', 0], ['D', 2]].forEach(([r, a])=>{
+    const x = gp.axes[a] || 0, y = gp.axes[a + 1] || 0, m = Math.hypot(x, y), was = pst[r];
+    pvec[r] = m > .2 ? [x, y] : null;
+    if(m < (was ? .4 : .5)){ ns[r] = ''; return; }
+    const ang = Math.atan2(y, x);
+    if(was){ const c = DIRS8.indexOf(was) * Math.PI / 4; let d = Math.abs(ang - c) % (2 * Math.PI); if(d > Math.PI) d = 2 * Math.PI - d; if(d < Math.PI / 8 + .14){ ns[r] = was; return; } }
+    ns[r] = DIRS8[((Math.round(ang / (Math.PI / 4)) % 8) + 8) % 8];
+  });
+  const ch = [];
+  ROWS.forEach(r=>{ if(ns[r] !== pst[r]) ch.push([r, pst[r], ns[r]]); });
+  pst = ns;
+  ch.forEach(([r, o, n])=>{ vOn(r, n); if(px) pxChange(r, o, n, ts); });
+  if(px && px.svg){
+    const st = { b: {}, ls: pvec.I, rs: pvec.D, l2: ptrig.L2 > .1 ? ptrig.L2 : 0, r2: ptrig.R2 > .1 ? ptrig.R2 : 0 };
+    ['x', 'o', 's', 't', 'L1', 'R1', 'Opt'].forEach(r=>{ if(pst[r]) st.b[ROWK[r]] = 1; });
+    padApply(px.svg, st);
+    if(ch.length){ const k = $('.plkeys', play); if(k) k.textContent = keysText(st); }
+  }
+}
+function startPadLoop(){
+  if(padOn) return; padOn = true; pst = blankIn(); const gen = ++padGen;
+  const loop = ()=>{ if(gen !== padGen) return; if(!padOn || !play.classList.contains('open')){ padOn = false; vAllOff(); return; } try{ readPad(); if(px) pxFrame(); }catch(e){ console.error(e); } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+window.addEventListener('gamepadconnected', ()=>{ if(play.classList.contains('open')){ gconn = true; padStatus(); } });
+window.addEventListener('gamepaddisconnected', ()=>{ gconn = false; padStatus(); });
+
+/* sonido: una voz por pieza; suena mientras la mantienes y se apaga al soltar */
+function audioOut(){
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  if(!outN){ const c = actx.createDynamicsCompressor(), g = actx.createGain(); g.gain.value = .7; g.connect(c); c.connect(actx.destination); outN = g; }
+  return outN;
+}
+function vOff(r){
+  const v = voices[r]; if(!v) return; delete voices[r];
+  try{ const t = actx.currentTime, p = v.gn.gain;
+    if(p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(t); else { p.cancelScheduledValues(t); p.setValueAtTime(Math.max(.0001, v.pk * .3), t); }
+    p.exponentialRampToValueAtTime(.0001, t + .12); v.o.stop(t + .15); }catch(e){}
+}
+function vAllOff(){ Object.keys(voices).forEach(vOff); }
+function vOn(r, v){
+  vOff(r);
+  if(!gsnd || !v) return;
+  const m = ISSTICK(r) ? SNOTE[r][v] : NOTE[r]; if(m == null) return;
+  try{
+    const out = audioOut(); if(actx.state === 'suspended') actx.resume();
+    const t0 = actx.currentTime, o = actx.createOscillator(), gn = actx.createGain();
+    o.type = ISSTICK(r) ? 'sine' : ISTRIG(r) ? 'sawtooth' : 'triangle';
+    o.frequency.value = mtof(m);
+    let node = o; if(ISTRIG(r)){ const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = v === '○' ? 500 : 1100; o.connect(f); node = f; }
+    const pk = ISTRIG(r) ? (v === '○' ? .14 : .32) : ISSTICK(r) ? .32 : .3;
+    gn.gain.setValueAtTime(.0001, t0); gn.gain.exponentialRampToValueAtTime(pk, t0 + .006); gn.gain.exponentialRampToValueAtTime(pk * .3, t0 + .28);
+    node.connect(gn); gn.connect(out); o.start(t0);
+    voices[r] = { o, gn, pk };
+  }catch(e){}
+}
+
+/* lo que pide cada paso del pentagrama (sin los huecos de soltar) */
+function staffSteps(g){
+  const out = [], last = {}, sl = staffSlots(g); let t = 0;
+  sl.forEach(st=>{ if(!st.gap) out.push({ c: st.col, h: st.half, t, d: st.d }); else out[out.length - 1].d += st.d; t += st.d; });
+  out.forEach(s=>{
+    s.exp = {}; s.nw = [];
+    g.rows.forEach(r=>{
+      const v = cellParts(g, r, s.c)[s.h] || '';
+      let e = '';
+      if(v === '─') e = last[r] || '';
+      else if(ISSTICK(r) ? !!ARV[v] : (v === '●' || v === '○')){ e = ISTRIG(r) ? v : ISSTICK(r) ? v : '●'; s.nw.push(r); }
+      last[r] = e; s.exp[r] = e;
+    });
+  });
+  return { steps: out, L: t };
+}
+const cellsOf = (s, r)=> play.querySelectorAll(`.spstaff [data-c="${s.c}"][data-h="${s.h}"]${r ? `[data-r="${r}"]` : ''}`);
+function pxCursor(s){
+  play.querySelectorAll('.spstaff .now').forEach(e=> e.classList.remove('now'));
+  if(!s) return;
+  cellsOf(s).forEach(e=> e.classList.add('now'));
+  const th = play.querySelectorAll('.spstaff .stn')[s.c]; if(th){ th.classList.add('now'); const sc = $('.spstaff .stf-scroll', play); if(sc) sc.scrollLeft = Math.max(0, th.offsetLeft - sc.clientWidth / 2); }
+}
+const RES = ['gok', 'gmeh', 'gbad'];
+function markCell(s, r, cls, txt){ cellsOf(s, r).forEach(e=>{ e.classList.remove(...RES); if(cls) e.classList.add(cls); if(txt != null) e.dataset.off = txt; else delete e.dataset.off; }); }
+function clearStep(s){ cellsOf(s).forEach(e=>{ e.classList.remove(...RES); delete e.dataset.off; }); }
+function flashRow(r){ const row = [...play.querySelectorAll('.spstaff tr')].find(tr=> tr.querySelector(`[data-r="${r}"]`)); const l = row && row.querySelector('.stl'); if(!l) return; l.classList.remove('gerr'); void l.offsetWidth; l.classList.add('gerr'); }
+function pxInfo(h){ const e = $('.pxinfo', play); if(e) e.innerHTML = h; }
+
+function pxStart(gid, mode){
+  const g = staffs[gid], { steps, L } = staffSteps(g);
+  px = { gid, g, mode, steps, L, svg: $('svg', play), i: 0, laps: 0, errs: 0, pend: [] };
+  if(!steps.length){ pxInfo('El pentagrama está vacío.'); return; }
+  if(mode === 'libre'){ pxEnter(0); libreInfo(); }
+  else ritmoReset();
+}
+/* --- libre: sin reloj; el paso cuenta cuando lo haces --- */
+function pxEnter(i){ px.i = i; const s = px.steps[i]; px.need = new Set(s.nw); if(i === 0) px.steps.forEach(clearStep); pxCursor(s); }
+function stepOk(s){ return px.g.rows.every(r=> pst[r] === s.exp[r]); }
+function libreCheck(){
+  for(let k = 0; k <= px.steps.length; k++){
+    const s = px.steps[px.i];
+    if(px.need.size || !stepOk(s)) return;
+    s.nw.forEach(r=> markCell(s, r, 'gok'));
+    const n = px.i + 1;
+    if(n >= px.steps.length){ px.laps++; pxEnter(0); libreInfo(); return; }
+    pxEnter(n); libreInfo();
+  }
+}
+function libreInfo(){ pxInfo(`<b>Tiempo ${px.steps[px.i].c + 1}</b> de ${px.g.cols.length} · vueltas <b>${px.laps}</b> · fallos <b>${px.errs}</b>`); }
+/* --- con ritmo: metrónomo y precisión en milisegundos --- */
+function ritmoReset(){
+  px.run = false; px.T0 = 0; px.exps = []; px.hits = 0; px.tot = 0; px.sum = 0; px.extra = 0; px.lapShown = -1; px.lastStep = -1; px.nextTick = 0;
+  px.steps.forEach(clearStep); pxCursor(px.steps[0]);
+  const b = $('.pxgo', play); if(b) b.textContent = '▶';
+  pxInfo('Pulsa ▶: suenan 4 golpes de entrada y empieza. Se repite en bucle hasta que pares.');
+}
+function ritmoStart(){
+  const g = px.g, { steps, L } = staffSteps(g); px.steps = steps; px.L = L;
+  ritmoReset(); px.run = true; $('.pxgo', play).textContent = '■';
+  try{ audioOut(); if(actx.state === 'suspended') actx.resume(); }catch(e){}
+  px.beat = 60000 / g.bpm;
+  px.lat = actx ? ((actx.outputLatency || 0) + (actx.baseLatency || 0)) * 1000 : 0;
+  px.T0 = performance.now() + 4 * px.beat + 250; px.nextTick = -4;
+  px.genLap = -1; genLap(0);
+  pxInfo('Entrada… 4');
+}
+function tickAt(tPerf, acc){
+  if(!metro) return;
+  try{
+    const out = audioOut(), at = Math.max(actx.currentTime, actx.currentTime + (tPerf - px.lat - performance.now()) / 1000);
+    const o = actx.createOscillator(), gn = actx.createGain();
+    o.frequency.value = acc ? 1660 : 1100; gn.gain.setValueAtTime(.0001, at); gn.gain.exponentialRampToValueAtTime(.35, at + .002); gn.gain.exponentialRampToValueAtTime(.001, at + .05);
+    o.connect(gn); gn.connect(out); o.start(at); o.stop(at + .06);
+  }catch(e){}
+}
+function genLap(n){
+  px.steps.forEach((s, k)=> s.nw.forEach(r=> px.exps.push({ t: px.T0 + n * px.L + s.t, r, v: s.exp[r], k, w: Math.min(130, s.d * .5), lap: n, done: false })));
+  px.genLap = n;
+}
+function ritmoFrame(now){
+  /* metrónomo: programa los golpes un poco antes */
+  while(px.T0 + px.nextTick * px.beat < now + 120){
+    const k = px.nextTick, tt = px.T0 + k * px.beat;
+    tickAt(tt, k < 0 ? k === -4 : k % px.g.cols.length === 0);
+    px.nextTick++;
+  }
+  if(now < px.T0){ pxInfo('Entrada… ' + Math.max(1, Math.ceil((px.T0 - now) / px.beat))); return; }
+  const el = now - px.T0, lap = Math.floor(el / px.L), pos = el - lap * px.L;
+  while(px.genLap < lap + 1) genLap(px.genLap + 1);
+  let k = 0; while(k + 1 < px.steps.length && px.steps[k + 1].t <= pos) k++;
+  const sid = lap * 1e4 + k;
+  if(sid !== px.lastStep){ px.lastStep = sid; clearStep(px.steps[k]); pxCursor(px.steps[k]); }
+  /* lo que no llegó */
+  px.exps.forEach(e=>{ if(!e.done && now > e.t + e.w){ e.done = true; px.tot++; markCell(px.steps[e.k], e.r, 'gbad'); } });
+  px.exps = px.exps.filter(e=> !e.done || now - e.t < 2000);
+  ritmoInfo(lap);
+}
+function ritmoInfo(lap){
+  const m = px.hits ? Math.round(px.sum / px.hits) : 0;
+  pxInfo(`vuelta <b>${lap + 1}</b> · a tiempo <b>${px.hits}</b>/${px.tot}${px.hits ? ` · media <b>${Math.abs(m)} ms ${m > 0 ? 'tarde' : m < 0 ? 'antes' : ''}</b>` : ''}${px.extra ? ` · de más ${px.extra}` : ''}`);
+}
+function ritmoOnset(r, n, ts){
+  const near = (a, b)=>{ if(!ISSTICK(r)) return true; const d = Math.abs(DIRS8.indexOf(a) - DIRS8.indexOf(b)) % 8; return Math.min(d, 8 - d) <= 1; };
+  let best = null;
+  px.exps.forEach(e=>{ if(e.done || e.r !== r || Math.abs(ts - e.t) > e.w || !near(n, e.v)) return; if(!best || Math.abs(ts - e.t) < Math.abs(ts - best.t)) best = e; });
+  if(!best){ if(ts > px.T0 - 150){ px.extra++; flashRow(r); } return; }
+  best.done = true; px.tot++;
+  const off = Math.round(ts - best.t), good = Math.abs(off) <= 40;
+  if(good || Math.abs(off) <= best.w){ px.hits++; px.sum += off; }
+  markCell(px.steps[best.k], r, good ? 'gok' : 'gmeh', (off > 0 ? '+' : '') + off);
+}
+/* --- común --- */
+function pxChange(r, o, n, ts){
+  if(px.mode === 'free') return;
+  if(px.mode === 'libre'){
+    const s = px.steps[px.i];
+    if(n){
+      if(s.nw.includes(r) && n === s.exp[r]) px.need.delete(r);
+      else if(n !== s.exp[r]) px.pend.push({ r, v: n, t: ts });
+    }
+    libreCheck(); return;
+  }
+  if(!px.run || !n) return;
+  if(o && !(ISSTICK(r) && o !== n)) return;   /* solo cuenta el golpe que nace (o un cambio de dirección del stick) */
+  ritmoOnset(r, n, ts);
+}
+function pxFrame(){
+  if(px.mode === 'free') return;
+  const now = performance.now();
+  if(px.mode === 'libre'){
+    /* un error cuenta si se queda puesto un instante (así no castiga el paso por una diagonal) */
+    px.pend = px.pend.filter(p=>{
+      if(now - p.t < 70) return true;
+      const s = px.steps[px.i];
+      if(pst[p.r] === p.v && p.v !== s.exp[p.r]){ px.errs++; flashRow(p.r); libreInfo(); }
+      return false;
+    });
+    return;
+  }
+  if(px.run) ritmoFrame(now);
+}
+play.addEventListener('click', e=>{
+  const m = e.target.closest('[data-pm]'); if(m){ const gid = (px && px.gid) || (sp && sp.gid); if(gid) openStaffPlay(gid, m.dataset.pm); return; }
+  const b = e.target.closest('[data-px]'); if(!b) return;
+  const a = b.dataset.px;
+  if(a === 'snd'){ gsnd = !gsnd; try{ localStorage.setItem('ml_gsnd', gsnd ? '1' : '0'); }catch(err){} if(!gsnd) vAllOff(); b.classList.toggle('on', gsnd); b.textContent = '🎵'; return; }
+  if(!px) return;
+  if(a === 'restart'){ px.laps = 0; px.errs = 0; px.pend = []; pxEnter(0); libreInfo(); return; }
+  if(a === 'go'){ px.run ? ritmoReset() : ritmoStart(); return; }
+  if(a === 'slow' || a === 'fast'){
+    const g = staffs[px.gid]; if(!g) return;
+    g.bpm = Math.max(20, Math.min(300, g.bpm + (a === 'fast' ? 5 : -5))); saveG();
+    $('.spbpm', play).textContent = '♩ ' + g.bpm; if(px.run) ritmoStart(); return;
+  }
+});
+window.mlPad = ()=> ({ px, pst, voices });
+/* tocar sin pentagrama: el mando suena y se ve */
+function openPadFree(){
+  stopPlayer(); stopStaff();
+  try{ audioOut(); actx.resume && actx.resume(); }catch(e){}
+  play.innerHTML = `<div class="pk" role="dialog"><div class="pkh"><span>Mando que suena</span><button data-plx="1">Cerrar</button></div>
+    <div class="chips pmodes"><span class="gpst"></span></div><div class="padwrap">${PAD}</div><div class="plkeys">nada pulsado</div>
+    <div class="plctl">${sndChip()}</div><div class="plhint">cada botón es una nota · el stick izquierdo grave, el derecho agudo · los gatillos suenan más fuerte cuanto más hundidos</div></div>`;
+  play.classList.add('open');
+  px = { mode: 'free', svg: $('svg', play) };
+  padStatus(); startPadLoop();
+}
 /* clics de la pestaña Pentagramas */
 function staffClick(t){
   if(t.closest('[data-gundo]')){ if(undoG.length){ const u = JSON.parse(undoG.pop()); staffs = u.s; gfold = u.f; saveG(); saveF(); rerenderG(); toast('Deshecho'); } return true; }
+  if(t.closest('[data-gpad]')){ openPadFree(); return true; }
   if(t.closest('[data-gview]')){ gview = gview === 'list' ? 'full' : 'list'; try{ localStorage.setItem('ml_gview', gview); }catch(e){} rerender(); return true; }
   if(t.closest('[data-gnew]')){ snapG(); const id = newStaff(curFold()); gEdit.add(id); if(gview === 'list'){ gview = 'full'; try{ localStorage.setItem('ml_gview', 'full'); }catch(e){} } saveG(); rerender(); const inp = $(`[data-gid="${id}"] [data-gname]`); if(inp){ inp.scrollIntoView({ block: 'center' }); inp.focus(); } return true; }
   if(t.closest('[data-fnew]')){ const n = prompt('Nombre de la carpeta', ''); if(n === null) return true; snapG(); const id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), p = curFold(); gfold[id] = normF({ name: n.trim(), color: RCOL[Object.keys(gfold).length % RCOL.length], p, o: nextO(flist(p)) }); saveF(); rerenderG(); return true; }
