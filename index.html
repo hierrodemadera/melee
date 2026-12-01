@@ -165,6 +165,14 @@ svg{display:block;}
 .stg .stn{font-size:11px;font-weight:600;opacity:.5;height:22px;min-width:38px;}
 .stg .stl{position:sticky;left:0;z-index:1;background:var(--solid);font-size:13px;font-weight:700;text-align:left;padding:0 10px;white-space:nowrap;min-width:74px;}
 .stg .stl.r-tr{color:#2f8cf5;}
+.stg .stl.sd{padding:0;min-width:112px;}
+.stg .stl .sdw{display:flex;height:36px;}
+.stg .stl .sdh{flex:1;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.stg .stl .sdh + .sdh{border-left:1px dashed var(--b);}
+.stg .stl.r-tr .sdh.on{background:rgba(47,140,245,.16);}
+.stg .stl.r-st .sdh.on{background:rgba(230,81,0,.14);}
+:root.dark .stg .stl.r-st .sdh.on{background:rgba(255,171,64,.16);}
+.stg .stl:not(.sd){min-width:112px;}
 .stg .stl.r-st{color:#e65100;}
 :root.dark .stg .stl.r-st{color:#ffab40;}
 .stg td{width:38px;min-width:38px;height:36px;font-size:19px;line-height:1;}
@@ -1177,6 +1185,13 @@ function padInfo(k){
 
 /* --- pentagramas --- */
 const ROWS = ['L2', 'R2', 'L1', 'R1', 't', 'o', 'x', 's', 'I', 'D', 'Opt'];
+/* lado del mando de cada fila: las de la izquierda y las de la derecha se pintan en su mitad */
+const ROWSIDE = { L1: 'l', L2: 'l', I: 'l', R1: 'r', R2: 'r', D: 'r' };
+function rowLabel(r){
+  const sd = ROWSIDE[r]; if(!sd) return esc(ROWL[r]);
+  const n = `<span class="sdh on">${esc(ROWL[r])}</span>`, e = '<span class="sdh"></span>';
+  return `<span class="sdw sd-${sd}">${sd === 'l' ? n + e : e + n}</span>`;
+}
 const ROWL = { L2: 'L2', R2: 'R2', L1: 'L1', R1: 'R1', t: '△', o: '○', x: '✕', s: '▢', I: 'Stick I', D: 'Stick D', Opt: 'Options' };
 const ROWK = { L2: 'l2', R2: 'r2', L1: 'l1', R1: 'r1', t: 't', o: 'o', x: 'x', s: 's', I: 'ls', D: 'rs', Opt: 'opt' };
 const ISSTICK = r=> r === 'I' || r === 'D', ISTRIG = r=> r === 'L2' || r === 'R2';
@@ -1229,7 +1244,7 @@ function setPart(g, r, c, h, v){ const p = cellParts(g, r, c); p[h] = v; g.cells
 
 function staffGrid(id, g, edit){
   const head = `<tr class="sth"><th class="stl"></th>${g.cols.map((s, c)=> `<th class="stn${s === 2 ? ' sp' : ''}"${edit ? ` data-gcol="${c}"` : ''}>${c + 1}</th>`).join('')}</tr>`;
-  const body = g.rows.map(r=> `<tr><th class="stl r-${ISSTICK(r) ? 'st' : ISTRIG(r) ? 'tr' : 'bt'}"${edit ? ` data-grow="${r}"` : ''}>${esc(ROWL[r])}</th>${g.cols.map((s, c)=>{
+  const body = g.rows.map(r=> `<tr><th class="stl r-${ISSTICK(r) ? 'st' : ISTRIG(r) ? 'tr' : 'bt'}${ROWSIDE[r] ? ' sd' : ''}"${edit ? ` data-grow="${r}"` : ''}>${rowLabel(r)}</th>${g.cols.map((s, c)=>{
     const p = cellParts(g, r, c);
     if(s === 1) return `<td data-r="${r}" data-c="${c}" data-h="0"${edit ? ' class="ed"' : ''}>${esc(p[0])}</td>`;
     return `<td class="sp">${p.map((v, h)=> `<span data-r="${r}" data-c="${c}" data-h="${h}"${edit ? ' class="ed"' : ''}>${v ? esc(v) : '·'}</span>`).join('')}</td>`;
