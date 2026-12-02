@@ -115,22 +115,33 @@ svg{display:block;}
 .hacts{display:flex;gap:4px;flex-shrink:0;}
 .hacts button{width:28px;height:28px;border-radius:8px;background:var(--h);display:flex;align-items:center;justify-content:center;font-size:15px;}
 .hacts button:hover{background:var(--b);}
+/* colores de cada pieza del mando: evitan el azul (cursor), el ámbar, el verde y el rojo (objetivo y resultados) */
+body{--c-L2:#9c27b0;--c-L1:#8d6e63;--c-R2:#8a8a1f;--c-R1:#546e7a;--c-t:#00a38f;--c-o:#f4511e;--c-x:#5e4bc4;--c-s:#d81b60;--c-I:#0097a7;--c-D:#455a64;}
+:root.dark body{--c-L2:#ce93d8;--c-L1:#bcaaa4;--c-R2:#d4d35a;--c-R1:#9fb5c0;--c-t:#4dd6c4;--c-o:#ff8a65;--c-x:#a99cf0;--c-s:#f06292;--c-I:#4dd0e1;--c-D:#cfd8dc;}
 /* mando */
 .padbox{background:var(--panel);border-radius:16px;box-shadow:0 0 0 .5px var(--b);padding:10px 10px 12px;margin-bottom:12px;}
 .padwrap{color:var(--ink);max-width:520px;margin:0 auto;}
 .pad{display:block;width:100%;height:auto;}
 .pad [data-k]{cursor:pointer;}
 .pad .pk-f{fill:transparent;transition:fill .08s,stroke .08s;}
-.pad g.on .pk-f{fill:#2f8cf5;stroke:#2f8cf5;}
+.pad g.on .pk-f{fill:#8e8e93;stroke:#8e8e93;}
+.pad [data-k=l2]{--c:var(--c-L2);} .pad [data-k=l1]{--c:var(--c-L1);} .pad [data-k=r2]{--c:var(--c-R2);} .pad [data-k=r1]{--c:var(--c-R1);}
+.pad [data-k=t]{--c:var(--c-t);} .pad [data-k=o]{--c:var(--c-o);} .pad [data-k=x]{--c:var(--c-x);} .pad [data-k=s]{--c:var(--c-s);}
+.pad [data-k=ls]{--c:var(--c-I);} .pad [data-k=rs]{--c:var(--c-D);}
+.pad g.pc .pk-f{fill:color-mix(in srgb,var(--c) 16%,transparent);stroke:var(--c);}
+.pad g.pc.on .pk-f{fill:var(--c);stroke:var(--c);}
+.pad g.pc.on{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent));}
 .pad g.pk-trig.on .pk-f{fill-opacity:var(--a,1);}
 .pad g.on .pk-s{stroke:#fff;}
 .pad g.sel .pk-f{fill:rgba(47,140,245,.28);stroke:#2f8cf5;}
 .pad .pk-trig{transition:transform .08s;transform-box:fill-box;}
 .pad .pk-cap{transition:transform .07s;}
-.pad .pk-dir{stroke:#2f8cf5;opacity:0;}
+.pad .pk-dir{stroke:var(--c,#8e8e93);opacity:0;}
 .pad g.on .pk-dir{opacity:.85;}
 .pad .pk-cap .pk-f{fill:var(--solid);}
-.pad g.on .pk-cap .pk-f{fill:var(--capon);stroke:#2f8cf5;}
+.pad g.pc .pk-cap .pk-f{fill:color-mix(in srgb,var(--c) 14%,var(--solid));}
+.pad g.on .pk-cap .pk-f{fill:var(--capon);stroke:#8e8e93;}
+.pad g.pc.on .pk-cap .pk-f{fill:var(--c);stroke:var(--c);}
 .padinfo{display:flex;flex-direction:column;gap:2px;padding:8px 6px 0;min-height:52px;}
 .padinfo b{font-size:15px;}
 .padinfo span{font-size:14px;opacity:.75;}
@@ -164,17 +175,14 @@ svg{display:block;}
 .stg th,.stg td{border:1px solid var(--b);text-align:center;}
 .stg .stn{font-size:11px;font-weight:600;opacity:.5;height:22px;min-width:38px;}
 .stg .stl{position:sticky;left:0;z-index:1;background:var(--solid);font-size:13px;font-weight:700;text-align:left;padding:0 10px;white-space:nowrap;min-width:74px;}
-.stg .stl.r-tr{color:#2f8cf5;}
 .stg .stl.sd{padding:0;min-width:112px;}
 .stg .stl .sdw{display:flex;height:36px;}
 .stg .stl .sdh{flex:1;display:flex;align-items:center;justify-content:center;font-size:12px;}
 .stg .stl .sdh + .sdh{border-left:1px dashed var(--b);}
-.stg .stl.r-tr .sdh.on{background:rgba(47,140,245,.16);}
-.stg .stl.r-st .sdh.on{background:rgba(230,81,0,.14);}
-:root.dark .stg .stl.r-st .sdh.on{background:rgba(255,171,64,.16);}
+.stg tr.rc .stl{color:var(--c);}
+.stg tr.rc .stl:not(.sd),.stg tr.rc .stl .sdh.on{background-image:linear-gradient(color-mix(in srgb,var(--c) 20%,transparent),color-mix(in srgb,var(--c) 20%,transparent));}
+.stg tr.rc td{background:color-mix(in srgb,var(--c) 7%,transparent);color:var(--c);}
 .stg .stl:not(.sd){min-width:112px;}
-.stg .stl.r-st{color:#e65100;}
-:root.dark .stg .stl.r-st{color:#ffab40;}
 .stg td{width:38px;min-width:38px;height:36px;font-size:19px;line-height:1;}
 .stg td.sp{padding:0;}
 .stg td.sp span{display:inline-flex;align-items:center;justify-content:center;width:50%;height:36px;font-size:16px;}
@@ -186,16 +194,18 @@ svg{display:block;}
 .spstaff{padding:8px 14px 0;}
 .pmodes{padding:8px 14px 0;align-items:center;}
 .prows{padding:8px 14px 0;align-items:center;}
+.prows .chip.on[style]{background:var(--c) !important;}
+.prows .chip:not(.on)[style]{color:var(--c);}
 .prows .plab{font-size:12px;font-weight:700;opacity:.6;}
 .prows .plab2{font-size:11px;opacity:.45;}
 .spstaff tr.auto td{opacity:.35;}
 .spstaff tr.auto .stl{opacity:.55;}
-.pad g.gh .pk-f{fill:rgba(255,179,0,.38);stroke:#ffb300;stroke-width:3;}
-.pad g.gh.ghh .pk-f{fill:rgba(255,179,0,.18);}
-.pad g.gh.gok .pk-f{fill:rgba(46,204,64,.55);stroke:#2ecc40;}
-.pad g.gh.on:not(.gok) .pk-f{stroke:#ffb300;}
-.pad .pk-gdir{fill:none;stroke:#ffb300;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.85;pointer-events:none;}
-.pad g.gok .pk-gdir{stroke:#2ecc40;}
+.pad g.gh .pk-f{fill:color-mix(in srgb,var(--c,#8e8e93) 55%,transparent);stroke:var(--ink);stroke-width:4;stroke-dasharray:7 5;animation:ghp 1s ease-in-out infinite;}
+.pad g.gh.ghh .pk-f{fill:color-mix(in srgb,var(--c,#8e8e93) 28%,transparent);}
+.pad g.gh.gok .pk-f{fill:var(--c,#8e8e93);stroke:#2ecc40;stroke-width:5;stroke-dasharray:none;animation:none;}
+@keyframes ghp{50%{stroke-opacity:.35;}}
+.pad .pk-gdir{fill:none;stroke:var(--c,#8e8e93);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 6;opacity:.9;pointer-events:none;animation:ghp 1s ease-in-out infinite;}
+.pad g.gok .pk-gdir{stroke:#2ecc40;stroke-dasharray:none;animation:none;}
 .gpst{font-size:12px;opacity:.55;margin-left:auto;}
 .gpst.on{opacity:.9;color:#2ecc40;}
 .pxinfo{text-align:center;font-size:14px;padding:6px 14px 0;min-height:20px;}
@@ -1034,10 +1044,10 @@ function ps(h){
 /* --- mando de PS4 animado --- */
 const PAD = `<svg class="pad" viewBox="150 52 560 438" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
   <!-- gatillos y botones superiores -->
-  <g data-k="l2" class="pk-trig"><path class="pk-f" d="M236 112 C236 88 252 76 272 76 C292 76 306 88 306 112 Z"/></g>
-  <g data-k="r2" class="pk-trig"><path class="pk-f" d="M554 112 C554 88 568 76 588 76 C608 76 624 88 624 112 Z"/></g>
-  <g data-k="l1"><path class="pk-f" d="M226 132 C226 120 240 114 266 114 C292 114 314 120 318 132 C318 138 312 140 306 140 L236 140 C230 140 226 138 226 132 Z"/></g>
-  <g data-k="r1"><path class="pk-f" d="M542 132 C546 120 568 114 594 114 C620 114 634 120 634 132 C634 138 630 140 624 140 L554 140 C548 140 542 138 542 132 Z"/></g>
+  <g data-k="l2" class="pk-trig pc"><path class="pk-f" d="M236 112 C236 88 252 76 272 76 C292 76 306 88 306 112 Z"/></g>
+  <g data-k="r2" class="pk-trig pc"><path class="pk-f" d="M554 112 C554 88 568 76 588 76 C608 76 624 88 624 112 Z"/></g>
+  <g data-k="l1" class="pc"><path class="pk-f" d="M226 132 C226 120 240 114 266 114 C292 114 314 120 318 132 C318 138 312 140 306 140 L236 140 C230 140 226 138 226 132 Z"/></g>
+  <g data-k="r1" class="pc"><path class="pk-f" d="M542 132 C546 120 568 114 594 114 C620 114 634 120 634 132 C634 138 630 140 624 140 L554 140 C548 140 542 138 542 132 Z"/></g>
   <!-- cuerpo -->
   <path d="M430 150 L342 150 C322 150 308 138 268 138 C232 138 208 146 198 172 C184 210 176 286 176 362 C176 420 184 458 212 470 C240 480 262 466 276 444 C292 418 304 392 336 388 L430 388"/>
   <path d="M430 150 L518 150 C538 150 552 138 592 138 C628 138 652 146 662 172 C676 210 684 286 684 362 C684 420 676 458 648 470 C620 480 598 466 584 444 C568 418 556 392 524 388 L430 388"/>
@@ -1054,15 +1064,15 @@ const PAD = `<svg class="pad" viewBox="150 52 560 438" xmlns="http://www.w3.org/
   <g data-k="dr"><path class="pk-f" d="M280 226 L298 226 Q304 226 304 232 L304 240 Q304 246 298 246 L280 246 L270 236 Z"/></g>
   <!-- botones de acción -->
   <circle cx="594" cy="236" r="56" stroke-opacity=".35"/>
-  <g data-k="t"><circle class="pk-f" cx="594" cy="199" r="16"/><path class="pk-s" d="M594 191 L602 205 L586 205 Z" stroke-width="2"/></g>
-  <g data-k="x"><circle class="pk-f" cx="594" cy="273" r="16"/><path class="pk-s" d="M587 266 L601 280 M601 266 L587 280" stroke-width="2"/></g>
-  <g data-k="s"><circle class="pk-f" cx="557" cy="236" r="16"/><rect class="pk-s" x="550" y="229" width="14" height="14" rx="1" stroke-width="2"/></g>
-  <g data-k="o"><circle class="pk-f" cx="631" cy="236" r="16"/><circle class="pk-s" cx="631" cy="236" r="7.5" stroke-width="2"/></g>
+  <g data-k="t" class="pc"><circle class="pk-f" cx="594" cy="199" r="16"/><path class="pk-s" d="M594 191 L602 205 L586 205 Z" stroke-width="2"/></g>
+  <g data-k="x" class="pc"><circle class="pk-f" cx="594" cy="273" r="16"/><path class="pk-s" d="M587 266 L601 280 M601 266 L587 280" stroke-width="2"/></g>
+  <g data-k="s" class="pc"><circle class="pk-f" cx="557" cy="236" r="16"/><rect class="pk-s" x="550" y="229" width="14" height="14" rx="1" stroke-width="2"/></g>
+  <g data-k="o" class="pc"><circle class="pk-f" cx="631" cy="236" r="16"/><circle class="pk-s" cx="631" cy="236" r="7.5" stroke-width="2"/></g>
   <!-- botón central -->
   <g data-k="ps"><circle class="pk-f" cx="430" cy="304" r="12"/></g>
   <!-- sticks -->
-  <g data-k="ls"><circle cx="346" cy="322" r="42" stroke-opacity=".55"/><path class="pk-dir" d="M346 322 L346 322" stroke-width="4"/><g class="pk-cap"><circle class="pk-f" cx="346" cy="322" r="27"/><circle cx="346" cy="322" r="17" stroke-opacity=".5"/></g></g>
-  <g data-k="rs"><circle cx="514" cy="322" r="42" stroke-opacity=".55"/><path class="pk-dir" d="M514 322 L514 322" stroke-width="4"/><g class="pk-cap"><circle class="pk-f" cx="514" cy="322" r="27"/><circle cx="514" cy="322" r="17" stroke-opacity=".5"/></g></g>
+  <g data-k="ls" class="pc"><circle cx="346" cy="322" r="42" stroke-opacity=".55"/><path class="pk-dir" d="M346 322 L346 322" stroke-width="4"/><g class="pk-cap"><circle class="pk-f" cx="346" cy="322" r="27"/><circle cx="346" cy="322" r="17" stroke-opacity=".5"/></g></g>
+  <g data-k="rs" class="pc"><circle cx="514" cy="322" r="42" stroke-opacity=".55"/><path class="pk-dir" d="M514 322 L514 322" stroke-width="4"/><g class="pk-cap"><circle class="pk-f" cx="514" cy="322" r="27"/><circle cx="514" cy="322" r="17" stroke-opacity=".5"/></g></g>
 </svg>
 `;
 const DIRS = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0], ne: [.71, -.71], nw: [-.71, -.71], se: [.71, .71], sw: [-.71, .71] };
@@ -1089,6 +1099,7 @@ function parseAnim(str){
   });
 }
 const STICK_C = { ls: [346, 322], rs: [514, 322] };
+
 const KEYN = { x: '✕', o: '○', s: '▢', t: '△', r1: 'R1', l1: 'L1', opt: 'Options' };
 const AR8 = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
 function arrow(v){
@@ -1204,6 +1215,7 @@ function rowLabel(r){
   return `<span class="sdw sd-${sd}">${sd === 'l' ? n + e : e + n}</span>`;
 }
 const ROWL = { L2: 'L2', R2: 'R2', L1: 'L1', R1: 'R1', t: '△', o: '○', x: '✕', s: '▢', I: 'Stick I', D: 'Stick D', Opt: 'Options' };
+const ROWC = new Set(['L2', 'R2', 'L1', 'R1', 't', 'o', 'x', 's', 'I', 'D']);
 const ROWK = { L2: 'l2', R2: 'r2', L1: 'l1', R1: 'r1', t: 't', o: 'o', x: 'x', s: 's', I: 'ls', D: 'rs', Opt: 'opt' };
 const ISSTICK = r=> r === 'I' || r === 'D', ISTRIG = r=> r === 'L2' || r === 'R2';
 const ARV = { '→': [1, 0], '↘': [.71, .71], '↓': [0, 1], '↙': [-.71, .71], '←': [-1, 0], '↖': [-.71, -.71], '↑': [0, -1], '↗': [.71, -.71] };
@@ -1255,7 +1267,7 @@ function setPart(g, r, c, h, v){ const p = cellParts(g, r, c); p[h] = v; g.cells
 
 function staffGrid(id, g, edit){
   const head = `<tr class="sth"><th class="stl"></th>${g.cols.map((s, c)=> `<th class="stn${s === 2 ? ' sp' : ''}"${edit ? ` data-gcol="${c}"` : ''}>${c + 1}</th>`).join('')}</tr>`;
-  const body = g.rows.map(r=> `<tr><th class="stl r-${ISSTICK(r) ? 'st' : ISTRIG(r) ? 'tr' : 'bt'}${ROWSIDE[r] ? ' sd' : ''}"${edit ? ` data-grow="${r}"` : ''}>${rowLabel(r)}</th>${g.cols.map((s, c)=>{
+  const body = g.rows.map(r=> `<tr${ROWC.has(r) ? ` class="rc" style="--c:var(--c-${r})"` : ''}><th class="stl r-${ISSTICK(r) ? 'st' : ISTRIG(r) ? 'tr' : 'bt'}${ROWSIDE[r] ? ' sd' : ''}"${edit ? ` data-grow="${r}"` : ''}>${rowLabel(r)}</th>${g.cols.map((s, c)=>{
     const p = cellParts(g, r, c);
     if(s === 1) return `<td data-r="${r}" data-c="${c}" data-h="0"${edit ? ' class="ed"' : ''}>${esc(p[0])}</td>`;
     return `<td class="sp">${p.map((v, h)=> `<span data-r="${r}" data-c="${c}" data-h="${h}"${edit ? ' class="ed"' : ''}>${v ? esc(v) : '·'}</span>`).join('')}</td>`;
@@ -1434,7 +1446,7 @@ function tick(acc){
 }
 function rowChips(gid, g){
   const m = mineFor(gid, g);
-  return `<div class="chips prows"><span class="plab">Tocas tú:</span>${g.rows.map(r=> `<button class="chip${m.has(r) ? ' on' : ''}" data-prow="${r}">${esc(ROWL[r])}</button>`).join('')}<span class="plab2">lo demás lo toca la web</span></div>`;
+  return `<div class="chips prows"><span class="plab">Tocas tú:</span>${g.rows.map(r=> `<button class="chip${m.has(r) ? ' on' : ''}" data-prow="${r}"${ROWC.has(r) ? ` style="--c:var(--c-${r})"` : ''}>${esc(ROWL[r])}</button>`).join('')}<span class="plab2">lo demás lo toca la web</span></div>`;
 }
 let pmode = 'ver'; try{ const v = localStorage.getItem('ml_pmode'); if(v === 'libre' || v === 'ritmo') pmode = v; }catch(e){}
 function openStaffPlay(gid, mode){
@@ -1447,7 +1459,7 @@ function openStaffPlay(gid, mode){
   if(pmode === 'ver') ctl = `<div class="plctl"><button data-sp="prev" aria-label="Anterior">‹</button><button data-sp="toggle" class="sptog" aria-label="Pausa">❚❚</button><button data-sp="next" aria-label="Siguiente">›</button><span class="sep"></span>
       <button class="chip" data-sp="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-sp="fast" aria-label="Más rápido">+</button><span class="sep"></span>
       <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}</div><div class="plhint">el personaje mira a la derecha →</div>`;
-  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}</div><div class="plhint">en ámbar lo que te toca · espera a que lo hagas · mantener, soltar y lo de la web duran su tiempo</div>`;
+  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}</div><div class="plhint">con borde que late, lo que te toca · se pone verde al acertar · espera a que lo hagas · mantener, soltar y lo de la web duran su tiempo</div>`;
   else ctl = `<div class="pxinfo"></div><div class="plctl"><button data-px="go" class="pxgo" aria-label="Empezar">▶</button><span class="sep"></span>
       <button class="chip" data-px="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-px="fast" aria-label="Más rápido">+</button><span class="sep"></span>
       <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}</div><div class="plhint">4 golpes de entrada y empieza · verde a tiempo · amarillo antes/tarde · rojo no llegó</div>`;
