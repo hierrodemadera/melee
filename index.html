@@ -150,6 +150,7 @@ body.nocol .pad g.pc:not(.on) .pk-cap .pk-f{fill:var(--solid);}
 .card .acts button.pl{background:#2f8cf5;color:#fff;font-size:12px;}
 #play{position:fixed;inset:0;z-index:910;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.35);}
 #play.open{display:flex;}
+#play .pk > *{flex-shrink:0;}
 #play .pk{background:var(--solid);width:100%;max-width:560px;max-height:92vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.3);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));}
 @media (min-width:600px){#play{align-items:center;}#play .pk{border-radius:18px;}}
 #play .padwrap{padding:0 14px;}
@@ -201,6 +202,41 @@ body.nocol .prows .chip:not(.on)[style]{color:inherit;}
 .stg .now{background:rgba(47,140,245,.22) !important;}
 .spstaff{padding:8px 14px 0;}
 .pmodes{padding:8px 14px 0;align-items:center;}
+.osu .ohud{display:flex;justify-content:space-around;padding:4px 14px 0;text-align:center;}
+.osu .ohud b{display:block;font-size:22px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;}
+.osu .ohud span{font-size:11px;opacity:.55;}
+.ogr[data-g=SS],.ogr[data-g=S],.ogb[data-g=SS],.ogb[data-g=S]{color:#f5b301;}
+.ogr[data-g=A],.ogb[data-g=A]{color:#2ecc40;} .ogr[data-g=B],.ogb[data-g=B]{color:#8bc34a;}
+.ogr[data-g=C],.ogb[data-g=C]{color:#ff9800;} .ogr[data-g=D],.ogb[data-g=D]{color:#ff2d2d;}
+.oerr{position:relative;height:34px;margin:6px 26px 0;}
+.oerr i{position:absolute;top:9px;height:5px;border-radius:3px;}
+.oerr .z3{left:0;right:0;background:rgba(255,179,0,.35);} .oerr .z2{left:19.2%;right:19.2%;background:rgba(139,195,74,.5);} .oerr .z1{left:34.6%;right:34.6%;background:rgba(46,204,64,.65);}
+.oerr .mid{left:50%;width:2px;margin-left:-1px;top:2px;height:19px;background:var(--ink);border-radius:0;}
+.oerr b{position:absolute;top:4px;width:3px;height:15px;margin-left:-1.5px;border-radius:2px;animation:otk 5s linear forwards;}
+@keyframes otk{to{opacity:0;}}
+.oerr .oavg{position:absolute;top:-9px;left:50%;margin-left:-5px;font-size:10px;transition:left .25s;}
+.oerr .lab{position:absolute;top:20px;font-size:10px;opacity:.5;} .oerr .lab.l{left:0;} .oerr .lab.r{right:0;}
+.ores{display:flex;gap:14px;align-items:center;padding:10px 14px;margin:8px 14px 0;border-radius:14px;background:var(--h);}
+.ores[hidden]{display:none;}
+.ogb{font-size:46px;font-weight:900;min-width:64px;text-align:center;line-height:1;}
+.oresd{font-size:13px;line-height:1.55;}
+.oresd .chip{margin-top:6px;}
+.oexr{font-weight:700;margin-top:6px;color:#2ecc40;} .oexr.bad{color:#ff2d2d;}
+.oexh{padding:8px 14px 0;font-size:13px;}
+.osp,.otg,.oloop{padding:6px 14px 0;align-items:center;}
+.osp .plab,.oloop .plab{font-size:12px;font-weight:700;opacity:.6;}
+.olpt{font-size:12px;opacity:.75;} .ospd{font-size:12px;opacity:.6;margin-left:4px;}
+.osu .spstaff .stn{cursor:pointer;}
+.osu .spstaff .stn.olp{background:rgba(255,45,45,.16) !important;}
+.osu .spstaff .stn.olpa{box-shadow:inset 0 0 0 2px #ff2d2d;}
+.osu .spstaff td.oout{opacity:.22;}
+.osu .spstaff.ohid td{color:transparent !important;}
+.pad .orings circle{fill:none;stroke:#ff2d2d;stroke-width:4;filter:drop-shadow(0 0 4px rgba(255,45,45,.7));}
+.pad .orings path{fill:#ff2d2d;}
+.pad .opop{font:800 26px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--solid);stroke-width:6px;animation:opop .75s ease-out forwards;pointer-events:none;}
+@keyframes opop{from{transform:translateY(6px);opacity:1;}to{transform:translateY(-16px);opacity:0;}}
+.pad g.gnx:not(.gh) .pk-f{stroke:#ff2d2d;stroke-opacity:.55;stroke-width:3;stroke-dasharray:3 5;}
+
 .prows{padding:8px 14px 0;align-items:center;}
 .prows .chip.on[style]{background:var(--c) !important;}
 .prows .chip:not(.on)[style]{color:var(--c);}
@@ -329,7 +365,7 @@ body.nocol .pad .pk-gdir{stroke:#ff2d2d;}
     <div class="bar search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:8px;opacity:.6;flex-shrink:0"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" id="q" placeholder="buscar…" autocomplete="off" spellcheck="false"></div>
     <div class="bar"><button class="bt" data-v="menu" title="Más" aria-label="Más opciones"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>
   </div>
-  <div class="tabs"><button class="tab" data-tab="m">Mando</button><button class="tab" data-tab="t">Técnica</button><button class="tab" data-tab="c">Conceptos</button><button class="tab" data-tab="g">Pentagramas</button></div>
+  <div class="tabs"><button class="tab" data-tab="m">Mando</button><button class="tab" data-tab="t">Técnica</button><button class="tab" data-tab="c">Conceptos</button><button class="tab" data-tab="g">Pentagramas</button><button class="tab" data-tab="o">OSU</button></div>
   <div class="body" id="body"></div>
 </div>
 <div class="menu" id="menu"></div>
@@ -984,8 +1020,8 @@ function fallback(n){ try{ const t = document.createElement('textarea'); t.value
 
 /* --- navegación --- */
 const body = $('#body'), qIn = $('#q');
-const TABN = { m: 'Mando', t: 'Técnica', c: 'Conceptos', r: 'Rutinas', g: 'Pentagramas' }, ALLN = { m: 'Todo el mando', t: 'Todas las técnicas', c: 'Todos los conceptos' };
-let tab0 = 't'; try{ const v = localStorage.getItem('ml_tab'); if(['c', 'm', 'g'].includes(v)) tab0 = v; }catch(e){}
+const TABN = { m: 'Mando', t: 'Técnica', c: 'Conceptos', r: 'Rutinas', g: 'Pentagramas', o: 'OSU' }, ALLN = { m: 'Todo el mando', t: 'Todas las técnicas', c: 'Todos los conceptos' };
+let tab0 = 't'; try{ const v = localStorage.getItem('ml_tab'); if(['c', 'm', 'g', 'o'].includes(v)) tab0 = v; }catch(e){}
 
 let stack = [{ t: 'root', ty: tab0 }], pos = 0, q = '', filt = { l: null, pend: false };
 const cur = ()=> stack[pos];
@@ -1008,7 +1044,7 @@ function render(anim){
   if(pl && !play.classList.contains('open')) stopPlayer();
   crumb(); body.scrollTop = 0;
   const s = cur();
-  if(s.t === 'root') (s.ty === 'r' ? renderRut() : s.ty === 'g' ? renderStaffs('') : renderRoot()); else if(s.t === 'gf') renderStaffs(s.id); else if(s.t === 'fam') renderFam(DATA.find(f=> f.id === s.id)); else if(s.t === 'all') renderAll(); else renderSearch();
+  if(s.t === 'root') (s.ty === 'r' ? renderRut() : s.ty === 'g' || s.ty === 'o' ? renderStaffs('') : renderRoot()); else if(s.t === 'gf') renderStaffs(s.id); else if(s.t === 'fam') renderFam(DATA.find(f=> f.id === s.id)); else if(s.t === 'all') renderAll(); else renderSearch();
   if(anim && body.firstElementChild) body.firstElementChild.classList.add('in');
 }
 function rerender(){ const y = body.scrollTop; render(false); body.scrollTop = y; }
@@ -1308,8 +1344,9 @@ function renderStaffs(fid){
   let h = `<div class="page">`;
   if(F) h += `<div class="fh" style="background:${F.color};color:${isDark(F.color) ? '#fff' : '#1c1c1e'}">📁 ${esc(fName(fid))}</div>`;
   h += `<div class="chips" style="padding-top:6px"><span class="rcount">${[fl.length ? plural(fl.length, 'carpeta', 'carpetas') : '', gl.length || !fl.length ? plural(gl.length, 'pentagrama', 'pentagramas') : ''].filter(Boolean).join(' · ')}</span>
+    ${ty() === 'o' && fid && gl.length ? `<button class="chip" data-oexam="${fid}" style="margin-left:8px">🏁 Examen${osuSeal[fid] ? ' 🏅' : ''}</button>` : ''}
     <span style="margin-left:auto;display:flex;gap:6px"><button class="chip" data-gpad="1" title="Tocar el mando sin pentagrama">🎮</button>${colChip()}<button class="chip" data-gview="1" title="Cambiar vista">${gview === 'list' ? '▦ Completo' : '≣ Lista'}</button><button class="chip" data-gundo="1"${undoG.length ? '' : ' disabled'}>↶ Deshacer</button></span></div>`;
-  if(fl.length) h += `<div class="list" style="margin-bottom:12px">${fl.map(([id, x])=> `<div class="row frow" data-fold="${id}" role="button" tabindex="0"><span class="sq fsq" style="background:${x.color}"></span><span class="rn">${esc(fName(id))}</span><span class="rs">${fCount(id)}</span><button class="gbtn" data-fmenu="${id}" title="Más" aria-label="Opciones de la carpeta">⋯</button>${CHEV}</div>`).join('')}</div>`;
+  if(fl.length) h += `<div class="list" style="margin-bottom:12px">${fl.map(([id, x])=> `<div class="row frow" data-fold="${id}" role="button" tabindex="0"><span class="sq fsq" style="background:${x.color}"></span><span class="rn">${esc(fName(id))}${ty() === 'o' && osuSeal[id] ? ' 🏅' : ''}</span><span class="rs">${fCount(id)}</span><button class="gbtn" data-fmenu="${id}" title="Más" aria-label="Opciones de la carpeta">⋯</button>${CHEV}</div>`).join('')}</div>`;
   if(!gl.length && !fl.length) h += `<div class="empty">${fid ? 'Carpeta vacía.' : 'No hay pentagramas.'} Crea uno abajo.</div>`;
   if(gl.length){
     if(gview === 'list') h += `<div class="list">${gl.map(([id, g])=> `<div class="row glrow" data-gid="${id}" role="button" tabindex="0"><span class="gsq" style="background:${g.color}"></span><span class="rn">${esc(gName(g))}</span><span class="rs">♩${g.bpm} · ${g.cols.length}</span><button class="gbtn pl" data-gplay="1" title="Reproducir" aria-label="Reproducir">▶</button><button class="gbtn" data-gmenu="1" title="Más" aria-label="Más opciones">⋯</button></div>`).join('')}</div>`;
@@ -1603,7 +1640,8 @@ function ghostApply(svg, s){
 function pxRender(){
   if(!px || !px.svg) return;
   padApply(px.svg, padState(true));
-  if(px.mode === 'libre' || px.mode === 'ritmo') ghostApply(px.svg, pxTarget());
+  if(px.mode === 'libre' || px.mode === 'ritmo') ghostApply(px.svg, px.osu && px.osu.hidden ? null : pxTarget());
+  if(px.osu) osuRender();
 }
 function pxTarget(){
   if(px.mode === 'libre') return px.steps[px.i];
@@ -1690,10 +1728,18 @@ function pxInfo(h){ const e = $('.pxinfo', play); if(e) e.innerHTML = h; }
 
 let prows = {}; try{ prows = JSON.parse(localStorage.getItem('ml_prows') || '{}') || {}; }catch(e){}
 function mineFor(gid, g){ const m = (prows[gid] || []).filter(r=> g.rows.includes(r)); return new Set(m.length ? m : g.rows); }
-function pxStart(gid, mode){
-  const g = staffs[gid], { steps, L } = staffSteps(g);
-  px = { gid, g, mode, steps, L, svg: $('svg', play), i: 0, laps: 0, errs: 0, pend: [], mine: mineFor(gid, g), auto: {} };
-  steps.forEach(s=> s.my = s.nw.filter(r=> px.mine.has(r)));
+/* pasos a tocar; en OSU con su velocidad y su bucle */
+function buildSteps(p){
+  const g = p.osu ? Object.assign({}, p.g, { bpm: osuBpm(p.osu) }) : p.g;
+  let { steps, L } = staffSteps(g);
+  if(p.osu && p.osu.loop){ const [a, b] = p.osu.loop, f = steps.filter(s=> s.c >= a && s.c <= b); if(f.length){ const t0 = f[0].t; f.forEach(s=> s.t -= t0); steps = f; L = f.reduce((n, s)=> n + s.d, 0); } }
+  steps.forEach(s=> s.my = s.nw.filter(r=> p.mine.has(r)));
+  return { steps, L, bpm: g.bpm };
+}
+function pxStart(gid, mode, osu){
+  const g = staffs[gid];
+  px = { gid, g, mode, svg: $('svg', play), i: 0, laps: 0, errs: 0, pend: [], mine: osu && osu.exam ? new Set(g.rows) : mineFor(gid, g), auto: {}, osu: osu || null };
+  const bs = buildSteps(px), steps = bs.steps; px.steps = steps; px.L = bs.L;
   play.querySelectorAll('.spstaff tr').forEach(tr=>{ const c = tr.querySelector('[data-r]'); if(c) tr.classList.toggle('auto', !px.mine.has(c.dataset.r)); });
   if(!steps.length){ pxInfo('El pentagrama está vacío.'); return; }
   if(mode === 'libre'){ pxEnter(0); libreInfo(); }
@@ -1709,6 +1755,7 @@ function libreCheck(){
     /* si en este paso no tienes que pulsar nada nuevo (mantener, soltar o lo toca la web), dura lo que marca el tempo */
     if(!s.my.length && performance.now() - px.enterT < s.d) return;
     s.my.forEach(r=> markCell(s, r, 'gok'));
+    if(px.osu && s.my.length) osuLibreStep(s);
     const n = px.i + 1;
     if(n >= px.steps.length){ px.laps++; pxEnter(0); libreInfo(); return; }
     pxEnter(n); libreInfo();
@@ -1720,13 +1767,14 @@ function ritmoReset(){
   px.run = false; px.T0 = 0; px.exps = []; px.hits = 0; px.tot = 0; px.sum = 0; px.extra = 0; px.lapShown = -1; px.lastStep = -1; px.nextTick = 0;
   px.curK = null; autoStop(); px.steps.forEach(clearStep); pxCursor(px.steps[0]);
   const b = $('.pxgo', play); if(b) b.textContent = '▶';
-  pxInfo('Pulsa ▶: suenan 4 golpes de entrada y empieza. Se repite en bucle hasta que pares.');
+  pxInfo(px.osu && px.osu.exam ? 'Pulsa ▶: 4 golpes de entrada y una sola pasada.' : 'Pulsa ▶: suenan 4 golpes de entrada y empieza. Se repite en bucle hasta que pares.');
 }
 function ritmoStart(){
-  const g = px.g, { steps, L } = staffSteps(g); steps.forEach(s=> s.my = s.nw.filter(r=> px.mine.has(r))); px.steps = steps; px.L = L;
-  ritmoReset(); px.run = true; $('.pxgo', play).textContent = '■';
+  const bs = buildSteps(px); px.steps = bs.steps; px.L = bs.L;
+  ritmoReset(); px.run = true; px.curLap = 0; $('.pxgo', play).textContent = '■';
+  if(px.osu) osuStartRun();
   try{ audioOut(); if(actx.state === 'suspended') actx.resume(); }catch(e){}
-  px.beat = 60000 / g.bpm;
+  px.beat = 60000 / bs.bpm;
   px.lat = actx ? ((actx.outputLatency || 0) + (actx.baseLatency || 0)) * 1000 : 0;
   px.T0 = performance.now() + 4 * px.beat + 250; px.nextTick = -4;
   px.genLap = -1; genLap(0);
@@ -1746,6 +1794,7 @@ function genLap(n){
   px.genLap = n;
 }
 function ritmoFrame(now){
+  if(px.osu && px.osu.restart){ px.osu.restart = false; ritmoStart(); return; }
   /* metrónomo: programa los golpes un poco antes */
   while(px.T0 + px.nextTick * px.beat < now + 120){
     const k = px.nextTick, tt = px.T0 + k * px.beat;
@@ -1754,16 +1803,18 @@ function ritmoFrame(now){
   }
   if(now < px.T0){ pxInfo('Entrada… ' + Math.max(1, Math.ceil((px.T0 - now) / px.beat))); return; }
   const el = now - px.T0, lap = Math.floor(el / px.L), pos = el - lap * px.L;
+  if(px.osu && lap !== px.curLap){ const prev = px.curLap; px.curLap = lap; if(lap > prev && osuLapEnd(prev, lap, now)) return; }
   while(px.genLap < lap + 1) genLap(px.genLap + 1);
   let k = 0; while(k + 1 < px.steps.length && px.steps[k + 1].t <= pos) k++;
   const sid = lap * 1e4 + k;
   if(sid !== px.lastStep){ px.lastStep = sid; px.curK = k; clearStep(px.steps[k]); pxCursor(px.steps[k]); autoStep(px.steps[k]); }
   /* lo que no llegó */
-  px.exps.forEach(e=>{ if(!e.done && now > e.t + e.w){ e.done = true; px.tot++; markCell(px.steps[e.k], e.r, 'gbad'); } });
+  px.exps.forEach(e=>{ if(!e.done && now > e.t + e.w){ e.done = true; px.tot++; markCell(px.steps[e.k], e.r, 'gbad'); if(px.osu) osuJudge(e, null); } });
   px.exps = px.exps.filter(e=> !e.done || now - e.t < 2000);
   ritmoInfo(lap);
 }
 function ritmoInfo(lap){
+  if(px.osu){ pxInfo(`vuelta <b>${px.osu.lapBase + lap + 1}</b> · ♩ ${osuBpm(px.osu)}${px.osu.loop ? ` · bucle ${px.osu.loop[0] + 1}–${px.osu.loop[1] + 1}` : ''}`); return; }
   const m = px.hits ? Math.round(px.sum / px.hits) : 0;
   pxInfo(`vuelta <b>${lap + 1}</b> · a tiempo <b>${px.hits}</b>/${px.tot}${px.hits ? ` · media <b>${Math.abs(m)} ms ${m > 0 ? 'tarde' : m < 0 ? 'antes' : ''}</b>` : ''}${px.extra ? ` · de más ${px.extra}` : ''}`);
 }
@@ -1771,11 +1822,12 @@ function ritmoOnset(r, n, ts){
   const near = (a, b)=>{ if(!ISSTICK(r)) return true; const d = Math.abs(DIRS8.indexOf(a) - DIRS8.indexOf(b)) % 8; return Math.min(d, 8 - d) <= 1; };
   let best = null;
   px.exps.forEach(e=>{ if(e.done || e.r !== r || Math.abs(ts - e.t) > e.w || !near(n, e.v)) return; if(!best || Math.abs(ts - e.t) < Math.abs(ts - best.t)) best = e; });
-  if(!best){ if(ts > px.T0 - 150){ px.extra++; flashRow(r); } return; }
+  if(!best){ if(ts > px.T0 - 150){ px.extra++; flashRow(r); if(px.osu) osuExtra(r); } return; }
   best.done = true; px.tot++;
   const off = Math.round(ts - best.t), good = Math.abs(off) <= 40;
   if(good || Math.abs(off) <= best.w){ px.hits++; px.sum += off; }
   markCell(px.steps[best.k], r, good ? 'gok' : 'gmeh', (off > 0 ? '+' : '') + off);
+  if(px.osu) osuJudge(best, off);
 }
 /* --- común --- */
 function pxChange(r, o, n, ts){
@@ -1801,7 +1853,7 @@ function pxFrame(){
     px.pend = px.pend.filter(p=>{
       if(now - p.t < 70) return true;
       const s = px.steps[px.i];
-      if(pst[p.r] === p.v && p.v !== s.exp[p.r]){ px.errs++; flashRow(p.r); libreInfo(); }
+      if(pst[p.r] === p.v && p.v !== s.exp[p.r]){ px.errs++; flashRow(p.r); libreInfo(); if(px.osu) osuLibreErr(p.r); }
       return false;
     });
     libreCheck();
@@ -1810,13 +1862,13 @@ function pxFrame(){
   if(px.run) ritmoFrame(now);
 }
 play.addEventListener('click', e=>{
-  const m = e.target.closest('[data-pm]'); if(m){ const gid = (px && px.gid) || (sp && sp.gid); if(gid) openStaffPlay(gid, m.dataset.pm); return; }
+  const m = e.target.closest('[data-pm]'); if(m){ const gid = (px && px.gid) || (sp && sp.gid); if(gid){ if(osuCtx && m.dataset.pm !== 'ver') openOsu(gid, m.dataset.pm); else openStaffPlay(gid, m.dataset.pm); } return; }
   const pr = e.target.closest('[data-prow]');
   if(pr && px && px.g){
     const r = pr.dataset.prow, m = new Set(px.mine);
     if(m.has(r)){ if(m.size === 1){ toast('Al menos una fila tiene que ser tuya'); return; } m.delete(r); } else m.add(r);
     prows[px.gid] = m.size === px.g.rows.length ? [] : [...m]; try{ localStorage.setItem('ml_prows', JSON.stringify(prows)); }catch(err){}
-    openStaffPlay(px.gid, pmode); return;
+    if(px.osu) openOsu(px.gid, px.mode); else openStaffPlay(px.gid, pmode); return;
   }
   const b = e.target.closest('[data-px]'); if(!b) return;
   const a = b.dataset.px;
@@ -1842,6 +1894,234 @@ function openPadFree(){
   px = { mode: 'free', svg: $('svg', play) };
   padStatus(); startPadLoop();
 }
+/* ===================== OSU: reproductor de prueba con mecánicas de juegos de ritmo =====================
+   Usa los mismos pentagramas, carpetas y motor que Pentagramas; todo lo nuevo vive aquí o tras «px.osu». */
+let osuCtx = false;
+const osuSet = { speed: 1, auto: false, hidden: false, perfect: false, mode: 'ritmo' };
+try{ Object.assign(osuSet, JSON.parse(localStorage.getItem('ml_osu') || '{}')); }catch(e){}
+const saveOsu = ()=>{ try{ localStorage.setItem('ml_osu', JSON.stringify(osuSet)); }catch(e){} };
+let osuRec = {}; try{ osuRec = JSON.parse(localStorage.getItem('ml_osurec') || '{}') || {}; }catch(e){}
+let osuSeal = {}; try{ osuSeal = JSON.parse(localStorage.getItem('ml_osuseal') || '{}') || {}; }catch(e){}
+const osuLoops = {};
+const OSPEEDS = [.5, .75, 1, 1.25, 1.5];
+/* juicios: ventana en ms, nombre, color, valor */
+const JUD = { p: ['Perfecto', '#2ecc40', 300], b: ['Bien', '#8bc34a', 100], j: ['Justo', '#ffb300', 50], f: ['Fallo', '#ff2d2d', 0] };
+const osuBpm = o=> Math.max(20, Math.min(400, Math.round(o.base * o.speed) + o.add));
+const osuAcc = st=>{ const n = st.p + st.b + st.j + st.f + st.x; return n ? (st.p * 300 + st.b * 100 + st.j * 50) / (300 * n) : null; };
+const osuGrade = (a, st)=> a == null ? '–' : a >= .999 ? 'SS' : a >= .95 && !st.f && !st.x ? 'S' : a >= .9 ? 'A' : a >= .8 ? 'B' : a >= .7 ? 'C' : 'D';
+const osuKey = ()=> `${px.gid}|${px.mode}|${Math.round(px.osu.base * px.osu.speed)}${px.osu.loop ? '|' + px.osu.loop.join('-') : ''}`;
+const pct = a=> (a * 100).toFixed(1).replace('.', ',') + ' %';
+function playEntry(gid){ if(ty() === 'o') openOsu(gid); else { osuCtx = false; openStaffPlay(gid); } }
+
+function openOsu(gid, mode, exam){
+  const g = staffs[gid]; if(!g) return;
+  stopPlayer(); stopStaff(); osuCtx = true;
+  mode = exam ? 'ritmo' : (mode === 'libre' || mode === 'ritmo' ? mode : osuSet.mode);
+  if(!exam){ osuSet.mode = mode; saveOsu(); }
+  try{ audioOut(); actx.resume && actx.resume(); }catch(e){}
+  const M = (k, n)=> `<button class="chip${mode === k ? ' on' : ''}" data-om="${k}">${n}</button>`;
+  const T = (k, n)=> `<button class="chip${osuSet[k] ? ' on' : ''}" data-ot="${k}">${n}</button>`;
+  const head = exam ? `<div class="oexh">🏁 Examen <b>${esc(fName(exam.fid))}</b> · pentagrama <b>${exam.idx + 1}</b> de ${exam.list.length} · para aprobar, nota A o más</div><div class="chips pmodes"><span class="gpst"></span></div>`
+    : `<div class="chips pmodes">${M('ver', '▶ Ver')}${M('libre', '🎮 Libre')}${M('ritmo', '🎮 Con ritmo')}<span class="gpst"></span></div>`;
+  play.innerHTML = `<div class="pk osu" role="dialog"><div class="pkh"><span>${esc(gName(g))}</span><button data-plx="1">Cerrar</button></div>
+    ${head}
+    <div class="padwrap">${PAD}</div>
+    <div class="ohud"><div><b class="ocb">0</b><span>racha</span></div><div><b class="oac">–</b><span>precisión</span></div><div><b class="ogr">–</b><span>nota</span></div><div><b class="orc">–</b><span>récord</span></div></div>
+    ${mode === 'ritmo' ? `<div class="oerr"><i class="z3"></i><i class="z2"></i><i class="z1"></i><i class="mid"></i><span class="oavg">▼</span><span class="lab l">antes</span><span class="lab r">tarde</span></div>` : ''}
+    <div class="ores" hidden></div>
+    <div class="spstaff">${g.rows.length ? staffGrid('play', g, false) : ''}</div>
+    ${exam ? '' : `<div class="chips oloop"><span class="plab">Bucle:</span><span class="olpt"></span></div>`}
+    ${!exam && g.rows.length > 1 ? rowChips(gid, g) : ''}
+    <div class="plkeys"></div><div class="pxinfo"></div>
+    <div class="plctl">${mode === 'ritmo' ? `<button data-ox="go" class="pxgo" aria-label="Empezar">▶</button>` : `<button class="chip" data-ox="restart">↺ Desde el principio</button>`}<button class="chip" data-ox="end">Terminar</button><span class="sep"></span>${mode === 'ritmo' ? `<button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>` : ''}${sndChip()}${colChip()}</div>
+    ${exam ? '' : `<div class="chips osp"><span class="plab">Velocidad:</span>${OSPEEDS.map(v=> `<button class="chip${osuSet.speed === v ? ' on' : ''}" data-os="${v}">${String(v).replace('.', ',')}x</button>`).join('')}<span class="ospd"></span></div>
+      <div class="chips otg">${mode === 'ritmo' ? T('auto', '⏫ Auto BPM') : ''}${T('hidden', '🙈 Sin guía')}${T('perfect', '💀 Sin fallos')}</div>`}
+    <div class="plhint">${mode === 'ritmo' ? 'el anillo rojo se cierra sobre la tecla justo cuando toca pulsar · Perfecto ±40 ms · Bien ±80 · Justo hasta ±130' : 'a tu ritmo: borde rojo lo que toca ahora, punteado tenue lo siguiente'}</div></div>`;
+  play.classList.add('open');
+  padStatus(); startPadLoop();
+  const osu = { base: g.bpm, speed: exam ? 1 : osuSet.speed, add: 0, lapBase: 0, auto: !exam && mode === 'ritmo' && osuSet.auto, hidden: !exam && osuSet.hidden, perfect: !exam && osuSet.perfect, loop: exam ? null : (osuLoops[gid] || null), loopA: null, exam: exam || null };
+  osuStatsReset(osu);
+  pxStart(gid, mode, osu);
+  osuGeom();
+  if(osu.hidden){ const s = $('.spstaff', play); if(s) s.classList.add('ohid'); }
+  osuLoopShow(); osuHud();
+  const sp = $('.ospd', play); if(sp) sp.textContent = '♩ ' + osuBpm(osu);
+}
+function osuStatsReset(o){ o.st = { p: 0, b: 0, j: 0, f: 0, x: 0, combo: 0, max: 0, offs: [] }; o.lapBad = false; o.restart = false; o.bpm0 = osuBpm(o); }
+function osuStartRun(){ const o = px.osu; o.add = 0; o.lapBase = 0; osuStatsReset(o); osuHideRes(); osuHud(); const e = $('.oerr', play); if(e) e.querySelectorAll('b').forEach(b=> b.remove()); const sp = $('.ospd', play); if(sp) sp.textContent = '♩ ' + osuBpm(o); }
+
+/* --- dibujo sobre el mando: anillos que se cierran, lo siguiente y los juicios --- */
+function osuGeom(){
+  const svg = px && px.svg; if(!svg) return;
+  px.geo = {};
+  svg.querySelectorAll('[data-k]').forEach(g=>{
+    const k = g.dataset.k;
+    try{
+      if(k === 'ls' || k === 'rs'){ const [cx, cy] = STICK_C[k]; px.geo[k] = { cx, cy, R: 44 }; return; }
+      const b = g.getBBox(); px.geo[k] = { cx: b.x + b.width / 2, cy: b.y + b.height / 2, R: Math.max(b.width, b.height) / 2 + 4 };
+    }catch(e){}
+  });
+  const NS = 'http://www.w3.org/2000/svg', lay = document.createElementNS(NS, 'g');
+  lay.setAttribute('class', 'olay'); lay.innerHTML = '<g class="orings"></g><g class="opops"></g>';
+  svg.appendChild(lay); px.rings = lay.firstChild; px.pops = lay.lastChild; px.ringPool = [];
+}
+function ringAt(i){
+  let r = px.ringPool[i];
+  if(!r){ const NS = 'http://www.w3.org/2000/svg', g = document.createElementNS(NS, 'g'); g.innerHTML = '<circle/><path/>'; px.rings.appendChild(g); r = px.ringPool[i] = { g, c: g.firstChild, p: g.lastChild }; }
+  r.g.style.display = ''; return r;
+}
+function osuRender(){
+  const o = px.osu; if(!px.geo || !px.rings) return;
+  let used = 0;
+  if(px.mode === 'ritmo' && px.run && !o.hidden && px.exps){
+    const now = performance.now(), A = Math.min(1100, Math.max(450, px.beat * 1.5));
+    px.exps.forEach(e=>{
+      if(e.done) return; const dt = e.t - now; if(dt < 0 || dt > A) return;
+      const gm = px.geo[ROWK[e.r]]; if(!gm) return;
+      const f = dt / A, rr = gm.R * (1 + 1.5 * f), ring = ringAt(used++);
+      ring.c.setAttribute('cx', gm.cx); ring.c.setAttribute('cy', gm.cy); ring.c.setAttribute('r', rr);
+      ring.g.style.opacity = (.25 + .75 * (1 - f)).toFixed(2);
+      const v = ISSTICK(e.r) ? DIRV(e.v) : null;
+      if(v){ const tx = gm.cx + v[0] * (rr + 12), ty = gm.cy + v[1] * (rr + 12), bx = gm.cx + v[0] * (rr - 2), by = gm.cy + v[1] * (rr - 2);
+        ring.p.setAttribute('d', `M${tx} ${ty} L${bx - v[1] * 9} ${by + v[0] * 9} L${bx + v[1] * 9} ${by - v[0] * 9} Z`); }
+      else ring.p.setAttribute('d', '');
+    });
+  }
+  for(let i = used; i < px.ringPool.length; i++) px.ringPool[i].g.style.display = 'none';
+  /* lo siguiente, tenue (en libre; en ritmo ya lo anuncian los anillos) */
+  px.svg.querySelectorAll('.gnx').forEach(g=> g.classList.remove('gnx'));
+  if(px.mode === 'libre' && !o.hidden && px.steps.length > 1){
+    const n = px.steps[(px.i + 1) % px.steps.length];
+    n.my.forEach(r=>{ const g = px.svg.querySelector(`[data-k="${ROWK[r]}"]`); if(g) g.classList.add('gnx'); });
+  }
+}
+function osuPop(r, k){
+  const gm = px.geo && px.geo[ROWK[r]]; if(!gm || !px.pops) return;
+  const tx = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  tx.setAttribute('x', gm.cx); tx.setAttribute('y', gm.cy - gm.R - 6); tx.setAttribute('class', 'opop'); tx.setAttribute('fill', JUD[k][1]); tx.textContent = JUD[k][0];
+  px.pops.appendChild(tx); setTimeout(()=> tx.remove(), 750);
+}
+/* --- juicios --- */
+function osuJudge(e, off){
+  const o = px.osu, st = o.st; if(o.restart) return;
+  const a = off == null ? null : Math.abs(off), k = a == null ? 'f' : a <= 40 ? 'p' : a <= 80 ? 'b' : 'j';
+  st[k]++;
+  if(k === 'f'){ st.combo = 0; o.lapBad = true; }
+  else { st.combo++; st.max = Math.max(st.max, st.combo); st.offs.push(off); osuTick(off, k); }
+  osuPop(e.r, k); osuHud();
+  if(k === 'f' && o.perfect) osuFail();
+}
+function osuExtra(r){ const o = px.osu; if(o.restart) return; o.st.x++; o.st.combo = 0; o.lapBad = true; osuPop(r, 'f'); osuHud(); if(o.perfect) osuFail(); }
+function osuLibreStep(s){ const st = px.osu.st; st.p++; st.combo++; st.max = Math.max(st.max, st.combo); s.my.forEach(r=> osuPop(r, 'p')); osuHud(); }
+function osuLibreErr(r){ const o = px.osu; o.st.f++; o.st.combo = 0; osuPop(r, 'f'); osuHud(); if(o.perfect) osuFail(); }
+function osuFail(){
+  toast('💀 Fallo: desde el principio');
+  if(px.mode === 'ritmo') px.osu.restart = true;
+  else { osuStatsReset(px.osu); px.laps = 0; px.errs = 0; px.pend = []; pxEnter(0); libreInfo(); osuHud(); }
+}
+/* barra antes / tarde */
+function osuTick(off, k){
+  const bar = $('.oerr', play); if(!bar) return;
+  const b = document.createElement('b'); b.style.left = (50 + Math.max(-130, Math.min(130, off)) / 130 * 50) + '%'; b.style.background = JUD[k][1];
+  bar.appendChild(b); setTimeout(()=> b.remove(), 5000);
+  const last = px.osu.st.offs.slice(-20), m = last.reduce((a, x)=> a + x, 0) / last.length, av = $('.oavg', bar);
+  if(av) av.style.left = (50 + Math.max(-130, Math.min(130, m)) / 130 * 50) + '%';
+}
+function osuHud(){
+  if(!px || !px.osu) return;
+  const st = px.osu.st, a = osuAcc(st), r = osuRec[osuKey()];
+  const set = (c, v)=>{ const e = $(c, play); if(e) e.textContent = v; };
+  set('.ocb', st.combo ? '×' + st.combo : '0'); set('.oac', a == null ? '–' : pct(a)); set('.ogr', osuGrade(a, st));
+  set('.orc', r ? `${r.gr} ${Math.round(r.acc * 100)}%` : '–');
+  const g = $('.ogr', play); if(g) g.dataset.g = osuGrade(a, st);
+}
+/* fin de vuelta: Auto BPM sin cortar el ritmo, o fin del pentagrama en un examen */
+function osuLapEnd(prev, lap, now){
+  const o = px.osu;
+  if(o.exam){ osuStop(); return true; }
+  const clean = !o.lapBad; o.lapBad = false;
+  if(!(o.auto && clean && lap === prev + 1)) return false;
+  o.add += 5; toast('⏫ ♩ ' + osuBpm(o));
+  const T1 = px.T0 + lap * px.L, early = px.exps.filter(e=> e.lap === lap && e.done);
+  const bs = buildSteps(px); px.steps = bs.steps; px.L = bs.L; px.beat = 60000 / bs.bpm;
+  o.lapBase += lap; px.T0 = T1; px.curLap = 0; px.lastStep = -1;
+  px.exps = px.exps.filter(e=> e.lap < lap); px.exps.forEach(e=> e.lap -= 1e6);
+  px.genLap = -1; genLap(0);
+  early.forEach(d=>{ const n = px.exps.find(e=> e.lap === 0 && e.k === d.k && e.r === d.r); if(n) n.done = true; });
+  px.nextTick = Math.ceil((now + 120 - px.T0) / px.beat);
+  const sp = $('.ospd', play); if(sp) sp.textContent = '♩ ' + osuBpm(o);
+  return true;
+}
+/* resultados y récords */
+function osuHideRes(){ const r = $('.ores', play); if(r){ r.hidden = true; r.innerHTML = ''; } }
+function osuStop(){
+  const o = px.osu, st = o.st, a = osuAcc(st), gr = osuGrade(a, st), bpmEnd = osuBpm(o), key = osuKey();
+  if(px.mode === 'ritmo') ritmoReset(); else { px.laps = 0; px.errs = 0; pxEnter(0); libreInfo(); }
+  if(a == null){ osuHideRes(); return; }
+  const offs = st.offs, mean = offs.length ? offs.reduce((s, x)=> s + x, 0) / offs.length : 0;
+  const sd = offs.length > 1 ? Math.sqrt(offs.reduce((s, x)=> s + (x - mean) * (x - mean), 0) / offs.length) : 0;
+  const prev = osuRec[key], best = !o.exam && (!prev || a > prev.acc);
+  if(best){ osuRec[key] = { acc: a, gr, combo: st.max, date: new Date().toISOString().slice(0, 10) }; try{ localStorage.setItem('ml_osurec', JSON.stringify(osuRec)); }catch(e){} }
+  let extra = '';
+  if(o.exam){
+    const ex = o.exam, ok = a >= .9; ex.res.push({ gid: px.gid, acc: a, gr });
+    if(!ok) extra = `<div class="oexr bad">✗ Suspendido: hace falta una A (90 %).</div><button class="chip" data-ox="exretry">↺ Repetir el examen</button>`;
+    else if(ex.idx + 1 < ex.list.length) extra = `<div class="oexr">✓ Aprobado</div><button class="chip on" data-ox="exnext">Siguiente: ${esc(gName(staffs[ex.list[ex.idx + 1]] || {}))} ▶</button>`;
+    else {
+      const avg = ex.res.reduce((s, r)=> s + r.acc, 0) / ex.res.length;
+      osuSeal[ex.fid] = { date: new Date().toISOString().slice(0, 10), acc: avg }; try{ localStorage.setItem('ml_osuseal', JSON.stringify(osuSeal)); }catch(e){}
+      extra = `<div class="oexr">🏅 ¡Examen aprobado! Media ${pct(avg)}. La carpeta ya tiene su sello.</div>`;
+      window.mlDirty && window.mlDirty();
+    }
+  }
+  const r = $('.ores', play);
+  if(r){
+    r.innerHTML = `<div class="ogb" data-g="${gr}">${gr}</div><div class="oresd"><b>${pct(a)}</b> precisión · racha máx. <b>${st.max}</b><br>
+      <span style="color:${JUD.p[1]}">Perfecto ${st.p}</span> · <span style="color:${JUD.b[1]}">Bien ${st.b}</span> · <span style="color:${JUD.j[1]}">Justo ${st.j}</span> · <span style="color:${JUD.f[1]}">Fallo ${st.f + st.x}</span>
+      ${offs.length ? `<br>media <b>${Math.abs(Math.round(mean))} ms ${mean > 0.5 ? 'tarde' : mean < -0.5 ? 'antes' : ''}</b> · regularidad <b>±${Math.round(sd)} ms</b>` : ''}
+      ${px.mode === 'ritmo' ? `<br>♩ ${o.bpm0}${bpmEnd !== o.bpm0 ? ' → ' + bpmEnd : ''}` : ''}
+      ${o.exam ? '' : `<br>${best ? '🏆 <b>¡Nuevo récord!</b>' : `récord: ${prev.gr} ${pct(prev.acc)}`}`}${extra}</div>`;
+    r.hidden = false;
+  }
+  osuStatsReset(o); osuHud();
+}
+/* exámenes: cada carpeta, sus pentagramas en orden, una vez cada uno a su tempo */
+function osuExamStart(fid){
+  const list = gin(fid).map(x=> x[0]); if(!list.length){ toast('La carpeta no tiene pentagramas'); return; }
+  openOsu(list[0], 'ritmo', { fid, list, idx: 0, res: [] });
+}
+/* bucle: tocar dos números de tiempo */
+function osuLoopShow(){
+  const o = px && px.osu; if(!o) return;
+  const ths = play.querySelectorAll('.spstaff .stn');
+  ths.forEach((th, c)=>{ th.classList.toggle('olp', !!o.loop && c >= o.loop[0] && c <= o.loop[1]); th.classList.toggle('olpa', o.loopA === c); });
+  play.querySelectorAll('.spstaff td[data-c]').forEach(td=> td.classList.toggle('oout', !!o.loop && (+td.dataset.c < o.loop[0] || +td.dataset.c > o.loop[1])));
+  const tx = $('.olpt', play); if(!tx) return;
+  tx.innerHTML = o.loop ? `tiempos <b>${o.loop[0] + 1}–${o.loop[1] + 1}</b> <button class="chip" data-ox="noloop">✕ quitar</button>` : o.loopA != null ? `desde el <b>${o.loopA + 1}</b>… ahora toca el último tiempo` : 'toca dos números de tiempo del pentagrama';
+}
+play.addEventListener('click', e=>{
+  if(!px || !px.osu) return;
+  const o = px.osu, gid = px.gid;
+  const th = e.target.closest('.spstaff .stn');
+  if(th && !o.exam){
+    const c = [...play.querySelectorAll('.spstaff .stn')].indexOf(th); if(c < 0) return;
+    if(o.loopA == null){ o.loopA = c; osuLoopShow(); return; }
+    const a = Math.min(o.loopA, c), b = Math.max(o.loopA, c); osuLoops[gid] = [a, b]; openOsu(gid, px.mode); return;
+  }
+  const om = e.target.closest('[data-om]'); if(om){ if(om.dataset.om === 'ver') openStaffPlay(gid, 'ver'); else openOsu(gid, om.dataset.om); return; }
+  const os = e.target.closest('[data-os]'); if(os){ osuSet.speed = +os.dataset.os; saveOsu(); openOsu(gid, px.mode); return; }
+  const ot = e.target.closest('[data-ot]'); if(ot){ const k = ot.dataset.ot; osuSet[k] = !osuSet[k]; saveOsu(); openOsu(gid, px.mode); return; }
+  const b = e.target.closest('[data-ox]'); if(!b) return;
+  const a = b.dataset.ox;
+  if(a === 'go'){ if(px.run) osuStop(); else { osuHideRes(); ritmoStart(); } return; }
+  if(a === 'restart'){ osuStatsReset(o); osuHideRes(); px.laps = 0; px.errs = 0; px.pend = []; pxEnter(0); libreInfo(); osuHud(); return; }
+  if(a === 'end'){ osuStop(); return; }
+  if(a === 'noloop'){ delete osuLoops[gid]; openOsu(gid, px.mode); return; }
+  if(a === 'exnext' && o.exam){ const ex = o.exam; openOsu(ex.list[ex.idx + 1], 'ritmo', { fid: ex.fid, list: ex.list, idx: ex.idx + 1, res: ex.res }); return; }
+  if(a === 'exretry' && o.exam){ osuExamStart(o.exam.fid); return; }
+});
+window.mlOsu = ()=> ({ px, osuRec, osuSeal, osuSet });
+
 /* clics de la pestaña Pentagramas */
 function staffClick(t){
   if(t.closest('[data-gundo]')){ if(undoG.length){ const u = JSON.parse(undoG.pop()); staffs = u.s; gfold = u.f; saveG(); saveF(); rerenderG(); toast('Deshecho'); } return true; }
@@ -1850,12 +2130,13 @@ function staffClick(t){
   if(t.closest('[data-gnew]')){ snapG(); const id = newStaff(curFold()); gEdit.add(id); if(gview === 'list'){ gview = 'full'; try{ localStorage.setItem('ml_gview', 'full'); }catch(e){} } saveG(); rerender(); const inp = $(`[data-gid="${id}"] [data-gname]`); if(inp){ inp.scrollIntoView({ block: 'center' }); inp.focus(); } return true; }
   if(t.closest('[data-fnew]')){ const n = prompt('Nombre de la carpeta', ''); if(n === null) return true; snapG(); const id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), p = curFold(); gfold[id] = normF({ name: n.trim(), color: RCOL[Object.keys(gfold).length % RCOL.length], p, o: nextO(flist(p)) }); saveF(); rerenderG(); return true; }
   const fm = t.closest('[data-fmenu]'); if(fm){ folderMenu(fm, fm.dataset.fmenu); return true; }
-  const fo = t.closest('[data-fold]'); if(fo){ go({ t: 'gf', id: fo.dataset.fold, ty: 'g' }); return true; }
+  const fo = t.closest('[data-fold]'); if(fo){ go({ t: 'gf', id: fo.dataset.fold, ty: ty() }); return true; }
+  const ox = t.closest('[data-oexam]'); if(ox){ osuExamStart(ox.dataset.oexam); return true; }
   const blk = t.closest('[data-gid]'); if(!blk) return false;
   const gid = blk.dataset.gid, g = staffs[gid]; if(!g) return true;
-  if(t.closest('[data-gplay]')){ openStaffPlay(gid); return true; }
+  if(t.closest('[data-gplay]')){ playEntry(gid); return true; }
   const gmn = t.closest('[data-gmenu]'); if(gmn){ staffMenu(gmn, gid); return true; }
-  if(blk.classList.contains('glrow')){ openStaffPlay(gid); return true; }
+  if(blk.classList.contains('glrow')){ playEntry(gid); return true; }
   if(t.closest('[data-gedit]')){ gEdit.has(gid) ? gEdit.delete(gid) : gEdit.add(gid); rerenderG(); return true; }
   if(t.closest('[data-gcolor]')){ snapG(); g.color = RCOL[(RCOL.indexOf(g.color) + 1) % RCOL.length]; saveG(); rerenderG(); return true; }
   const bp = t.closest('[data-gbpm]'); if(bp){ snapG(); g.bpm = Math.max(20, Math.min(300, g.bpm + +bp.dataset.gbpm)); saveG(); rerenderG(); return true; }
@@ -1870,7 +2151,7 @@ function staffClick(t){
     const cyc = ISTRIG(r) ? ['', '●', '○', '─'] : ['', '●', '─'], cur = cellParts(g, r, c)[h] || '';
     snapG(); setPart(g, r, c, h, cyc[(cyc.indexOf(cur) + 1) % cyc.length]); saveG(); rerenderG(); return true;
   }
-  if(!gEdit.has(gid) && t.closest('.stg')){ openStaffPlay(gid); return true; }
+  if(!gEdit.has(gid) && t.closest('.stg')){ playEntry(gid); return true; }
   return false;
 }
 
@@ -2060,8 +2341,8 @@ document.addEventListener('click', e=>{
   if(dpop.classList.contains('open') && !t.closest('.dpop')){ closeDir(); if(!t.closest('.stg.editing [data-r]')) return; }
   if(!t.closest('#menu') && !t.closest('[data-v=menu]') && !t.closest('[data-add]') && !t.closest('[data-fmenu],[data-gmenu]')) closeMenu();
   if(!t.closest('#app')) return;
-  const go2 = t.closest('[data-gopen]'); if(go2){ go({ t: 'gf', id: go2.dataset.gopen, ty: 'g' }); return; }
-  if((cur().t === 'root' || cur().t === 'gf') && ty() === 'g' && staffClick(t)) return;
+  const go2 = t.closest('[data-gopen]'); if(go2){ go({ t: 'gf', id: go2.dataset.gopen, ty: ty() }); return; }
+  if((cur().t === 'root' || cur().t === 'gf') && (ty() === 'g' || ty() === 'o') && staffClick(t)) return;
   const v = t.closest('[data-v]'); if(v){ const a = v.dataset.v; if(a === 'back') back(); if(a === 'fwd') fwd(); if(a === 'home'){ q = ''; qIn.value = ''; if(cur().t !== 'root') go({ t: 'root', ty: ty() }); } if(a === 'menu') openMenu(v); return; }
   const fam = t.closest('[data-fam]'); if(fam){ go({ t: 'fam', id: fam.dataset.fam }); return; }
   const lv = t.closest('[data-lv]'); if(lv){ const k = +lv.dataset.lv; filt.l = filt.l === k ? null : k; rerender(); return; }
@@ -2099,7 +2380,7 @@ document.addEventListener('input', e=>{
 qIn.addEventListener('input', e=>{
   q = e.target.value;
   if(!q.trim()){ if(cur().t === 'search') back(); return; }
-  if(cur().t === 'search') render(false); else go({ t: 'search', ty: ty() === 'r' || ty() === 'g' ? 't' : ty() });
+  if(cur().t === 'search') render(false); else go({ t: 'search', ty: ty() === 'r' || ty() === 'g' || ty() === 'o' ? 't' : ty() });
 });
 document.addEventListener('keydown', e=>{
   if(e.key === 'Enter' && e.target.matches && e.target.matches('[data-rname],.rt1,.rt2,[data-gname]')){ e.preventDefault(); e.target.blur(); return; }
