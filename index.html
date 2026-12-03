@@ -208,15 +208,16 @@ body.nocol .prows .chip:not(.on)[style]{color:inherit;}
 .prows .plab2{font-size:11px;opacity:.45;}
 .spstaff tr.auto td{opacity:.35;}
 .spstaff tr.auto .stl{opacity:.55;}
-.pad g.gh .pk-f{fill:color-mix(in srgb,var(--c,#8e8e93) 55%,transparent);stroke:var(--ink);stroke-width:4;stroke-dasharray:7 5;animation:ghp 1s ease-in-out infinite;}
+.pad g.gh .pk-f{fill:color-mix(in srgb,var(--c,#8e8e93) 55%,transparent);stroke:#ff2d2d;stroke-width:6;stroke-dasharray:9 5;animation:ghp .8s ease-in-out infinite;}
+.pad g.gh:not(.gok){filter:drop-shadow(0 0 6px rgba(255,45,45,.75));}
 .pad g.gh.ghh .pk-f{fill:color-mix(in srgb,var(--c,#8e8e93) 28%,transparent);}
 .pad g.gh .pk-f{}
-body.nocol .pad g.gh:not(.on) .pk-f{fill:color-mix(in srgb,var(--ink) 12%,transparent);stroke:var(--ink);}
-body.nocol .pad g.gh.ghh:not(.on) .pk-f{fill:color-mix(in srgb,var(--ink) 5%,transparent);}
-body.nocol .pad .pk-gdir{stroke:var(--ink);}
+body.nocol .pad g.gh:not(.on) .pk-f{fill:rgba(255,45,45,.12);stroke:#ff2d2d;}
+body.nocol .pad g.gh.ghh:not(.on) .pk-f{fill:rgba(255,45,45,.05);}
+body.nocol .pad .pk-gdir{stroke:#ff2d2d;}
 .pad g.gh.gok .pk-f{fill:var(--c,#8e8e93);stroke:#2ecc40;stroke-width:5;stroke-dasharray:none;animation:none;}
-@keyframes ghp{50%{stroke-opacity:.35;}}
-.pad .pk-gdir{fill:none;stroke:var(--c,#8e8e93);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 6;opacity:.9;pointer-events:none;animation:ghp 1s ease-in-out infinite;}
+@keyframes ghp{50%{stroke-opacity:.45;}}
+.pad .pk-gdir{fill:none;stroke:#ff2d2d;filter:drop-shadow(0 0 5px rgba(255,45,45,.7));stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 6;opacity:.9;pointer-events:none;animation:ghp 1s ease-in-out infinite;}
 .pad g.gok .pk-gdir{stroke:#2ecc40;stroke-dasharray:none;animation:none;}
 .gpst{font-size:12px;opacity:.55;margin-left:auto;}
 .gpst.on{opacity:.9;color:#2ecc40;}
@@ -1471,7 +1472,7 @@ function openStaffPlay(gid, mode){
   if(pmode === 'ver') ctl = `<div class="plctl"><button data-sp="prev" aria-label="Anterior">‹</button><button data-sp="toggle" class="sptog" aria-label="Pausa">❚❚</button><button data-sp="next" aria-label="Siguiente">›</button><span class="sep"></span>
       <button class="chip" data-sp="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-sp="fast" aria-label="Más rápido">+</button><span class="sep"></span>
       <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}${colChip()}</div><div class="plhint">el personaje mira a la derecha →</div>`;
-  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}${colChip()}</div><div class="plhint">con borde que late, lo que te toca · se pone verde al acertar · espera a que lo hagas · mantener, soltar y lo de la web duran su tiempo</div>`;
+  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}${colChip()}</div><div class="plhint">con borde rojo que late, lo que te toca · se pone verde al acertar · espera a que lo hagas · mantener, soltar y lo de la web duran su tiempo</div>`;
   else ctl = `<div class="pxinfo"></div><div class="plctl"><button data-px="go" class="pxgo" aria-label="Empezar">▶</button><span class="sep"></span>
       <button class="chip" data-px="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-px="fast" aria-label="Más rápido">+</button><span class="sep"></span>
       <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}${colChip()}</div><div class="plhint">4 golpes de entrada y empieza · verde a tiempo · amarillo antes/tarde · rojo no llegó</div>`;
@@ -1523,7 +1524,7 @@ play.addEventListener('click', e=>{
 const GPB = { 0: 'x', 1: 'o', 2: 's', 3: 't', 4: 'L1', 5: 'R1', 9: 'Opt' };
 const DIRS8 = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
 /* notas (MIDI) de una escala pentatónica de do: cualquier mezcla suena bien */
-const NOTE = { x: 72, s: 74, o: 76, t: 79, R1: 81, L1: 69, Opt: 84, L2: 36, R2: 43 };
+const NOTE = { x: 72, s: 74, o: 76, t: 79, R1: 81, L1: 69, Opt: 84, L2: 48, R2: 55 };
 const SNOTE = { I: { '↑': 69, '↗': 67, '→': 64, '↘': 62, '↓': 60, '↙': 57, '←': 55, '↖': 72 } };
 SNOTE.D = {}; Object.keys(SNOTE.I).forEach(k=> SNOTE.D[k] = SNOTE.I[k] + 12);
 const mtof = m=> 440 * Math.pow(2, (m - 69) / 12);
@@ -1648,24 +1649,10 @@ function vOn(r, v, key){
   try{
     const out = audioOut(); if(actx.state === 'suspended') actx.resume();
     const t0 = actx.currentTime, o = actx.createOscillator(), gn = actx.createGain();
-    if(ISTRIG(r)){
-      /* gatillos = bajo limpio: onda suave + su primer armónico (para que se oiga también en altavoces pequeños),
-         filtro que se cierra un poco tras el ataque y caída natural mientras mantienes; a medias (○) suena más suave y oscuro */
-      const half = v === '○', f0 = mtof(m), o2 = actx.createOscillator(), g2 = actx.createGain(), lp = actx.createBiquadFilter();
-      o.type = 'triangle'; o.frequency.value = f0;
-      o2.type = 'sine'; o2.frequency.value = f0 * 2; g2.gain.value = .55;
-      lp.type = 'lowpass'; lp.Q.value = .7;
-      lp.frequency.setValueAtTime(Math.min(2000, f0 * (half ? 8 : 16)), t0); lp.frequency.exponentialRampToValueAtTime(Math.max(220, f0 * (half ? 3 : 5)), t0 + .35);
-      o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(gn);
-      const pk = half ? .26 : .55;
-      gn.gain.setValueAtTime(.0001, t0); gn.gain.exponentialRampToValueAtTime(pk, t0 + .012); gn.gain.exponentialRampToValueAtTime(pk * .45, t0 + .45);
-      gn.connect(out); o.start(t0); o2.start(t0);
-      voices[key] = { o, os: [o, o2], gn, pk };
-      return;
-    }
     o.type = ISSTICK(r) ? 'sine' : 'triangle';
     o.frequency.value = mtof(m);
-    const pk = ISSTICK(r) ? .32 : .3;
+    /* los gatillos usan el mismo sonido que los botones, unas dos octavas por debajo; a medias (○) más flojo */
+    const pk = ISSTICK(r) ? .32 : ISTRIG(r) ? (v === '○' ? .2 : .4) : .3;
     gn.gain.setValueAtTime(.0001, t0); gn.gain.exponentialRampToValueAtTime(pk, t0 + .006); gn.gain.exponentialRampToValueAtTime(pk * .3, t0 + .28);
     o.connect(gn); gn.connect(out); o.start(t0);
     voices[key] = { o, gn, pk };
