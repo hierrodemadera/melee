@@ -231,7 +231,7 @@ body.nocol .prows .chip:not(.on)[style]{color:inherit;}
 .osu .spstaff .stn.olpa{box-shadow:inset 0 0 0 2px #ff2d2d;}
 .osu .spstaff td.oout{opacity:.22;}
 .osu .spstaff.ohid td{color:transparent !important;}
-.pad .orings circle{fill:none;stroke:#ff2d2d;stroke-width:4;filter:drop-shadow(0 0 4px rgba(255,45,45,.7));}
+.pad .orings circle{fill:none;stroke:#ff2d2d;stroke-width:3;filter:drop-shadow(0 0 4px rgba(255,45,45,.7));}
 .pad .orings path{fill:#ff2d2d;}
 .pad .opop{font:800 26px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--solid);stroke-width:6px;animation:opop .75s ease-out forwards;pointer-events:none;}
 @keyframes opop{from{transform:translateY(6px);opacity:1;}to{transform:translateY(-16px);opacity:0;}}
@@ -1974,11 +1974,15 @@ function osuRender(){
   const o = px.osu; if(!px.geo || !px.rings) return;
   let used = 0;
   if(px.mode === 'ritmo' && px.run && !o.hidden && px.exps){
-    const now = performance.now(), A = Math.min(1100, Math.max(450, px.beat * 1.5));
+    /* solo el próximo golpe: sus teclas, un anillo cada una; lo que viene después no se dibuja todavía */
+    const now = performance.now(), A = Math.min(700, Math.max(320, px.beat));
+    let tn = Infinity; px.exps.forEach(e=>{ if(!e.done && e.t > now && e.t < tn) tn = e.t; });
+    const seen = new Set();
     px.exps.forEach(e=>{
-      if(e.done) return; const dt = e.t - now; if(dt < 0 || dt > A) return;
+      if(e.done || Math.abs(e.t - tn) > 1 || seen.has(e.r)) return; seen.add(e.r);
+      const dt = e.t - now; if(dt < 0 || dt > A) return;
       const gm = px.geo[ROWK[e.r]]; if(!gm) return;
-      const f = dt / A, rr = gm.R * (1 + 1.5 * f), ring = ringAt(used++);
+      const f = dt / A, rr = gm.R * (1 + 1.1 * f), ring = ringAt(used++);
       ring.c.setAttribute('cx', gm.cx); ring.c.setAttribute('cy', gm.cy); ring.c.setAttribute('r', rr);
       ring.g.style.opacity = (.25 + .75 * (1 - f)).toFixed(2);
       const v = ISSTICK(e.r) ? DIRV(e.v) : null;
