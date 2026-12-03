@@ -129,6 +129,7 @@ body{--c-L2:#9c27b0;--c-L1:#8d6e63;--c-R2:#8a8a1f;--c-R1:#546e7a;--c-t:#00a38f;-
 .pad [data-k=t]{--c:var(--c-t);} .pad [data-k=o]{--c:var(--c-o);} .pad [data-k=x]{--c:var(--c-x);} .pad [data-k=s]{--c:var(--c-s);}
 .pad [data-k=ls]{--c:var(--c-I);} .pad [data-k=rs]{--c:var(--c-D);}
 .pad g.pc .pk-f{fill:color-mix(in srgb,var(--c) 16%,transparent);stroke:var(--c);}
+body.nocol .pad g.pc:not(.on) .pk-f{fill:transparent;stroke:currentColor;}
 .pad g.pc.on .pk-f{fill:var(--c);stroke:var(--c);}
 .pad g.pc.on{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent));}
 .pad g.pk-trig.on .pk-f{fill-opacity:var(--a,1);}
@@ -140,6 +141,7 @@ body{--c-L2:#9c27b0;--c-L1:#8d6e63;--c-R2:#8a8a1f;--c-R1:#546e7a;--c-t:#00a38f;-
 .pad g.on .pk-dir{opacity:.85;}
 .pad .pk-cap .pk-f{fill:var(--solid);}
 .pad g.pc .pk-cap .pk-f{fill:color-mix(in srgb,var(--c) 14%,var(--solid));}
+body.nocol .pad g.pc:not(.on) .pk-cap .pk-f{fill:var(--solid);}
 .pad g.on .pk-cap .pk-f{fill:var(--capon);stroke:#8e8e93;}
 .pad g.pc.on .pk-cap .pk-f{fill:var(--c);stroke:var(--c);}
 .padinfo{display:flex;flex-direction:column;gap:2px;padding:8px 6px 0;min-height:52px;}
@@ -182,6 +184,12 @@ body{--c-L2:#9c27b0;--c-L1:#8d6e63;--c-R2:#8a8a1f;--c-R1:#546e7a;--c-t:#00a38f;-
 .stg tr.rc .stl{color:var(--c);}
 .stg tr.rc .stl:not(.sd),.stg tr.rc .stl .sdh.on{background-image:linear-gradient(color-mix(in srgb,var(--c) 20%,transparent),color-mix(in srgb,var(--c) 20%,transparent));}
 .stg tr.rc td{background:color-mix(in srgb,var(--c) 7%,transparent);color:var(--c);}
+body.nocol .stg tr.rc .stl{color:inherit;}
+body.nocol .stg tr.rc .stl:not(.sd){background-image:none;}
+body.nocol .stg tr.rc .stl .sdh.on{background-image:linear-gradient(var(--h),var(--h));}
+body.nocol .stg tr.rc td{background:transparent;color:inherit;}
+body.nocol .prows .chip.on[style]{background:var(--sel) !important;}
+body.nocol .prows .chip:not(.on)[style]{color:inherit;}
 .stg .stl:not(.sd){min-width:112px;}
 .stg td{width:38px;min-width:38px;height:36px;font-size:19px;line-height:1;}
 .stg td.sp{padding:0;}
@@ -202,6 +210,10 @@ body{--c-L2:#9c27b0;--c-L1:#8d6e63;--c-R2:#8a8a1f;--c-R1:#546e7a;--c-t:#00a38f;-
 .spstaff tr.auto .stl{opacity:.55;}
 .pad g.gh .pk-f{fill:color-mix(in srgb,var(--c,#8e8e93) 55%,transparent);stroke:var(--ink);stroke-width:4;stroke-dasharray:7 5;animation:ghp 1s ease-in-out infinite;}
 .pad g.gh.ghh .pk-f{fill:color-mix(in srgb,var(--c,#8e8e93) 28%,transparent);}
+.pad g.gh .pk-f{}
+body.nocol .pad g.gh:not(.on) .pk-f{fill:color-mix(in srgb,var(--ink) 12%,transparent);stroke:var(--ink);}
+body.nocol .pad g.gh.ghh:not(.on) .pk-f{fill:color-mix(in srgb,var(--ink) 5%,transparent);}
+body.nocol .pad .pk-gdir{stroke:var(--ink);}
 .pad g.gh.gok .pk-f{fill:var(--c,#8e8e93);stroke:#2ecc40;stroke-width:5;stroke-dasharray:none;animation:none;}
 @keyframes ghp{50%{stroke-opacity:.35;}}
 .pad .pk-gdir{fill:none;stroke:var(--c,#8e8e93);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 6;opacity:.9;pointer-events:none;animation:ghp 1s ease-in-out infinite;}
@@ -1295,7 +1307,7 @@ function renderStaffs(fid){
   let h = `<div class="page">`;
   if(F) h += `<div class="fh" style="background:${F.color};color:${isDark(F.color) ? '#fff' : '#1c1c1e'}">📁 ${esc(fName(fid))}</div>`;
   h += `<div class="chips" style="padding-top:6px"><span class="rcount">${[fl.length ? plural(fl.length, 'carpeta', 'carpetas') : '', gl.length || !fl.length ? plural(gl.length, 'pentagrama', 'pentagramas') : ''].filter(Boolean).join(' · ')}</span>
-    <span style="margin-left:auto;display:flex;gap:6px"><button class="chip" data-gpad="1" title="Tocar el mando sin pentagrama">🎮</button><button class="chip" data-gview="1" title="Cambiar vista">${gview === 'list' ? '▦ Completo' : '≣ Lista'}</button><button class="chip" data-gundo="1"${undoG.length ? '' : ' disabled'}>↶ Deshacer</button></span></div>`;
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="chip" data-gpad="1" title="Tocar el mando sin pentagrama">🎮</button>${colChip()}<button class="chip" data-gview="1" title="Cambiar vista">${gview === 'list' ? '▦ Completo' : '≣ Lista'}</button><button class="chip" data-gundo="1"${undoG.length ? '' : ' disabled'}>↶ Deshacer</button></span></div>`;
   if(fl.length) h += `<div class="list" style="margin-bottom:12px">${fl.map(([id, x])=> `<div class="row frow" data-fold="${id}" role="button" tabindex="0"><span class="sq fsq" style="background:${x.color}"></span><span class="rn">${esc(fName(id))}</span><span class="rs">${fCount(id)}</span><button class="gbtn" data-fmenu="${id}" title="Más" aria-label="Opciones de la carpeta">⋯</button>${CHEV}</div>`).join('')}</div>`;
   if(!gl.length && !fl.length) h += `<div class="empty">${fid ? 'Carpeta vacía.' : 'No hay pentagramas.'} Crea uno abajo.</div>`;
   if(gl.length){
@@ -1458,11 +1470,11 @@ function openStaffPlay(gid, mode){
   let ctl;
   if(pmode === 'ver') ctl = `<div class="plctl"><button data-sp="prev" aria-label="Anterior">‹</button><button data-sp="toggle" class="sptog" aria-label="Pausa">❚❚</button><button data-sp="next" aria-label="Siguiente">›</button><span class="sep"></span>
       <button class="chip" data-sp="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-sp="fast" aria-label="Más rápido">+</button><span class="sep"></span>
-      <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}</div><div class="plhint">el personaje mira a la derecha →</div>`;
-  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}</div><div class="plhint">con borde que late, lo que te toca · se pone verde al acertar · espera a que lo hagas · mantener, soltar y lo de la web duran su tiempo</div>`;
+      <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}${colChip()}</div><div class="plhint">el personaje mira a la derecha →</div>`;
+  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}${colChip()}</div><div class="plhint">con borde que late, lo que te toca · se pone verde al acertar · espera a que lo hagas · mantener, soltar y lo de la web duran su tiempo</div>`;
   else ctl = `<div class="pxinfo"></div><div class="plctl"><button data-px="go" class="pxgo" aria-label="Empezar">▶</button><span class="sep"></span>
       <button class="chip" data-px="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-px="fast" aria-label="Más rápido">+</button><span class="sep"></span>
-      <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}</div><div class="plhint">4 golpes de entrada y empieza · verde a tiempo · amarillo antes/tarde · rojo no llegó</div>`;
+      <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}${colChip()}</div><div class="plhint">4 golpes de entrada y empieza · verde a tiempo · amarillo antes/tarde · rojo no llegó</div>`;
   play.innerHTML = `<div class="pk" role="dialog"><div class="pkh"><span>${esc(gName(g))}</span><button data-plx="1">Cerrar</button></div>
     <div class="chips pmodes">${M('ver', '▶ Ver')}${M('libre', '🎮 Libre')}${M('ritmo', '🎮 Con ritmo')}<span class="gpst"></span></div>
     <div class="padwrap">${PAD}</div><div class="spstaff">${g.rows.length ? staffGrid('play', g, false) : ''}</div>${pmode !== 'ver' && g.rows.length > 1 ? rowChips(gid, g) : ''}<div class="plkeys"></div>${ctl}</div>`;
@@ -1511,11 +1523,16 @@ play.addEventListener('click', e=>{
 const GPB = { 0: 'x', 1: 'o', 2: 's', 3: 't', 4: 'L1', 5: 'R1', 9: 'Opt' };
 const DIRS8 = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
 /* notas (MIDI) de una escala pentatónica de do: cualquier mezcla suena bien */
-const NOTE = { x: 72, s: 74, o: 76, t: 79, R1: 81, L1: 69, Opt: 84, L2: 48, R2: 55 };
+const NOTE = { x: 72, s: 74, o: 76, t: 79, R1: 81, L1: 69, Opt: 84, L2: 36, R2: 43 };
 const SNOTE = { I: { '↑': 69, '↗': 67, '→': 64, '↘': 62, '↓': 60, '↙': 57, '←': 55, '↖': 72 } };
 SNOTE.D = {}; Object.keys(SNOTE.I).forEach(k=> SNOTE.D[k] = SNOTE.I[k] + 12);
 const mtof = m=> 440 * Math.pow(2, (m - 69) / 12);
 let gsnd = true; try{ gsnd = localStorage.getItem('ml_gsnd') !== '0'; }catch(e){}
+let gcol = false; try{ gcol = localStorage.getItem('ml_gcol') === '1'; }catch(e){}
+document.body.classList.toggle('nocol', !gcol);
+const colChip = ()=> `<button class="chip${gcol ? ' on' : ''}" data-gcolt="1" title="Teñir piezas y filas con su color">🎨</button>`;
+function toggleCol(){ gcol = !gcol; try{ localStorage.setItem('ml_gcol', gcol ? '1' : '0'); }catch(e){} document.body.classList.toggle('nocol', !gcol); document.querySelectorAll('[data-gcolt]').forEach(b=> b.classList.toggle('on', gcol)); toast(gcol ? 'Colores activados' : 'Colores quitados'); }
+document.addEventListener('click', e=>{ if(e.target.closest('[data-gcolt]')) toggleCol(); });
 const sndChip = ()=> `<button class="chip${gsnd ? ' on' : ''}" data-px="snd" title="Sonido del mando">${'🎵'}</button>`;
 const blankIn = ()=>{ const o = {}; ROWS.forEach(r=> o[r] = ''); return o; };
 let padGen = 0, pst = blankIn(), pvec = { I: null, D: null }, ptrig = { L2: 0, R2: 0 }, gconn = false, padOn = false, px = null, voices = {}, outN = null;
@@ -1610,7 +1627,7 @@ function vOff(r){
   const v = voices[r]; if(!v) return; delete voices[r];
   try{ const t = actx.currentTime, p = v.gn.gain;
     if(p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(t); else { p.cancelScheduledValues(t); p.setValueAtTime(Math.max(.0001, v.pk * .3), t); }
-    p.exponentialRampToValueAtTime(.0001, t + .12); v.o.stop(t + .15); }catch(e){}
+    p.exponentialRampToValueAtTime(.0001, t + .12); (v.os || [v.o]).forEach(o=> o.stop(t + .15)); }catch(e){}
 }
 function vAllOff(){ Object.keys(voices).forEach(vOff); }
 /* la web toca sus filas: suena y se ve en el mando */
@@ -1631,12 +1648,26 @@ function vOn(r, v, key){
   try{
     const out = audioOut(); if(actx.state === 'suspended') actx.resume();
     const t0 = actx.currentTime, o = actx.createOscillator(), gn = actx.createGain();
-    o.type = ISSTICK(r) ? 'sine' : ISTRIG(r) ? 'sawtooth' : 'triangle';
+    if(ISTRIG(r)){
+      /* gatillos = bajo limpio: onda suave + su primer armónico (para que se oiga también en altavoces pequeños),
+         filtro que se cierra un poco tras el ataque y caída natural mientras mantienes; a medias (○) suena más suave y oscuro */
+      const half = v === '○', f0 = mtof(m), o2 = actx.createOscillator(), g2 = actx.createGain(), lp = actx.createBiquadFilter();
+      o.type = 'triangle'; o.frequency.value = f0;
+      o2.type = 'sine'; o2.frequency.value = f0 * 2; g2.gain.value = .55;
+      lp.type = 'lowpass'; lp.Q.value = .7;
+      lp.frequency.setValueAtTime(Math.min(2000, f0 * (half ? 8 : 16)), t0); lp.frequency.exponentialRampToValueAtTime(Math.max(220, f0 * (half ? 3 : 5)), t0 + .35);
+      o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(gn);
+      const pk = half ? .26 : .55;
+      gn.gain.setValueAtTime(.0001, t0); gn.gain.exponentialRampToValueAtTime(pk, t0 + .012); gn.gain.exponentialRampToValueAtTime(pk * .45, t0 + .45);
+      gn.connect(out); o.start(t0); o2.start(t0);
+      voices[key] = { o, os: [o, o2], gn, pk };
+      return;
+    }
+    o.type = ISSTICK(r) ? 'sine' : 'triangle';
     o.frequency.value = mtof(m);
-    let node = o; if(ISTRIG(r)){ const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = v === '○' ? 500 : 1100; o.connect(f); node = f; }
-    const pk = ISTRIG(r) ? (v === '○' ? .14 : .32) : ISSTICK(r) ? .32 : .3;
+    const pk = ISSTICK(r) ? .32 : .3;
     gn.gain.setValueAtTime(.0001, t0); gn.gain.exponentialRampToValueAtTime(pk, t0 + .006); gn.gain.exponentialRampToValueAtTime(pk * .3, t0 + .28);
-    node.connect(gn); gn.connect(out); o.start(t0);
+    o.connect(gn); gn.connect(out); o.start(t0);
     voices[key] = { o, gn, pk };
   }catch(e){}
 }
@@ -1819,7 +1850,7 @@ function openPadFree(){
   try{ audioOut(); actx.resume && actx.resume(); }catch(e){}
   play.innerHTML = `<div class="pk" role="dialog"><div class="pkh"><span>Mando que suena</span><button data-plx="1">Cerrar</button></div>
     <div class="chips pmodes"><span class="gpst"></span></div><div class="padwrap">${PAD}</div><div class="plkeys">nada pulsado</div>
-    <div class="plctl">${sndChip()}</div><div class="plhint">cada botón es una nota · el stick izquierdo grave, el derecho agudo · los gatillos suenan más fuerte cuanto más hundidos</div></div>`;
+    <div class="plctl">${sndChip()}${colChip()}</div><div class="plhint">cada botón es una nota · el stick izquierdo grave, el derecho agudo · los gatillos suenan más fuerte cuanto más hundidos</div></div>`;
   play.classList.add('open');
   px = { mode: 'free', svg: $('svg', play) };
   padStatus(); startPadLoop();
