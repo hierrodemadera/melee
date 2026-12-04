@@ -132,6 +132,11 @@ body{--c-L2:#9c27b0;--c-L1:#8d6e63;--c-R2:#8a8a1f;--c-R1:#546e7a;--c-t:#00a38f;-
 .pad [data-k=ls]{--c:var(--c-I);} .pad [data-k=rs]{--c:var(--c-D);}
 .pad g.pc .pk-f{fill:color-mix(in srgb,var(--c) 16%,transparent);stroke:var(--c);}
 body.nocol .pad g.pc:not(.on) .pk-f{fill:transparent;stroke:currentColor;}
+body.nocol .pad g.on .pk-f{fill:rgba(142,142,147,.38);stroke:currentColor;}
+body.nocol .pad g.on.gh .pk-f{stroke:#ff2d2d;}
+body.nocol .pad g.on .pk-cap .pk-f{fill:color-mix(in srgb,#8e8e93 38%,var(--solid));stroke:currentColor;}
+body.nocol .pad g.pc.on{filter:none;}
+body.nocol .pad .pk-dir{stroke:#8e8e93;}
 .pad g.pc.on .pk-f{fill:var(--c);stroke:var(--c);}
 .pad g.pc.on{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent));}
 .pad g.pk-trig.on .pk-f{fill-opacity:var(--a,1);}
@@ -253,10 +258,12 @@ body.nocol .prows .chip:not(.on)[style]{color:inherit;}
 body.nocol .pad g.gh:not(.on) .pk-f{fill:rgba(255,45,45,.12);stroke:#ff2d2d;}
 body.nocol .pad g.gh.ghh:not(.on) .pk-f{fill:rgba(255,45,45,.05);}
 body.nocol .pad .pk-gdir{stroke:#ff2d2d;}
-.pad g.gh.gok .pk-f{fill:var(--c,#8e8e93);stroke:#2ecc40;stroke-width:5;stroke-dasharray:none;animation:none;}
+.pad g.gh.gok .pk-f{fill:#ff2d2d !important;stroke:#ff2d2d !important;stroke-width:5;stroke-dasharray:none;animation:none;}
+.pad g.gh.gok .pk-cap .pk-f,.pad g.gdone .pk-cap .pk-f{fill:#ff2d2d !important;}
+.pad g.gdone .pk-f{fill:#ff2d2d !important;stroke:#ff2d2d !important;stroke-dasharray:none;animation:none;}
 @keyframes ghp{50%{stroke-opacity:.45;}}
 .pad .pk-gdir{fill:none;stroke:#ff2d2d;filter:drop-shadow(0 0 5px rgba(255,45,45,.7));stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 6;opacity:.9;pointer-events:none;animation:ghp 1s ease-in-out infinite;}
-.pad g.gok .pk-gdir{stroke:#2ecc40;stroke-dasharray:none;animation:none;}
+.pad g.gok .pk-gdir{stroke:#ff2d2d !important;stroke-dasharray:none;animation:none;}
 .gpst{font-size:12px;opacity:.55;margin-left:auto;}
 .gpst.on{opacity:.9;color:#2ecc40;}
 .pxinfo{text-align:center;font-size:14px;padding:6px 14px 0;min-height:20px;}
@@ -1511,7 +1518,7 @@ function openStaffPlay(gid, mode){
   if(pmode === 'ver') ctl = `<div class="plctl"><button data-sp="prev" aria-label="Anterior">‹</button><button data-sp="toggle" class="sptog" aria-label="Pausa">❚❚</button><button data-sp="next" aria-label="Siguiente">›</button><span class="sep"></span>
       <button class="chip" data-sp="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-sp="fast" aria-label="Más rápido">+</button><span class="sep"></span>
       <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}${colChip()}</div><div class="plhint">el personaje mira a la derecha →</div>`;
-  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}${colChip()}</div><div class="plhint">con borde rojo que late, lo que te toca · se pone verde al acertar · espera a que lo hagas · mantener, soltar y lo de la web duran su tiempo</div>`;
+  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}${colChip()}</div><div class="plhint">con borde rojo que late, lo que te toca · lo que pulsas, en gris · se rellena de rojo cuando aciertas la combinación entera · espera a que lo hagas · mantener, soltar y lo de la web duran su tiempo</div>`;
   else ctl = `<div class="pxinfo"></div><div class="plctl"><button data-px="go" class="pxgo" aria-label="Empezar">▶</button><span class="sep"></span>
       <button class="chip" data-px="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-px="fast" aria-label="Más rápido">+</button><span class="sep"></span>
       <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}${colChip()}</div><div class="plhint">4 golpes de entrada y empieza · verde a tiempo · amarillo antes/tarde · rojo no llegó</div>`;
@@ -1624,14 +1631,16 @@ function padState(withAuto){
 }
 /* fantasma: lo que te toca pulsar ahora, en ámbar; se pone verde cuando lo estás haciendo bien */
 function ghostApply(svg, s){
-  svg.querySelectorAll('[data-k]').forEach(g=> g.classList.remove('gh', 'ghh', 'gok'));
+  svg.querySelectorAll('[data-k]').forEach(g=> g.classList.remove('gh', 'ghh', 'gok', 'gdone'));
   svg.querySelectorAll('.pk-gdir').forEach(p=> p.setAttribute('d', ''));
   if(!s) return;
+  /* acierto = toda la combinación del paso a la vez (tus filas pulsadas como pide y lo demás suelto) */
+  const all = px.g.rows.some(r=> px.mine.has(r) && s.exp[r]) && px.g.rows.every(r=> !px.mine.has(r) || pst[r] === s.exp[r]);
   px.g.rows.forEach(r=>{
     if(!px.mine.has(r)) return;
     const e = s.exp[r]; if(!e) return;
     const g = svg.querySelector(`[data-k="${ROWK[r]}"]`); if(!g) return;
-    g.classList.add('gh'); if(e === '○') g.classList.add('ghh'); if(pst[r] === e) g.classList.add('gok');
+    g.classList.add('gh'); if(e === '○') g.classList.add('ghh'); if(all) g.classList.add('gok');
     if(ISSTICK(r)){
       let p = g.querySelector('.pk-gdir'); if(!p){ p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('class', 'pk-gdir'); g.appendChild(p); }
       const [cx, cy] = STICK_C[ROWK[r]], [ux, uy] = DIRV(e), L = 74, tx = cx + ux * L, ty = cy + uy * L;
@@ -1643,6 +1652,9 @@ function pxRender(){
   if(!px || !px.svg) return;
   padApply(px.svg, padState(true));
   if(px.mode === 'libre' || px.mode === 'ritmo') ghostApply(px.svg, px.osu && px.osu.hidden ? null : pxTarget());
+  /* el paso que acabas de acertar se queda un instante en rojo mientras aparece el siguiente */
+  if(px.flash && performance.now() < px.flash.until && !(px.osu && px.osu.hidden))
+    px.flash.s.my.forEach(r=>{ const g = px.svg.querySelector(`[data-k="${ROWK[r]}"]`); if(g) g.classList.add('gdone'); });
   if(px.osu) osuRender();
 }
 function pxTarget(){
@@ -1757,6 +1769,7 @@ function libreCheck(){
     /* si en este paso no tienes que pulsar nada nuevo (mantener, soltar o lo toca la web), dura lo que marca el tempo */
     if(!s.my.length && performance.now() - px.enterT < s.d) return;
     s.my.forEach(r=> markCell(s, r, 'gok'));
+    if(s.my.length) px.flash = { s, until: performance.now() + 260 };
     if(px.osu && s.my.length) osuLibreStep(s);
     const n = px.i + 1;
     if(n >= px.steps.length){ px.laps++; pxEnter(0); libreInfo(); return; }
