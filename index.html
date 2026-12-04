@@ -24,6 +24,8 @@
   }catch(e){}
 })();
 try{ if(localStorage.getItem('ml_theme')==='dark') document.documentElement.classList.add('dark'); }catch(e){}
+/* sin internet: el service worker (sw.js, junto a este archivo) guarda la web en el aparato */
+try{ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }catch(e){}
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
