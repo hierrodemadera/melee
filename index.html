@@ -135,10 +135,8 @@ body.nocol .pad g.pc:not(.on) .pk-f{fill:transparent;stroke:currentColor;}
 body.nocol .pad g.on .pk-f{fill:rgba(142,142,147,.38);stroke:currentColor;}
 body.nocol .pad g.on.gh .pk-f{stroke:#ff2d2d;}
 body.nocol .pad g.on .pk-cap .pk-f{fill:color-mix(in srgb,#8e8e93 38%,var(--solid));stroke:currentColor;}
-body.nocol .pad g.pc.on{filter:none;}
 body.nocol .pad .pk-dir{stroke:#8e8e93;}
 .pad g.pc.on .pk-f{fill:var(--c);stroke:var(--c);}
-.pad g.pc.on{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent));}
 .pad g.pk-trig.on .pk-f{fill-opacity:var(--a,1);}
 .pad g.on .pk-s{stroke:#fff;}
 .pad g.sel .pk-f{fill:rgba(47,140,245,.28);stroke:#2f8cf5;}
@@ -238,7 +236,7 @@ body.nocol .prows .chip:not(.on)[style]{color:inherit;}
 .osu .spstaff .stn.olpa{box-shadow:inset 0 0 0 2px #ff2d2d;}
 .osu .spstaff td.oout{opacity:.22;}
 .osu .spstaff.ohid td{color:transparent !important;}
-.pad .orings circle{fill:none;stroke:#ff2d2d;stroke-width:3;filter:drop-shadow(0 0 4px rgba(255,45,45,.7));}
+.pad .orings circle{fill:none;stroke:#ff2d2d;stroke-width:3;}
 .pad .orings path{fill:#ff2d2d;}
 .pad .opop{font:800 26px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--solid);stroke-width:6px;animation:opop .75s ease-out forwards;pointer-events:none;}
 @keyframes opop{from{transform:translateY(6px);opacity:1;}to{transform:translateY(-16px);opacity:0;}}
@@ -251,8 +249,7 @@ body.nocol .prows .chip:not(.on)[style]{color:inherit;}
 .prows .plab2{font-size:11px;opacity:.45;}
 .spstaff tr.auto td{opacity:.35;}
 .spstaff tr.auto .stl{opacity:.55;}
-.pad g.gh .pk-f{fill:color-mix(in srgb,var(--c,#8e8e93) 55%,transparent);stroke:#ff2d2d;stroke-width:6;stroke-dasharray:9 5;animation:ghp .8s ease-in-out infinite;}
-.pad g.gh:not(.gok){filter:drop-shadow(0 0 6px rgba(255,45,45,.75));}
+.pad g.gh .pk-f{fill:color-mix(in srgb,var(--c,#8e8e93) 55%,transparent);stroke:#ff2d2d;stroke-width:6;stroke-dasharray:9 5;}
 .pad g.gh.ghh .pk-f{fill:color-mix(in srgb,var(--c,#8e8e93) 28%,transparent);}
 .pad g.gh .pk-f{}
 body.nocol .pad g.gh:not(.on) .pk-f{fill:rgba(255,45,45,.12);stroke:#ff2d2d;}
@@ -262,7 +259,7 @@ body.nocol .pad .pk-gdir{stroke:#ff2d2d;}
 .pad g.gh.gok .pk-cap .pk-f,.pad g.gdone .pk-cap .pk-f{fill:#ff2d2d !important;}
 .pad g.gdone .pk-f{fill:#ff2d2d !important;stroke:#ff2d2d !important;stroke-dasharray:none;animation:none;}
 @keyframes ghp{50%{stroke-opacity:.45;}}
-.pad .pk-gdir{fill:none;stroke:#ff2d2d;filter:drop-shadow(0 0 5px rgba(255,45,45,.7));stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 6;opacity:.9;pointer-events:none;animation:ghp 1s ease-in-out infinite;}
+.pad .pk-gdir{fill:none;stroke:#ff2d2d;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 6;opacity:.9;pointer-events:none;}
 .pad g.gok .pk-gdir{stroke:#ff2d2d !important;stroke-dasharray:none;animation:none;}
 .gpst{font-size:12px;opacity:.55;margin-left:auto;}
 .gpst.on{opacity:.9;color:#2ecc40;}
@@ -1225,7 +1222,7 @@ function plNext(){
   if(pl.run) pl.t = setTimeout(plNext, pl.steps[pl.i].d / pl.spd);
 }
 function plSetRun(r){ pl.run = r; $('.pltog', pl.box).textContent = r ? '❚❚' : '▶'; clearTimeout(pl.t); if(r) pl.t = setTimeout(plNext, 300 / pl.spd); }
-function closePlay(){ if(!play.classList.contains('open')) return; stopPlayer(); stopStaff(); play.classList.remove('open'); play.innerHTML = ''; }
+function closePlay(){ if(!play.classList.contains('open')) return; stopPlayer(); stopStaff(); try{ if(actx && actx.state === 'running') actx.suspend(); }catch(e){} play.classList.remove('open'); play.innerHTML = ''; }
 play.addEventListener('click', e=>{ if(e.target === play || e.target.closest('[data-plx]')) closePlay(); });
 document.addEventListener('click', e=>{
   if(!pl || !e.target.closest || !pl.box.contains(e.target)) return;
@@ -1518,7 +1515,7 @@ function openStaffPlay(gid, mode){
   if(pmode === 'ver') ctl = `<div class="plctl"><button data-sp="prev" aria-label="Anterior">‹</button><button data-sp="toggle" class="sptog" aria-label="Pausa">❚❚</button><button data-sp="next" aria-label="Siguiente">›</button><span class="sep"></span>
       <button class="chip" data-sp="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-sp="fast" aria-label="Más rápido">+</button><span class="sep"></span>
       <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}${colChip()}</div><div class="plhint">el personaje mira a la derecha →</div>`;
-  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}${colChip()}</div><div class="plhint">con borde rojo que late, lo que te toca · lo que pulsas, en gris · se rellena de rojo cuando aciertas la combinación entera · espera a que lo hagas · mantener, soltar y lo de la web duran su tiempo</div>`;
+  else if(pmode === 'libre') ctl = `<div class="pxinfo"></div><div class="plctl"><button class="chip" data-px="restart">↺ Desde el principio</button>${sndChip()}${colChip()}</div><div class="plhint">con borde rojo, lo que te toca · lo que pulsas, en gris · se rellena de rojo cuando aciertas la combinación entera · espera a que lo hagas · mantener, soltar y lo de la web duran su tiempo</div>`;
   else ctl = `<div class="pxinfo"></div><div class="plctl"><button data-px="go" class="pxgo" aria-label="Empezar">▶</button><span class="sep"></span>
       <button class="chip" data-px="slow" aria-label="Más lento">−</button><span class="spbpm">♩ ${g.bpm}</span><button class="chip" data-px="fast" aria-label="Más rápido">+</button><span class="sep"></span>
       <button class="chip${metro ? ' on' : ''}" data-sp="metro" title="Metrónomo">${metro ? '🔊' : '🔇'}</button>${sndChip()}${colChip()}</div><div class="plhint">4 golpes de entrada y empieza · verde a tiempo · amarillo antes/tarde · rojo no llegó</div>`;
@@ -1650,7 +1647,13 @@ function ghostApply(svg, s){
 }
 function pxRender(){
   if(!px || !px.svg) return;
-  padApply(px.svg, padState(true));
+  /* el mando solo se redibuja si cambia algo (lo que pulsas, el paso, el rojo del acierto); con el mando quieto no se toca nada */
+  const st = padState(true), tg = px.mode === 'libre' || px.mode === 'ritmo' ? pxTarget() : null, fl = !!(px.flash && performance.now() < px.flash.until);
+  const v2 = v=> v ? v[0].toFixed(2) + ',' + v[1].toFixed(2) : '';
+  const sig = Object.keys(st.b).join() + '|' + v2(st.ls) + '|' + v2(st.rs) + '|' + st.l2.toFixed(2) + '|' + st.r2.toFixed(2) + '|' + (tg ? tg.c + '.' + tg.h : '') + '|' + fl + '|' + ROWS.map(r=> pst[r]).join() + '|' + (px.osu && px.osu.hidden);
+  if(sig === px.sig){ if(px.osu) osuRender(); return; }
+  px.sig = sig;
+  padApply(px.svg, st);
   if(px.mode === 'libre' || px.mode === 'ritmo') ghostApply(px.svg, px.osu && px.osu.hidden ? null : pxTarget());
   /* el paso que acabas de acertar se queda un instante en rojo mientras aparece el siguiente */
   if(px.flash && performance.now() < px.flash.until && !(px.osu && px.osu.hidden))
@@ -1664,7 +1667,7 @@ function pxTarget(){
 }
 function startPadLoop(){
   if(padOn) return; padOn = true; pst = blankIn(); const gen = ++padGen;
-  const loop = ()=>{ if(gen !== padGen) return; if(!padOn || !play.classList.contains('open')){ padOn = false; vAllOff(); return; } try{ readPad(); if(px){ pxFrame(); pxRender(); } }catch(e){ console.error(e); } requestAnimationFrame(loop); };
+  const loop = ()=>{ if(gen !== padGen) return; if(!padOn || !play.classList.contains('open')){ padOn = false; vAllOff(); return; } try{ readPad(); if(px){ pxFrame(); pxRender(); } }catch(e){ console.error(e); } if(gconn || (px && px.run)) requestAnimationFrame(loop); else setTimeout(loop, 500); };
   requestAnimationFrame(loop);
 }
 window.addEventListener('gamepadconnected', ()=>{ if(play.classList.contains('open')){ gconn = true; padStatus(); } });
@@ -1738,7 +1741,7 @@ const RES = ['gok', 'gmeh', 'gbad'];
 function markCell(s, r, cls, txt){ cellsOf(s, r).forEach(e=>{ e.classList.remove(...RES); if(cls) e.classList.add(cls); if(txt != null) e.dataset.off = txt; else delete e.dataset.off; }); }
 function clearStep(s){ cellsOf(s).forEach(e=>{ e.classList.remove(...RES); delete e.dataset.off; }); }
 function flashRow(r){ const row = [...play.querySelectorAll('.spstaff tr')].find(tr=> tr.querySelector(`[data-r="${r}"]`)); const l = row && row.querySelector('.stl'); if(!l) return; l.classList.remove('gerr'); void l.offsetWidth; l.classList.add('gerr'); }
-function pxInfo(h){ const e = $('.pxinfo', play); if(e) e.innerHTML = h; }
+function pxInfo(h){ const e = $('.pxinfo', play); if(e && e._h !== h){ e._h = h; e.innerHTML = h; } }
 
 let prows = {}; try{ prows = JSON.parse(localStorage.getItem('ml_prows') || '{}') || {}; }catch(e){}
 function mineFor(gid, g){ const m = (prows[gid] || []).filter(r=> g.rows.includes(r)); return new Set(m.length ? m : g.rows); }
