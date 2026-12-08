@@ -954,6 +954,147 @@ const STAFFS_SEED = {
 };
 Object.keys(STAFFS_SEED).forEach((k, i)=> STAFFS_SEED[k].o = i);
 
+/* ===== Técnica: pentagramas por técnica, con ritmo y variantes de botón (✕=A ▢=B ○=X △=Y R1=Z L2/R2=L/R) ===== */
+const TEC_FOLDERS = {
+  ft:  { name: "Técnica", color: "#8e8e93", p: "", o: 2 },
+  ft1: { name: "1 · Movimiento", color: "#2979ff", p: "ft", o: 0 },
+  ft2: { name: "2 · Wavedash", color: "#00b8d4", p: "ft", o: 1 },
+  ft3: { name: "3 · Aéreos (SHFFL)", color: "#2ecc40", p: "ft", o: 2 },
+  ft4: { name: "4 · Escudo y agarre", color: "#ffb300", p: "ft", o: 3 },
+  ft5: { name: "5 · Recibir golpes", color: "#ff4136", p: "ft", o: 4 },
+  ft6: { name: "6 · Borde", color: "#aa00ff", p: "ft", o: 5 },
+  ft7: { name: "7 · Falco y Sheik", color: "#e91e63", p: "ft", o: 6 },
+};
+const TS = (f, o, name, color, bpm, note, rows)=> Object.assign(STAFF(name, color, bpm, note, rows), { f, o });
+const STAFFS_TEC = {
+  /* 1 · Movimiento */
+  tq01: TS("ft1", 0, "Dash dance acelerando", "#2979ff", 80, "Primero un dash por tiempo y luego dos. Stick a fondo y recto cada vez, sin rozar las diagonales.", {
+    I: "→ ← → ← →|← →|← →|← →|←" }),
+  tq02: TS("ft1", 1, "Paradiddle de dash", "#2979ff", 80, "R L R R · L R L L con el stick. Dos golpes seguidos al mismo lado son dos dashes (foxtrot): suelta al centro entre ellos. Luego, lo mismo al doble de velocidad.", {
+    I: "→ ← → → ← → ← ← →|← →|→ ←|→ ←|←" }),
+  tq03: TS("ft1", 2, "Dash dance y escudo", "#2979ff", 90, "Tres tiempos y medio de dash dance a mitades y escudo en la última mitad: primero con R2, luego con L2. Suelta el stick justo cuando entra el escudo.", {
+    I:  "→|← →|← →|← →|. ←|→ ←|→ ←|→ ←|.",
+    R2: ".|. .|. .|. .|● .|. .|. .|. .|.",
+    L2: ".|. .|. .|. .|. .|. .|. .|. .|●" }),
+  /* 2 · Wavedash */
+  tq04: TS("ft2", 0, "Wavedash · 4 combinaciones", "#00b8d4", 60, "Salto en la primera mitad y esquiva con la diagonal en la segunda. Las cuatro combinaciones: ○+R2, △+L2, ○+L2 y △+R2, alternando de lado.", {
+    o:  "●|. .|. ●|. .|.",
+    t:  ".|. ●|. .|. ●|.",
+    R2: ".|● .|. .|. .|●",
+    L2: ".|. .|● .|● .|.",
+    I:  ".|↘ .|↙ .|↘ .|↙" }),
+  tq05: TS("ft2", 1, "Dash y wavedash atrás", "#00b8d4", 70, "Dash hacia un lado y, sin frenar, wavedash en diagonal hacia el lado contrario. Primera mitad con ○ y R2; segunda con △ y L2.", {
+    I:  "→ .|↙ ← .|↘ → .|↙ ← .|↘",
+    o:  ". ●|. . ●|. . .|. . .|.",
+    t:  ". .|. . .|. . ●|. . ●|.",
+    R2: ". .|● . .|● . .|. . .|.",
+    L2: ". .|. . .|. . .|● . .|●" }),
+  tq06: TS("ft2", 2, "Wavedash fuera de escudo", "#00b8d4", 70, "Escudo con R2; sin soltarlo, salto (○ y luego △) y, justo después, L2 con la diagonal. La mano izquierda esquiva mientras la derecha aguanta el escudo.", {
+    R2: "● ─ ─|. . ● ─ ─|. .",
+    o:  ". . ●|. . . . .|. .",
+    t:  ". . .|. . . . ●|. .",
+    L2: ". . .|● . . . .|● .",
+    I:  ". . .|↘ . . . .|↙ ." }),
+  /* 3 · Aéreos */
+  tq07: TS("ft3", 0, "SHFFL con el stick derecho", "#2ecc40", 110, "Salto corto con ○ y aéreo con el stick derecho justo después; fast fall (stick izquierdo abajo) y R2 antes de tocar el suelo. Adelante, atrás, arriba y abajo.", {
+    o:  "●|. . . . ●|. . . . ●|. . . . ●|. . . .",
+    D:  ".|→ . . . .|← . . . .|↑ . . . .|↓ . . .",
+    I:  ".|. ↓ ─ . .|. ↓ ─ . .|. ↓ ─ . .|. ↓ ─ .",
+    R2: ".|. . ● . .|. . ● . .|. . ● . .|. . ● ." }),
+  tq08: TS("ft3", 1, "L-cancel rotando gatillo", "#2ecc40", 110, "Nair (✕ sin dirección) en salto corto, fast fall y L-cancel cada vez con uno distinto: L2, R2 y R1 (Z). Los tres valen en Melee.", {
+    o:  "●|. . . . ●|. . . . ●|. . . .",
+    x:  ".|● . . . .|● . . . .|● . . .",
+    I:  ".|. ↓ ─ . .|. ↓ ─ . .|. ↓ ─ .",
+    L2: ".|. . ● . .|. . . . .|. . . .",
+    R2: ".|. . . . .|. . ● . .|. . . .",
+    R1: ".|. . . . .|. . . . .|. . ● ." }),
+  tq09: TS("ft3", 2, "SHFFL en 3 · fast fall retrasado", "#2ecc40", 90, "En 3, como un vals. Primer salto: fast fall en cuanto puedes. Segundo: fast fall media parte más tarde (delayed), así que el L-cancel también llega más tarde.", {
+    o:  "●|. .|. .|. ●|. .|. .|.",
+    x:  ".|● .|. .|. .|● .|. .|.",
+    I:  ".|. ↓|─ ─|. .|. .|↓ ─|.",
+    R2: ".|. .|. ●|. .|. .|. .|●" }),
+  /* 4 · Escudo y agarre */
+  tq10: TS("ft4", 0, "Dash y JC grab a cada lado", "#ffb300", 80, "Dash y, sin frenar, salto + R1 casi a la vez: el salto cancela la carrera y sale el agarre parado (JC grab). A la derecha con ○ y a la izquierda con △.", {
+    I:  "→ ─|. ← ─|.",
+    o:  ". ●|. . .|.",
+    t:  ". .|. . ●|.",
+    R1: ". .|● . .|●" }),
+  tq11: TS("ft4", 1, "Salidas del escudo", "#ffb300", 80, "El mismo escudo, tres salidas: aéreo (○ y ✕), up-B (▢ con arriba sin soltar el escudo) y wavedash (○ y L2 en diagonal).", {
+    R2: "● ─ ─|. . ● ─ ─|. . ● ─ ─|. .",
+    o:  ". . ●|. . . . .|. . . . ●|. .",
+    x:  ". . .|● . . . .|. . . . .|. .",
+    s:  ". . .|. . . . ●|. . . . .|. .",
+    L2: ". . .|. . . . .|. . . . .|● .",
+    I:  ". . .|. . . . ↑|. . . . .|↘ ." }),
+  tq12: TS("ft4", 2, "Powershield y castigo", "#ffb300", 90, "Escudo seco justo en el tiempo (como un powershield) y castigo: salto y up smash con el stick derecho, que cancela el salto. Gatillos alternos; ○ en la primera mitad y △ en la segunda.", {
+    R2: "● .|. . .|. ● .|. . .|.",
+    L2: ". .|. ● .|. . .|. ● .|.",
+    o:  ". ●|. . ●|. . .|. . .|.",
+    t:  ". .|. . .|. . ●|. . ●|.",
+    D:  ". .|↑ . .|↑ . .|↑ . .|↑" }),
+  /* 5 · Recibir golpes */
+  tq13: TS("ft5", 0, "Tech a los 3 lados", "#ff4136", 80, "Se techa con L o R justo antes de tocar el suelo: con dirección ruedas hacia ese lado; sin dirección, te quedas en el sitio. Gatillo alterno para no depender de uno.", {
+    R2: "● . ● . ● .",
+    L2: ". ● . ● . ●",
+    I:  "→ . ← → . ←" }),
+  tq14: TS("ft5", 1, "SDI con ASDI abajo", "#ff4136", 70, "SDI: toques rápidos del stick izquierdo al mismo lado, volviendo al centro entre cada uno. Mientras, el stick derecho se mantiene abajo (ASDI). Diagonales arriba y luego a los lados.", {
+    I: "↗|↗ ↗|↗ ↖|↖ ↖|↖ →|→ →|→ ←|← ←|←",
+    D: "↓|─ ─|─ ─|─ ─|─ ─|─ ─|─ ─|─ ─|." }),
+  tq15: TS("ft5", 2, "Crouch cancel y respuesta", "#ff4136", 80, "Agachado aguantas el golpe (crouch cancel) y respondes sin levantarte, a contratiempo: down tilt (✕ con abajo) y luego down smash con el stick derecho.", {
+    I: "↓ ─ ─ ─|─ ↓ ─ ─ ─|─",
+    x: ". . . .|● . . . .|.",
+    D: ". . . .|. . . . .|↓" }),
+  /* 6 · Borde */
+  tq16: TS("ft6", 0, "Ledgedash a los dos lados", "#aa00ff", 70, "Desde el borde: suelta hacia fuera, salta y esquiva en diagonal hacia el escenario casi a la vez. Borde derecho con ○ y R2; borde izquierdo con △ y L2.", {
+    I:  "→ .|↙ . ← .|↘ .",
+    o:  ". ●|. . . .|. .",
+    t:  ". .|. . . ●|. .",
+    R2: ". .|● . . .|. .",
+    L2: ". .|. . . .|● ." }),
+  tq17: TS("ft6", 1, "Las 4 subidas del borde", "#aa00ff", 80, "Borde derecho: subir (stick hacia el escenario), rodar (R2), subir atacando (✕) y saltar (○), con un tiempo para volver al borde. Después, las cuatro seguidas desde el borde izquierdo con L2 y △.", {
+    I:  "← . . . . . . . → . . .",
+    R2: ". . ● . . . . . . . . .",
+    L2: ". . . . . . . . . ● . .",
+    x:  ". . . . ● . . . . . ● .",
+    o:  ". . . . . . ● . . . . .",
+    t:  ". . . . . . . . . . . ●" }),
+  /* 7 · Falco y Sheik */
+  tq18: TS("ft7", 0, "Falco · multishine", "#e91e63", 80, "Shine (▢ con abajo) y salto para cancelarlo; vuelve a hacer shine antes de despegar. Primero con ○, luego con △. Sube el tempo poco a poco.", {
+    s: "●|. ●|. ●|. ●|.",
+    I: "↓|. ↓|. ↓|. ↓|.",
+    o: ".|● .|● .|. .|.",
+    t: ".|. .|. .|● .|●" }),
+  tq19: TS("ft7", 1, "Falco · waveshine", "#e91e63", 60, "Shine, salto y, justo al despegar, esquiva en diagonal: el shine se convierte en deslizamiento. A la derecha con R2 y a la izquierda con L2.", {
+    s:  "●|. .|. . ●|. .|. .",
+    I:  "↓|. ↘|. . ↓|. ↙|. .",
+    o:  ".|● .|. . .|● .|. .",
+    R2: ".|. ●|. . .|. .|. .",
+    L2: ".|. .|. . .|. ●|. ." }),
+  tq20: TS("ft7", 2, "Falco · láser doble", "#e91e63", 90, "Salto corto y dos láseres (▢) en el aire; luego fast fall para aterrizar rápido. Primero con ○ y luego con △.", {
+    o: "●|. .|. .|. . .|. .|. .|. .",
+    t: ".|. .|. .|. . ●|. .|. .|. .",
+    s: ".|● .|● .|. . .|● .|● .|. .",
+    I: ".|. .|. ↓|─ . .|. .|. ↓|─ ." }),
+  tq21: TS("ft7", 3, "Falco · pillar", "#e91e63", 70, "Shine, salto, dair con el stick derecho, fast fall, L-cancel y otra vez shine: el combo característico de Falco. Primero con ○ y R2, luego con △ y L2.", {
+    s:  "●|. .|. .|. ●|. .|. .|.",
+    I:  "↓|. .|. ↓|─ ↓|. .|. ↓|─",
+    o:  ".|● .|. .|. .|. .|. .|.",
+    t:  ".|. .|. .|. .|● .|. .|.",
+    D:  ".|. ↓|. .|. .|. ↓|. .|.",
+    R2: ".|. .|. .|● .|. .|. .|.",
+    L2: ".|. .|. .|. .|. .|. .|●" }),
+  tq22: TS("ft7", 4, "Sheik · agarre, lanzamiento y reagarre", "#e91e63", 80, "Sheik: agarre (R1), lanzamiento abajo, dash detrás y reagarre con salto + R1 (JC grab). Primero hacia la derecha con ○ y luego hacia la izquierda con △.", {
+    R1: "● . . .|● . . .|● .",
+    I:  ". ↓ → ─|. ↓ ← ─|. .",
+    o:  ". . . ●|. . . .|. .",
+    t:  ". . . .|. . . ●|. ." }),
+  tq23: TS("ft7", 5, "Sheik · agujas: cargar y cancelar", "#e91e63", 70, "Mantén ▢ para cargar agujas y cancela con R2 (se guardan). Luego salto corto, suéltalas en el aire con ▢ y fast fall.", {
+    s:  "● ─ ─|. . .|● . .",
+    R2: ". . .|● . .|. . .",
+    o:  ". . .|. . ●|. . .",
+    I:  ". . .|. . .|. ↓ ." }),
+};
+
 </script>
 <script>
 /* ================= GUÍA ================= */
@@ -1301,6 +1442,13 @@ if(!gfold || typeof gfold !== 'object' || Array.isArray(gfold)){
   try{ localStorage.setItem(FK, JSON.stringify(gfold)); localStorage.setItem(GK, JSON.stringify(staffs)); }catch(e){}
   bootDirtyG = true;
 } else Object.keys(gfold).forEach(id=> gfold[id] = normF(gfold[id]));
+/* ejercicios de técnica: se añaden una sola vez, con ids fijos (no pisan nada tuyo y en todos los aparatos son los mismos) */
+try{ if(!localStorage.getItem('ml_seed_tec1') && typeof STAFFS_TEC === 'object'){
+  Object.entries(TEC_FOLDERS).forEach(([id, x])=>{ if(!gfold[id]) gfold[id] = normF(x); });
+  Object.entries(STAFFS_TEC).forEach(([id, g])=>{ if(!staffs[id]) staffs[id] = normS(g); });
+  localStorage.setItem(FK, JSON.stringify(gfold)); localStorage.setItem(GK, JSON.stringify(staffs)); localStorage.setItem('ml_seed_tec1', '1');
+  bootDirtyG = true;
+} }catch(e){}
 function saveF(){ try{ localStorage.setItem(FK, JSON.stringify(gfold)); }catch(e){} window.mlDirty && window.mlDirty(); }
 const fex = id=> !!(id && gfold[id]);
 const sFold = g=> fex(g.f) ? g.f : '';
